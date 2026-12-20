@@ -17,3 +17,17 @@ globals:
     any: true
   SignalFor:
     any: true
+  StateOf:
+    any: true
+  Step:
+    any: true
+  AddPlayer:
+    any: true
+  RemovePlayer:
+    any: true
+  CreateClient:
+    any: true
+  AddTag:
+    any: true
+  RemoveTag:
+    any: true

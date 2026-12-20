@@ -23,6 +23,23 @@ function Connection.Disconnect(self : Connection)
 	self.Connected = false
 end
 
+--[=[
+	Returns the Roblox type name a test signal or connection stands in for, so
+	`typeof` can report them as RBXScriptSignal and RBXScriptConnection.
+]=]
+
+function TestSignal.TypeOf(value : any) : string?
+	local Metatable = getmetatable(value)
+
+	if Metatable == TestSignal then
+		return "RBXScriptSignal"
+	elseif Metatable == Connection then
+		return "RBXScriptConnection"
+	end
+
+	return nil
+end
+
 function TestSignal.new() : TestSignal
 	return setmetatable({_Connections = {}}, TestSignal)
 end
