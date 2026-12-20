@@ -1,0 +1,19 @@
+---
+name: praxis-specs
+globals:
+  describe:
+    any: true
+  it:
+    any: true
+  xit:
+    any: true
+  expect:
+    any: true
+  Advance:
+    any: true
+  TakeWarns:
+    any: true
+  DestroyInstance:
+    any: true
+  SignalFor:
+    any: true
