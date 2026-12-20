@@ -1,5 +1,5 @@
 name = "miagobble/oklab"
-version = "1.0.2"
+version = "1.1.0"
 description = "A different color space that looks more uniform to the human eye."
 license = "MIT"
 authors = ["Mia Gobble (https://praxis.igottic.com/)"]

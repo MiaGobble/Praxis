@@ -1,5 +1,5 @@
 name = "miagobble/rate_limiter"
-version = "1.0.2"
+version = "1.1.0"
 description = "A simple OOP class for rate limiting."
 license = "MIT"
 authors = ["Mia Gobble (https://praxis.igottic.com/)"]

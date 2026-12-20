@@ -1,5 +1,5 @@
 name = "miagobble/seam_story_utils"
-version = "0.1.5"
+version = "0.2.0"
 description = "Utilities for hooking up Seam to UI Labs for UI stories."
 license = "MIT"
 authors = ["Mia Gobble (https://praxis.igottic.com/)"]
