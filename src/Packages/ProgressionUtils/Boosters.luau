@@ -14,7 +14,6 @@ type BoosterDataInput = BoosterDataCore & {
 
 export type BoosterData = BoosterDataInput & {
     StartingTime : number,
-	TimeStarted : number,
     Bucket : any,
 	[number]: BoosterDataInput & {
 		StartingTime: number,
@@ -118,7 +117,7 @@ function Boosters.GetTimeLeftForBooster(Player : Player, BoosterId : string) : n
 
     for _, BoosterData : BoosterData in ActiveBoosters[Player] do
         if BoosterData.BoosterId == BoosterId then
-            local TimePassed = os.clock() - BoosterData.TimeStarted
+            local TimePassed = os.clock() - BoosterData.StartingTime
             local TimeLeft = BoosterData.TotalTime - TimePassed
             MaxTimeLeft = math.max(TimeLeft, MaxTimeLeft)
         end

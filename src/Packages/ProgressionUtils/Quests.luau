@@ -148,6 +148,8 @@ function Quests.MakeQuest(QuestData : QuestData) : Quest
 
         SubTable.StepProgress[StepProgressed] = NewAmount
 
+        Quest.OnStepIncrement:Fire(Player, StepProgressed)
+
         if NewAmount >= Quest.QuestSteps[StepProgressed].MaxProgressionAmount then
             -- Completed step
 
