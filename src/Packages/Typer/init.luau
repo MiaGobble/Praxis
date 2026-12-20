@@ -38,31 +38,31 @@ function Typer.Static(CallbackFunction : (any?) -> any?)
 	end
 	
 	function self.Asserted(): ((...any) -> (...any?))?
-		if ParameterAssertion and ReturnAssertion then
-			return function(...)
-				local Args = {...}
-				
-				if ParameterAssertion then
-					ParameterAssertion(unpack(Args))
-				end
-				
-				local ReturnedValues = {CallbackFunction(...)}
-
-				if ReturnAssertion then
-					local Success, Output = pcall(function()
-						(ReturnAssertion :: any)(unpack(ReturnedValues))
-					end)
-
-					if not Success then
-						error(`An error occurred when expecting return Types from static function: {Output}`)
-					end
-				end
-				
-				return unpack(ReturnedValues)
-			end
+		if not ParameterAssertion and not ReturnAssertion then
+			return nil
 		end
 
-		return nil
+		return function(...)
+			local Args = {...}
+			
+			if ParameterAssertion then
+				ParameterAssertion(unpack(Args))
+			end
+			
+			local ReturnedValues = {CallbackFunction(...)}
+
+			if ReturnAssertion then
+				local Success, Output = pcall(function()
+					(ReturnAssertion :: any)(unpack(ReturnedValues))
+				end)
+
+				if not Success then
+					error(`An error occurred when expecting return Types from static function: {Output}`)
+				end
+			end
+			
+			return unpack(ReturnedValues)
+		end
 	end
 	
 	return self
@@ -232,7 +232,7 @@ function Typer.Env() : typeof(setmetatable({},{}))
 	
 	return setmetatable({}, {
 		__index = function(_, Index)
-			if not self[Index] then
+			if self[Index] == nil then
 				warn(`Attemped to access an immutable Value named "{Index}" but it does not exist, returning nil`)
 			end
 			
@@ -240,7 +240,7 @@ function Typer.Env() : typeof(setmetatable({},{}))
 		end,
 		
 		__newindex = function(_, Index, Value)
-			if self[Index] then
+			if self[Index] ~= nil then
 				error("Attemped to modify an immutable Value")
 			end
 			
