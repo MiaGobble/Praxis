@@ -1,0 +1,16 @@
+name = "miagobble/letterbox"
+version = "1.0.0"
+description = "Remotes declared as typed Luau values"
+license = "MIT"
+authors = ["Mia Gobble (https://praxis.igottic.com/)"]
+repository = "https://github.com/MiaGobble/Praxis"
+
+includes = ["pesde.toml", "init.luau", "Realm.luau", "RemoteFunction.luau", "RemoteSignal.luau"]
+
+[target]
+environment = "roblox"
+lib = "init.luau"
+build_files = ["init.luau", "Realm.luau", "RemoteFunction.luau", "RemoteSignal.luau"]
+
+[indices]
+default = "https://github.com/pesde-pkg/index"

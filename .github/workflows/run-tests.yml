@@ -1,0 +1,14 @@
+name: run-tests
+on:
+  pull_request:
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    name: Run unit tests
+    steps:
+      - uses: actions/checkout@v4
+      - uses: CompeyDev/setup-rokit@v0.2.1
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Run tests
+        run: lune run scripts/run-tests.luau
