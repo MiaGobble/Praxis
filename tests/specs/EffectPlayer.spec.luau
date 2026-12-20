@@ -73,7 +73,7 @@ describe("ParticleEmitter", function()
 		expect(Emitter.Enabled).toBe(true)
 	end)
 
-	xit("adds EmitDelay to the duration", function()
+	it("adds EmitDelay to the duration", function()
 		local Emitter = CreateEmitter(CreateBin(), {EmitDelay = 0.1})
 
 		expect(EffectPlayer.PlayEffect(Emitter)).toBeCloseTo(0.3)
@@ -183,7 +183,7 @@ describe("Animations", function()
 		expect(Mover.CFrame).toBe(Target.CFrame)
 	end)
 
-	xit("moves the mover along a bezier to the target", function()
+	it("moves the mover along a bezier to the target", function()
 		local Holder, Mover, Target = CreateAnimation("Bezier")
 
 		expect(EffectPlayer.PlayEffect(Holder)).toBeCloseTo(0.45)
