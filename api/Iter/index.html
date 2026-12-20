@@ -1,0 +1,919 @@
+<!doctype html>
+<html lang="en" dir="ltr" class="plugin-moonwave plugin-id-moonwave" data-has-hydrated="false">
+<head>
+<meta charset="UTF-8">
+<meta name="generator" content="Docusaurus v3.10.1">
+<title data-rh="true">Iter | Praxis</title><meta data-rh="true" name="viewport" content="width=device-width,initial-scale=1"><meta data-rh="true" name="twitter:card" content="summary_large_image"><meta data-rh="true" property="og:url" content="https://praxis.igottic.com/api/Iter"><meta data-rh="true" property="og:locale" content="en"><meta data-rh="true" name="docusaurus_locale" content="en"><meta data-rh="true" name="docusaurus_tag" content="default"><meta data-rh="true" name="docsearch:language" content="en"><meta data-rh="true" name="docsearch:docusaurus_tag" content="default"><meta data-rh="true" property="og:title" content="Iter | Praxis"><meta data-rh="true" name="description" content="Lazy iterator helpers for Luau."><meta data-rh="true" property="og:description" content="Lazy iterator helpers for Luau."><link data-rh="true" rel="canonical" href="https://praxis.igottic.com/api/Iter"><link data-rh="true" rel="alternate" href="https://praxis.igottic.com/api/Iter" hreflang="en"><link data-rh="true" rel="alternate" href="https://praxis.igottic.com/api/Iter" hreflang="x-default"><link rel="stylesheet" href="/assets/css/styles.e8e96400.css">
+<script src="/assets/js/runtime~main.37ab6c85.js" defer="defer"></script>
+<script src="/assets/js/main.9f4e2b4d.js" defer="defer"></script>
+</head>
+<body>
+<svg style="display: none;"><defs>
+<symbol id="theme-svg-external-link" viewBox="0 0 24 24"><path fill="currentColor" d="M21 13v10h-21v-19h12v2h-10v15h17v-8h2zm3-12h-10.988l4.035 4-6.977 7.07 2.828 2.828 6.977-7.07 4.125 4.172v-11z"/></symbol>
+</defs></svg>
+<script>!function(){var t=function(){try{return new URLSearchParams(window.location.search).get("docusaurus-theme")}catch(t){}}()||function(){try{return window.localStorage.getItem("theme")}catch(t){}}();document.documentElement.setAttribute("data-theme",t||(window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")),document.documentElement.setAttribute("data-theme-choice",t||"system")}(),function(){try{const c=new URLSearchParams(window.location.search).entries();for(var[t,e]of c)if(t.startsWith("docusaurus-data-")){var a=t.replace("docusaurus-data-","data-");document.documentElement.setAttribute(a,e)}}catch(t){}}()</script><div id="__docusaurus"><div role="region" aria-label="Skip to main content"><a class="skipToContent_fXgn" href="#__docusaurus_skipToContent_fallback">Skip to main content</a></div><nav aria-label="Main" class="theme-layout-navbar navbar navbar--fixed-top"><div class="navbar__inner"><div class="theme-layout-navbar-left navbar__items"><button aria-label="Toggle navigation bar" aria-expanded="false" class="navbar__toggle clean-btn" type="button"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><path stroke="currentColor" stroke-linecap="round" stroke-miterlimit="10" stroke-width="2" d="M4 7h22M4 15h22M4 23h22"></path></svg></button><a class="navbar__brand" href="/"><b class="navbar__title text--truncate">Praxis</b></a><a aria-current="page" class="navbar__item navbar__link navbar__link--active" href="/api/">API</a></div><div class="theme-layout-navbar-right navbar__items navbar__items--right"><a href="https://github.com/MiaGobble/Praxis" target="_blank" rel="noopener noreferrer" class="navbar__item navbar__link">GitHub<svg width="13.5" height="13.5" aria-label="(opens in new tab)" class="iconExternalLink_nPIU"><use href="#theme-svg-external-link"></use></svg></a><div class="toggle_vylO colorModeToggle_DEke"><button class="clean-btn toggleButton_gllP toggleButtonDisabled_aARS" type="button" disabled="" title="system mode" aria-label="Switch between dark and light mode (currently system mode)"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" class="toggleIcon_g3eP lightToggleIcon_pyhR"><path fill="currentColor" d="M12,9c1.65,0,3,1.35,3,3s-1.35,3-3,3s-3-1.35-3-3S10.35,9,12,9 M12,7c-2.76,0-5,2.24-5,5s2.24,5,5,5s5-2.24,5-5 S14.76,7,12,7L12,7z M2,13l2,0c0.55,0,1-0.45,1-1s-0.45-1-1-1l-2,0c-0.55,0-1,0.45-1,1S1.45,13,2,13z M20,13l2,0c0.55,0,1-0.45,1-1 s-0.45-1-1-1l-2,0c-0.55,0-1,0.45-1,1S19.45,13,20,13z M11,2v2c0,0.55,0.45,1,1,1s1-0.45,1-1V2c0-0.55-0.45-1-1-1S11,1.45,11,2z M11,20v2c0,0.55,0.45,1,1,1s1-0.45,1-1v-2c0-0.55-0.45-1-1-1C11.45,19,11,19.45,11,20z M5.99,4.58c-0.39-0.39-1.03-0.39-1.41,0 c-0.39,0.39-0.39,1.03,0,1.41l1.06,1.06c0.39,0.39,1.03,0.39,1.41,0s0.39-1.03,0-1.41L5.99,4.58z M18.36,16.95 c-0.39-0.39-1.03-0.39-1.41,0c-0.39,0.39-0.39,1.03,0,1.41l1.06,1.06c0.39,0.39,1.03,0.39,1.41,0c0.39-0.39,0.39-1.03,0-1.41 L18.36,16.95z M19.42,5.99c0.39-0.39,0.39-1.03,0-1.41c-0.39-0.39-1.03-0.39-1.41,0l-1.06,1.06c-0.39,0.39-0.39,1.03,0,1.41 s1.03,0.39,1.41,0L19.42,5.99z M7.05,18.36c0.39-0.39,0.39-1.03,0-1.41c-0.39-0.39-1.03-0.39-1.41,0l-1.06,1.06 c-0.39,0.39-0.39,1.03,0,1.41s1.03,0.39,1.41,0L7.05,18.36z"></path></svg><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" class="toggleIcon_g3eP darkToggleIcon_wfgR"><path fill="currentColor" d="M9.37,5.51C9.19,6.15,9.1,6.82,9.1,7.5c0,4.08,3.32,7.4,7.4,7.4c0.68,0,1.35-0.09,1.99-0.27C17.45,17.19,14.93,19,12,19 c-3.86,0-7-3.14-7-7C5,9.07,6.81,6.55,9.37,5.51z M12,3c-4.97,0-9,4.03-9,9s4.03,9,9,9s9-4.03,9-9c0-0.46-0.04-0.92-0.1-1.36 c-0.98,1.37-2.58,2.26-4.4,2.26c-2.98,0-5.4-2.42-5.4-5.4c0-1.81,0.89-3.42,2.26-4.4C12.92,3.04,12.46,3,12,3L12,3z"></path></svg><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" class="toggleIcon_g3eP systemToggleIcon_QzmC"><path fill="currentColor" d="m12 21c4.971 0 9-4.029 9-9s-4.029-9-9-9-9 4.029-9 9 4.029 9 9 9zm4.95-13.95c1.313 1.313 2.05 3.093 2.05 4.95s-0.738 3.637-2.05 4.95c-1.313 1.313-3.093 2.05-4.95 2.05v-14c1.857 0 3.637 0.737 4.95 2.05z"></path></svg></button></div><div class="navbarSearchContainer_Bca1"><div class="navbar__search"><span aria-label="expand searchbar" role="button" class="search-icon" tabindex="0"></span><input id="search_input_react" type="search" placeholder="Loading..." aria-label="Search" class="navbar__search-input search-bar" disabled=""></div></div></div></div><div role="presentation" class="navbar-sidebar__backdrop"></div></nav><div id="__docusaurus_skipToContent_fallback" class="theme-layout-main main-wrapper mainWrapper_z2l0 docPageContainer_wNNk"><div class="docPage_Dpn1"><div class="docSidebarContainer_o_re"><div class="sidebar_njMd"><nav aria-label="Docs sidebar" class="menu thin-scrollbar menu_SIkG"><ul class="theme-doc-sidebar-menu menu__list"><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-1 menu__list-item"><a class="menu__link" href="/api/Badges"><span title="​Badges" class="linkLabel_WmDU">​Badges</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-1 menu__list-item"><a class="menu__link" href="/api/Bezier"><span title="​Bezier" class="linkLabel_WmDU">​Bezier</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-1 menu__list-item"><a class="menu__link" href="/api/Binder"><span title="​Binder" class="linkLabel_WmDU">​Binder</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-1 menu__list-item"><a class="menu__link" href="/api/Bucket"><span title="​Bucket" class="linkLabel_WmDU">​Bucket</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-1 menu__list-item"><a class="menu__link" href="/api/Child"><span title="​Child" class="linkLabel_WmDU">​Child</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-1 menu__list-item"><a class="menu__link" href="/api/DataStore"><span title="​Data​Store" class="linkLabel_WmDU">​Data​Store</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-1 menu__list-item"><a class="menu__link" href="/api/DialogueTree"><span title="​Dialogue​Tree" class="linkLabel_WmDU">​Dialogue​Tree</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-1 menu__list-item"><a class="menu__link" href="/api/EffectPlayer"><span title="​Effect​Player" class="linkLabel_WmDU">​Effect​Player</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-1 menu__list-item"><a class="menu__link" href="/api/Gamepad"><span title="​Gamepad" class="linkLabel_WmDU">​Gamepad</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-1 menu__list-item"><a class="menu__link" href="/api/Initializer"><span title="​Initializer" class="linkLabel_WmDU">​Initializer</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-1 menu__list-item"><a class="menu__link" href="/api/Input"><span title="​Input" class="linkLabel_WmDU">​Input</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-1 menu__list-item"><a class="menu__link menu__link--active" aria-current="page" href="/api/Iter"><span title="​Iter" class="linkLabel_WmDU">​Iter</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-1 menu__list-item"><a class="menu__link" href="/api/Keyboard"><span title="​Keyboard" class="linkLabel_WmDU">​Keyboard</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-1 menu__list-item"><a class="menu__link" href="/api/Letterbox"><span title="​Letterbox" class="linkLabel_WmDU">​Letterbox</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-1 menu__list-item"><a class="menu__link" href="/api/Mouse"><span title="​Mouse" class="linkLabel_WmDU">​Mouse</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-1 menu__list-item"><a class="menu__link" href="/api/Oklab"><span title="​Oklab" class="linkLabel_WmDU">​Oklab</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-1 menu__list-item"><a class="menu__link" href="/api/Optional"><span title="​Optional" class="linkLabel_WmDU">​Optional</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-1 menu__list-item"><a class="menu__link" href="/api/PreferredInput"><span title="​Preferred​Input" class="linkLabel_WmDU">​Preferred​Input</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-1 menu__list-item"><a class="menu__link" href="/api/ProgressionUtils"><span title="​Progression​Utils" class="linkLabel_WmDU">​Progression​Utils</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-1 menu__list-item"><a class="menu__link" href="/api/RateLimiter"><span title="​Rate​Limiter" class="linkLabel_WmDU">​Rate​Limiter</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-1 menu__list-item"><a class="menu__link" href="/api/RemoteFunction"><span title="​Remote​Function" class="linkLabel_WmDU">​Remote​Function</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-1 menu__list-item"><a class="menu__link" href="/api/RemoteSignal"><span title="​Remote​Signal" class="linkLabel_WmDU">​Remote​Signal</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-1 menu__list-item"><a class="menu__link" href="/api/Replicator"><span title="​Replicator" class="linkLabel_WmDU">​Replicator</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-1 menu__list-item"><a class="menu__link" href="/api/SeamStoryUtils"><span title="​Seam​Story​Utils" class="linkLabel_WmDU">​Seam​Story​Utils</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-1 menu__list-item"><a class="menu__link" href="/api/Select"><span title="​Select" class="linkLabel_WmDU">​Select</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-1 menu__list-item"><a class="menu__link" href="/api/SerDes"><span title="​Ser​Des" class="linkLabel_WmDU">​Ser​Des</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-1 menu__list-item"><a class="menu__link" href="/api/Signal"><span title="​Signal" class="linkLabel_WmDU">​Signal</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-1 menu__list-item"><a class="menu__link" href="/api/Symbol"><span title="​Symbol" class="linkLabel_WmDU">​Symbol</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-1 menu__list-item"><a class="menu__link" href="/api/TagUtils"><span title="​Tag​Utils" class="linkLabel_WmDU">​Tag​Utils</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-1 menu__list-item"><a class="menu__link" href="/api/Time"><span title="​Time" class="linkLabel_WmDU">​Time</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-1 menu__list-item"><a class="menu__link" href="/api/Touch"><span title="​Touch" class="linkLabel_WmDU">​Touch</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-1 menu__list-item"><a class="menu__link" href="/api/TracebackUtils"><span title="​Traceback​Utils" class="linkLabel_WmDU">​Traceback​Utils</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-1 menu__list-item"><a class="menu__link" href="/api/Typer"><span title="​Typer" class="linkLabel_WmDU">​Typer</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-1 menu__list-item"><a class="menu__link" href="/api/ValuePacker"><span title="​Value​Packer" class="linkLabel_WmDU">​Value​Packer</span></a></li></ul></nav></div></div><main class="docMainContainer_HJE1"><div class="container padding-vert--lg"><div class="row"><div class="col docItemCol_MU3C"><div class="docItemContainer_Wv98"><article><div class="member_J0w1 markdown"><div class="tocCollapsible_ETCw theme-doc-toc-mobile tocMobile_oUs_"><button type="button" class="clean-btn tocCollapsibleButton_TO0P">On this page</button></div><header><h1 class="docTitle_mZRt" style="text-decoration:none"><span style="display:inline-block">Iter</span></h1><div class="luaClassTags_EipM"></div><div>
+<p>Lazy iterator helpers for Luau.</p>
+</div></header><h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="types">Types<a href="#types" class="hash-link" aria-label="Direct link to Types" title="Direct link to Types" translate="no">​</a></h2><div class="divider_rE5g"></div><h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="NextFunction&lt;T&gt;"><code style="text-decoration:none">NextFunction&lt;T&gt;</code><a href="#NextFunction&lt;T&gt;" class="hash-link" aria-label="Direct link to NextFunction&lt;T&gt;" title="Direct link to NextFunction&lt;T&gt;" translate="no">​</a></h3><div class="repositoryDetailsContainer_BPdw"><a class="sourceButton_sEho" href="https://github.com/MiaGobble/Praxis/blob/main/src/Packages/Iter/init.luau#L22"><div class="sourceButtonText_Vh0m">&lt;/&gt;</div></a></div><div class="memberString_GwaU"><code class="purple_ieR2">type</code> <code>NextFunction&lt;T&gt;<!-- --> = </code> <code class="purple_ieR2">(</code><code class="purple_ieR2">)</code><code class="purple_ieR2"> → </code><code class="blue_P4bS">T?</code></div><div></div><div class="divider_rE5g"></div><h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="SizeHintFunction"><code style="text-decoration:none">SizeHintFunction</code><a href="#SizeHintFunction" class="hash-link" aria-label="Direct link to SizeHintFunction" title="Direct link to SizeHintFunction" translate="no">​</a></h3><div class="repositoryDetailsContainer_BPdw"><a class="sourceButton_sEho" href="https://github.com/MiaGobble/Praxis/blob/main/src/Packages/Iter/init.luau#L28"><div class="sourceButtonText_Vh0m">&lt;/&gt;</div></a></div><div class="memberString_GwaU"><code class="purple_ieR2">type</code> <code>SizeHintFunction<!-- --> = </code> <code class="purple_ieR2">(</code><code class="purple_ieR2">)</code><code class="purple_ieR2"> → </code><code class="purple_ieR2">(</code><div class="inset_uKQm"><code class="blue_P4bS">number</code><code class="purple_ieR2">,</code></div><div class="inset_uKQm"><code class="blue_P4bS">number?</code></div><code class="purple_ieR2">)</code></div><div></div><div class="divider_rE5g"></div><h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="IterProps&lt;T&gt;"><code style="text-decoration:none">IterProps&lt;T&gt;</code><a href="#IterProps&lt;T&gt;" class="hash-link" aria-label="Direct link to IterProps&lt;T&gt;" title="Direct link to IterProps&lt;T&gt;" translate="no">​</a></h3><div class="repositoryDetailsContainer_BPdw"><a class="sourceButton_sEho" href="https://github.com/MiaGobble/Praxis/blob/main/src/Packages/Iter/init.luau#L37"><div class="sourceButtonText_Vh0m">&lt;/&gt;</div></a></div><div class="memberString_GwaU"><code class="purple_ieR2">interface</code> <code>IterProps&lt;T&gt;<!-- --> <!-- -->{</code><div class="inset_uKQm"><div><code>Next<!-- -->: </code><code class="blue_P4bS">NextFunction</code><code class="op_lSLc">&lt;</code><code class="blue_P4bS">T</code><code class="op_lSLc">&gt;</code><span class="inlineDescription_G7Er">-- <span>
+<p>Advances the Iterator and returns the next value; Returns <code>nil</code> when iteration is finished.</p>
+</span></span></div><div><code>SizeHint<!-- -->: </code><code class="blue_P4bS"><a style="text-decoration:underline;color:inherit" href="/api/Iter#SizeHintFunction">SizeHintFunction</a></code><span class="inlineDescription_G7Er">-- <span>
+<p>Returns the bounds on the remaining length of the Iterator.</p>
+</span></span></div></div><code>}</code></div><div></div><div class="divider_rE5g"></div><h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="Iterable&lt;K,V&gt;"><code style="text-decoration:none">Iterable&lt;K,V&gt;</code><a href="#Iterable&lt;K,V&gt;" class="hash-link" aria-label="Direct link to Iterable&lt;K,V&gt;" title="Direct link to Iterable&lt;K,V&gt;" translate="no">​</a></h3><div class="repositoryDetailsContainer_BPdw"><a class="sourceButton_sEho" href="https://github.com/MiaGobble/Praxis/blob/main/src/Packages/Iter/init.luau#L47"><div class="sourceButtonText_Vh0m">&lt;/&gt;</div></a></div><div class="memberString_GwaU"><code class="purple_ieR2">type</code> <code>Iterable&lt;K,V&gt;<!-- --> = </code> <code class="purple_ieR2">{</code><span><code>[</code><code class="blue_P4bS">K</code><code>]</code></span><code>: </code><code class="blue_P4bS">V</code><code class="purple_ieR2">}</code></div><div></div><div class="divider_rE5g"></div><h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="Pair&lt;A, B&gt;"><code style="text-decoration:none">Pair&lt;A, B&gt;</code><a href="#Pair&lt;A, B&gt;" class="hash-link" aria-label="Direct link to Pair&lt;A, B&gt;" title="Direct link to Pair&lt;A, B&gt;" translate="no">​</a></h3><div class="repositoryDetailsContainer_BPdw"><a class="sourceButton_sEho" href="https://github.com/MiaGobble/Praxis/blob/main/src/Packages/Iter/init.luau#L56"><div class="sourceButtonText_Vh0m">&lt;/&gt;</div></a></div><div class="memberString_GwaU"><code class="purple_ieR2">interface</code> <code>Pair&lt;A, B&gt;<!-- --> <!-- -->{</code><div class="inset_uKQm"><div><code>First<!-- -->: </code><code class="blue_P4bS">A</code></div><div><code>Second<!-- -->: </code><code class="blue_P4bS">B</code></div></div><code>}</code></div><div></div><h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="functions">Functions<a href="#functions" class="hash-link" aria-label="Direct link to Functions" title="Direct link to Functions" translate="no">​</a></h2><div class="divider_rE5g"></div><h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="new"><code style="text-decoration:none">new</code><a href="#new" class="hash-link" aria-label="Direct link to new" title="Direct link to new" translate="no">​</a></h3><span class="docTag__6UZ" style="border-color:#dc0073;color:#dc0073">Constructors</span><div class="repositoryDetailsContainer_BPdw"><a class="sourceButton_sEho" href="https://github.com/MiaGobble/Praxis/blob/main/src/Packages/Iter/init.luau#L87"><div class="sourceButtonText_Vh0m">&lt;/&gt;</div></a></div><div class="memberString_GwaU"><code>Iter<!-- -->.</code><code class="green_DgR4">new</code><code>(</code><div class="inset_uKQm"><div><code>next<!-- -->: </code><code class="purple_ieR2">(</code><code class="purple_ieR2">)</code><code class="purple_ieR2"> → </code><code class="blue_P4bS">T?</code><code>,</code></div><div><code>sizeHint<!-- -->: </code><code class="purple_ieR2">(</code><code class="purple_ieR2">)</code><code class="purple_ieR2"> → </code><code class="purple_ieR2">(</code><div class="inset_uKQm"><code class="blue_P4bS">number</code><code class="purple_ieR2">,</code></div><div class="inset_uKQm"><code class="blue_P4bS">number?</code></div><code class="purple_ieR2">)</code></div></div><code>) → </code><code class="blue_P4bS"><a style="text-decoration:underline;color:inherit" href="/api/Iter">Iter</a></code><code class="op_lSLc">&lt;</code><code class="blue_P4bS">T</code><code class="op_lSLc">&gt;</code></div><div>
+<p>Creates a new Iterator, given the <code>next</code> and <code>sizeHint</code> methods.</p>
+</div><div class="divider_rE5g"></div><h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="fromKeys"><code style="text-decoration:none">fromKeys</code><a href="#fromKeys" class="hash-link" aria-label="Direct link to fromKeys" title="Direct link to fromKeys" translate="no">​</a></h3><span class="docTag__6UZ" style="border-color:#dc0073;color:#dc0073">Constructors</span><div class="repositoryDetailsContainer_BPdw"><a class="sourceButton_sEho" href="https://github.com/MiaGobble/Praxis/blob/main/src/Packages/Iter/init.luau#L105"><div class="sourceButtonText_Vh0m">&lt;/&gt;</div></a></div><div class="memberString_GwaU"><code>Iter<!-- -->.</code><code class="green_DgR4">fromKeys</code><code>(</code><code>iterable<!-- -->: </code><code class="purple_ieR2">{</code><span><code>[</code><code class="blue_P4bS">K</code><code>]</code></span><code>: </code><code class="blue_P4bS">V</code><code class="purple_ieR2">}</code><code>) → </code><code class="blue_P4bS"><a style="text-decoration:underline;color:inherit" href="/api/Iter">Iter</a></code><code class="op_lSLc">&lt;</code><code class="blue_P4bS">K</code><code class="op_lSLc">&gt;</code></div><div>
+<p>Creates and returns an Iterator of the keys of the given iterable.</p>
+</div><div class="divider_rE5g"></div><h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="fromValues"><code style="text-decoration:none">fromValues</code><a href="#fromValues" class="hash-link" aria-label="Direct link to fromValues" title="Direct link to fromValues" translate="no">​</a></h3><span class="docTag__6UZ" style="border-color:#dc0073;color:#dc0073">Constructors</span><div class="repositoryDetailsContainer_BPdw"><a class="sourceButton_sEho" href="https://github.com/MiaGobble/Praxis/blob/main/src/Packages/Iter/init.luau#L128"><div class="sourceButtonText_Vh0m">&lt;/&gt;</div></a></div><div class="memberString_GwaU"><code>Iter<!-- -->.</code><code class="green_DgR4">fromValues</code><code>(</code><code>iterable<!-- -->: </code><code class="purple_ieR2">{</code><span><code>[</code><code class="blue_P4bS">K</code><code>]</code></span><code>: </code><code class="blue_P4bS">V</code><code class="purple_ieR2">}</code><code>) → </code><code class="blue_P4bS"><a style="text-decoration:underline;color:inherit" href="/api/Iter">Iter</a></code><code class="op_lSLc">&lt;</code><code class="blue_P4bS">V</code><code class="op_lSLc">&gt;</code></div><div>
+<p>Creates and returns an Iterator of the values of the given iterable.</p>
+</div><div class="divider_rE5g"></div><h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="empty"><code style="text-decoration:none">empty</code><a href="#empty" class="hash-link" aria-label="Direct link to empty" title="Direct link to empty" translate="no">​</a></h3><span class="docTag__6UZ" style="border-color:#dc0073;color:#dc0073">Constructors</span><div class="repositoryDetailsContainer_BPdw"><a class="sourceButton_sEho" href="https://github.com/MiaGobble/Praxis/blob/main/src/Packages/Iter/init.luau#L150"><div class="sourceButtonText_Vh0m">&lt;/&gt;</div></a></div><div class="memberString_GwaU"><code>Iter<!-- -->.</code><code class="green_DgR4">empty</code><code>(</code><code>) → </code><code class="blue_P4bS"><a style="text-decoration:underline;color:inherit" href="/api/Iter">Iter</a></code></div><div>
+<p>Creates and returns an empty Iterator.</p>
+</div><div class="divider_rE5g"></div><h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="iota"><code style="text-decoration:none">iota</code><a href="#iota" class="hash-link" aria-label="Direct link to iota" title="Direct link to iota" translate="no">​</a></h3><span class="docTag__6UZ" style="border-color:#dc0073;color:#dc0073">Constructors</span><div class="repositoryDetailsContainer_BPdw"><a class="sourceButton_sEho" href="https://github.com/MiaGobble/Praxis/blob/main/src/Packages/Iter/init.luau#L173"><div class="sourceButtonText_Vh0m">&lt;/&gt;</div></a></div><div class="memberString_GwaU"><code>Iter<!-- -->.</code><code class="green_DgR4">iota</code><code>(</code><div class="inset_uKQm"><div><code>start<!-- -->: </code><code class="blue_P4bS">number</code><code>,</code></div><div><code>step<!-- -->: </code><code class="blue_P4bS">number</code></div></div><code>) → </code><code class="blue_P4bS"><a style="text-decoration:underline;color:inherit" href="/api/Iter">Iter</a></code><code class="op_lSLc">&lt;</code><code class="blue_P4bS">number</code><code class="op_lSLc">&gt;</code></div><div>
+<p>Creates a sequential Iterator, starting at <code>start</code> and incrementing by <code>step</code>.</p>
+<p>The first value returned will always be <code>start + step</code> and not <code>start</code>.</p>
+<p>Its bounds are defined by <code>(start, inf]</code></p>
+</div><div class="divider_rE5g"></div><h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="Map"><code style="text-decoration:none">Map</code><a href="#Map" class="hash-link" aria-label="Direct link to Map" title="Direct link to Map" translate="no">​</a></h3><span class="docTag__6UZ" style="border-color:#ff5252;color:#ff5252">Adapters</span><div class="repositoryDetailsContainer_BPdw"><a class="sourceButton_sEho" href="https://github.com/MiaGobble/Praxis/blob/main/src/Packages/Iter/init.luau#L209"><div class="sourceButtonText_Vh0m">&lt;/&gt;</div></a></div><div class="memberString_GwaU"><code>Iter<!-- -->.</code><code class="green_DgR4">Map</code><code>(</code><div class="inset_uKQm"><div><code>self<!-- -->: </code><code class="blue_P4bS"><a style="text-decoration:underline;color:inherit" href="/api/Iter">Iter</a></code><code class="op_lSLc">&lt;</code><code class="blue_P4bS">A</code><code class="op_lSLc">&gt;</code><code>,</code></div><div><code>f<!-- -->: </code><code class="purple_ieR2">(</code><code class="blue_P4bS">A</code><code class="purple_ieR2">)</code><code class="purple_ieR2"> → </code><code class="blue_P4bS">B</code></div></div><code>) → </code><code class="blue_P4bS"><a style="text-decoration:underline;color:inherit" href="/api/Iter">Iter</a></code><code class="op_lSLc">&lt;</code><code class="blue_P4bS">B</code><code class="op_lSLc">&gt;</code></div><div>
+<p>Takes a function and creates an Iterator which calls that function on each element.</p>
+<p>
+  If you have an Iterator that gives you elements of some type <code>A</code>, and you want an Iterator of some other type <code>B</code>,
+  you can use <code>Map()</code>, passing a function that takes an <code>A</code> and returns a <code>B</code>.
+</p>
+<pre class="language-lua"><code class="language-lua"><span class="token keyword">local</span> A <span class="token operator">=</span> <span class="token punctuation">{</span> <span class="token number">1</span><span class="token punctuation">,</span> <span class="token number">2</span><span class="token punctuation">,</span> <span class="token number">3</span> <span class="token punctuation">}</span>
+
+<span class="token keyword">local</span> Iterator <span class="token operator">=</span> Iter<span class="token punctuation">.</span><span class="token function">fromValues</span><span class="token punctuation">(</span>A<span class="token punctuation">)</span><span class="token punctuation">:</span><span class="token function">Map</span><span class="token punctuation">(</span><span class="token keyword">function</span><span class="token punctuation">(</span>val<span class="token punctuation">:</span> number<span class="token punctuation">)</span><span class="token punctuation">:</span> number
+	<span class="token keyword">return</span> val <span class="token operator">*</span> <span class="token number">2</span>
+<span class="token keyword">end</span><span class="token punctuation">)</span>
+
+<span class="token function">assert</span><span class="token punctuation">(</span>Iterator<span class="token punctuation">.</span><span class="token function">Next</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token operator">==</span> <span class="token number">2</span><span class="token punctuation">)</span>
+<span class="token function">assert</span><span class="token punctuation">(</span>Iterator<span class="token punctuation">.</span><span class="token function">Next</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token operator">==</span> <span class="token number">4</span><span class="token punctuation">)</span>
+<span class="token function">assert</span><span class="token punctuation">(</span>Iterator<span class="token punctuation">.</span><span class="token function">Next</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token operator">==</span> <span class="token number">6</span><span class="token punctuation">)</span>
+<span class="token function">assert</span><span class="token punctuation">(</span>Iterator<span class="token punctuation">.</span><span class="token function">Next</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token operator">==</span> <span class="token keyword">nil</span><span class="token punctuation">)</span>
+</code></pre>
+</div><div class="divider_rE5g"></div><h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="Filter"><code style="text-decoration:none">Filter</code><a href="#Filter" class="hash-link" aria-label="Direct link to Filter" title="Direct link to Filter" translate="no">​</a></h3><span class="docTag__6UZ" style="border-color:#ff5252;color:#ff5252">Adapters</span><div class="repositoryDetailsContainer_BPdw"><a class="sourceButton_sEho" href="https://github.com/MiaGobble/Praxis/blob/main/src/Packages/Iter/init.luau#L245"><div class="sourceButtonText_Vh0m">&lt;/&gt;</div></a></div><div class="memberString_GwaU"><code>Iter<!-- -->.</code><code class="green_DgR4">Filter</code><code>(</code><div class="inset_uKQm"><div><code>self<!-- -->: </code><code class="blue_P4bS"><a style="text-decoration:underline;color:inherit" href="/api/Iter">Iter</a></code><code class="op_lSLc">&lt;</code><code class="blue_P4bS">T</code><code class="op_lSLc">&gt;</code><code>,</code></div><div><code>predicate<!-- -->: </code><code class="purple_ieR2">(</code><code class="blue_P4bS">T</code><code class="purple_ieR2">)</code><code class="purple_ieR2"> → </code><code class="blue_P4bS">boolean</code></div></div><code>) → </code><code class="blue_P4bS"><a style="text-decoration:underline;color:inherit" href="/api/Iter">Iter</a></code><code class="op_lSLc">&lt;</code><code class="blue_P4bS">T</code><code class="op_lSLc">&gt;</code></div><div>
+<p>Creates an Iterator which uses a function to determine if an element should be yielded.</p>
+<p>
+  Given an element the function must return <code>true</code> or <code>false</code>. The returned Iterator will yield only the elements for which the
+  function returns <code>true</code>.
+</p>
+<pre class="language-lua"><code class="language-lua"><span class="token keyword">local</span> A <span class="token operator">=</span> <span class="token punctuation">{</span> <span class="token operator">-</span><span class="token number">1</span><span class="token punctuation">,</span> <span class="token number">0</span><span class="token punctuation">,</span> <span class="token number">1</span><span class="token punctuation">,</span> <span class="token number">2</span> <span class="token punctuation">}</span>
+
+<span class="token keyword">local</span> Iterator <span class="token operator">=</span> Iter<span class="token punctuation">.</span><span class="token function">fromValues</span><span class="token punctuation">(</span>A<span class="token punctuation">)</span><span class="token punctuation">:</span><span class="token function">Filter</span><span class="token punctuation">(</span><span class="token keyword">function</span><span class="token punctuation">(</span>val<span class="token punctuation">:</span> number<span class="token punctuation">)</span><span class="token punctuation">:</span> boolean
+	<span class="token keyword">return</span> val <span class="token operator">></span> <span class="token number">0</span>
+<span class="token keyword">end</span><span class="token punctuation">)</span>
+
+<span class="token function">assert</span><span class="token punctuation">(</span>Iterator<span class="token punctuation">.</span><span class="token function">Next</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token operator">==</span> <span class="token number">1</span><span class="token punctuation">)</span>
+<span class="token function">assert</span><span class="token punctuation">(</span>Iterator<span class="token punctuation">.</span><span class="token function">Next</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token operator">==</span> <span class="token number">2</span><span class="token punctuation">)</span>
+<span class="token function">assert</span><span class="token punctuation">(</span>Iterator<span class="token punctuation">.</span><span class="token function">Next</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token operator">==</span> <span class="token keyword">nil</span><span class="token punctuation">)</span>
+</code></pre>
+</div><div class="divider_rE5g"></div><h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="Take"><code style="text-decoration:none">Take</code><a href="#Take" class="hash-link" aria-label="Direct link to Take" title="Direct link to Take" translate="no">​</a></h3><span class="docTag__6UZ" style="border-color:#ff5252;color:#ff5252">Adapters</span><div class="repositoryDetailsContainer_BPdw"><a class="sourceButton_sEho" href="https://github.com/MiaGobble/Praxis/blob/main/src/Packages/Iter/init.luau#L295"><div class="sourceButtonText_Vh0m">&lt;/&gt;</div></a></div><div class="memberString_GwaU"><code>Iter<!-- -->.</code><code class="green_DgR4">Take</code><code>(</code><div class="inset_uKQm"><div><code>self<!-- -->: </code><code class="blue_P4bS"><a style="text-decoration:underline;color:inherit" href="/api/Iter">Iter</a></code><code class="op_lSLc">&lt;</code><code class="blue_P4bS">T</code><code class="op_lSLc">&gt;</code><code>,</code></div><div><code>count<!-- -->: </code><code class="blue_P4bS">number</code></div></div><code>) → </code><code class="blue_P4bS"><a style="text-decoration:underline;color:inherit" href="/api/Iter">Iter</a></code><code class="op_lSLc">&lt;</code><code class="blue_P4bS">T</code><code class="op_lSLc">&gt;</code></div><div>
+<p>Creates an Iterator that yields the first <code>n</code> elements, or fewer if the underlying Iterator ends sooner.</p>
+<p>
+  <code>Take(n)</code> yields elements until n elements are yielded or the end of the Iterator is reached (whichever happens first). The returned Iterator is a prefix of length <code>n</code>
+  if the original Iterator contains at least <code>n</code> elements, otherwise it contains all of the (fewer than <code>n</code>) elements of the original Iterator.
+</p>
+<pre class="language-lua"><code class="language-lua"><span class="token keyword">local</span> A <span class="token operator">=</span> <span class="token punctuation">{</span> <span class="token number">1</span><span class="token punctuation">,</span> <span class="token number">2</span><span class="token punctuation">,</span> <span class="token number">3</span> <span class="token punctuation">}</span>
+<span class="token keyword">local</span> Iterator <span class="token operator">=</span> Iter<span class="token punctuation">.</span><span class="token function">fromValues</span><span class="token punctuation">(</span>A<span class="token punctuation">)</span><span class="token punctuation">:</span><span class="token function">Take</span><span class="token punctuation">(</span><span class="token number">2</span><span class="token punctuation">)</span>
+
+<span class="token function">assert</span><span class="token punctuation">(</span>Iterator<span class="token punctuation">.</span><span class="token function">Next</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token operator">==</span> <span class="token number">1</span><span class="token punctuation">)</span>
+<span class="token function">assert</span><span class="token punctuation">(</span>Iterator<span class="token punctuation">.</span><span class="token function">Next</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token operator">==</span> <span class="token number">2</span><span class="token punctuation">)</span>
+<span class="token function">assert</span><span class="token punctuation">(</span>Iterator<span class="token punctuation">.</span><span class="token function">Next</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token operator">==</span> <span class="token keyword">nil</span><span class="token punctuation">)</span>
+</code></pre>
+<p><code>Take()</code> is often used with an infinite Iterator, to make it finite:</p>
+<pre class="language-lua"><code class="language-lua"><span class="token keyword">local</span> Iterator <span class="token operator">=</span> Iter<span class="token punctuation">.</span><span class="token function">iota</span><span class="token punctuation">(</span><span class="token number">0</span><span class="token punctuation">,</span> <span class="token number">1</span><span class="token punctuation">)</span><span class="token punctuation">:</span><span class="token function">Take</span><span class="token punctuation">(</span><span class="token number">3</span><span class="token punctuation">)</span>
+
+<span class="token function">assert</span><span class="token punctuation">(</span>Iterator<span class="token punctuation">.</span><span class="token function">Next</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token operator">==</span> <span class="token number">1</span><span class="token punctuation">)</span>
+<span class="token function">assert</span><span class="token punctuation">(</span>Iterator<span class="token punctuation">.</span><span class="token function">Next</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token operator">==</span> <span class="token number">2</span><span class="token punctuation">)</span>
+<span class="token function">assert</span><span class="token punctuation">(</span>Iterator<span class="token punctuation">.</span><span class="token function">Next</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token operator">==</span> <span class="token number">3</span><span class="token punctuation">)</span>
+<span class="token function">assert</span><span class="token punctuation">(</span>Iterator<span class="token punctuation">.</span><span class="token function">Next</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token operator">==</span> <span class="token keyword">nil</span><span class="token punctuation">)</span>
+</code></pre>
+</div><div class="divider_rE5g"></div><h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="Zip"><code style="text-decoration:none">Zip</code><a href="#Zip" class="hash-link" aria-label="Direct link to Zip" title="Direct link to Zip" translate="no">​</a></h3><span class="docTag__6UZ" style="border-color:#ff5252;color:#ff5252">Adapters</span><div class="repositoryDetailsContainer_BPdw"><a class="sourceButton_sEho" href="https://github.com/MiaGobble/Praxis/blob/main/src/Packages/Iter/init.luau#L339"><div class="sourceButtonText_Vh0m">&lt;/&gt;</div></a></div><div class="memberString_GwaU"><code>Iter<!-- -->.</code><code class="green_DgR4">Zip</code><code>(</code><div class="inset_uKQm"><div><code>self<!-- -->: </code><code class="blue_P4bS"><a style="text-decoration:underline;color:inherit" href="/api/Iter">Iter</a></code><code class="op_lSLc">&lt;</code><code class="blue_P4bS">A</code><code class="op_lSLc">&gt;</code><code>,</code></div><div><code>other<!-- -->: </code><code class="blue_P4bS"><a style="text-decoration:underline;color:inherit" href="/api/Iter">Iter</a></code><code class="op_lSLc">&lt;</code><code class="blue_P4bS">B</code><code class="op_lSLc">&gt;</code></div></div><code>) → </code><code class="blue_P4bS"><a style="text-decoration:underline;color:inherit" href="/api/Iter">Iter</a></code><code class="op_lSLc">&lt;</code><code class="blue_P4bS">Pair</code><code class="op_lSLc">&lt;</code><code class="blue_P4bS">A,</code><code class="blue_P4bS">B</code><code class="op_lSLc">&gt;</code><code class="op_lSLc">&gt;</code></div><div>
+<p>"Zips up" two iterators into a single Iterator of pairs.</p>
+<p>
+  <code>Zip()</code> returns a new Iterator that will iterate over two other iterators, returning a <code>Pair</code> where the first element comes from the first Iterator, and the second
+  element comes from the second Iterator.
+</p>
+<p>In other words, it zips two iterators together, into a single one.</p>
+<p>
+  If either Iterator returns <code>nil</code>, next from the zipped Iterator will return <code>nil</code>. If the zipped Iterator has no more elements to return then each further attempt to
+  advance it will first try to advance the first Iterator at most one time and if it still yielded an item try to advance the second Iterator at most one time.
+</p>
+<pre class="language-lua"><code class="language-lua"><span class="token keyword">local</span> A <span class="token operator">=</span> Iter<span class="token punctuation">.</span><span class="token function">fromValues</span><span class="token punctuation">(</span><span class="token punctuation">{</span> <span class="token number">1</span><span class="token punctuation">,</span> <span class="token number">2</span><span class="token punctuation">,</span> <span class="token number">3</span> <span class="token punctuation">}</span><span class="token punctuation">)</span>
+<span class="token keyword">local</span> B <span class="token operator">=</span> Iter<span class="token punctuation">.</span><span class="token function">fromValues</span><span class="token punctuation">(</span><span class="token punctuation">{</span> <span class="token number">4</span><span class="token punctuation">,</span> <span class="token number">5</span><span class="token punctuation">,</span> <span class="token number">6</span> <span class="token punctuation">}</span><span class="token punctuation">)</span>
+
+<span class="token keyword">local</span> Zipped <span class="token operator">=</span> A<span class="token punctuation">:</span><span class="token function">Zip</span><span class="token punctuation">(</span>B<span class="token punctuation">)</span>
+
+<span class="token comment">-- This will *not* work in actual Luau code, but you get the idea.</span>
+<span class="token function">assert</span><span class="token punctuation">(</span>Zipped<span class="token punctuation">.</span><span class="token function">Next</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token operator">==</span> <span class="token punctuation">{</span> First <span class="token operator">=</span> <span class="token number">1</span><span class="token punctuation">,</span> Second <span class="token operator">=</span> <span class="token number">4</span> <span class="token punctuation">}</span><span class="token punctuation">)</span>
+<span class="token function">assert</span><span class="token punctuation">(</span>Zipped<span class="token punctuation">.</span><span class="token function">Next</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token operator">==</span> <span class="token punctuation">{</span> First <span class="token operator">=</span> <span class="token number">2</span><span class="token punctuation">,</span> Second <span class="token operator">=</span> <span class="token number">5</span> <span class="token punctuation">}</span><span class="token punctuation">)</span>
+<span class="token function">assert</span><span class="token punctuation">(</span>Zipped<span class="token punctuation">.</span><span class="token function">Next</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token operator">==</span> <span class="token punctuation">{</span> First <span class="token operator">=</span> <span class="token number">3</span><span class="token punctuation">,</span> Second <span class="token operator">=</span> <span class="token number">6</span> <span class="token punctuation">}</span><span class="token punctuation">)</span>
+<span class="token function">assert</span><span class="token punctuation">(</span>Zipped<span class="token punctuation">.</span><span class="token function">Next</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token operator">==</span> <span class="token keyword">nil</span><span class="token punctuation">)</span>
+</code></pre>
+</div><div class="divider_rE5g"></div><h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="Enumerate"><code style="text-decoration:none">Enumerate</code><a href="#Enumerate" class="hash-link" aria-label="Direct link to Enumerate" title="Direct link to Enumerate" translate="no">​</a></h3><span class="docTag__6UZ" style="border-color:#ff5252;color:#ff5252">Adapters</span><div class="repositoryDetailsContainer_BPdw"><a class="sourceButton_sEho" href="https://github.com/MiaGobble/Praxis/blob/main/src/Packages/Iter/init.luau#L388"><div class="sourceButtonText_Vh0m">&lt;/&gt;</div></a></div><div class="memberString_GwaU"><code>Iter<!-- -->.</code><code class="green_DgR4">Enumerate</code><code>(</code><code>self<!-- -->: </code><code class="blue_P4bS"><a style="text-decoration:underline;color:inherit" href="/api/Iter">Iter</a></code><code class="op_lSLc">&lt;</code><code class="blue_P4bS">T</code><code class="op_lSLc">&gt;</code><code>) → </code><code class="blue_P4bS"><a style="text-decoration:underline;color:inherit" href="/api/Iter">Iter</a></code><code class="op_lSLc">&lt;</code><code class="blue_P4bS">Pair</code><code class="op_lSLc">&lt;</code><code class="blue_P4bS">number,</code><code class="blue_P4bS">T</code><code class="op_lSLc">&gt;</code><code class="op_lSLc">&gt;</code></div><div>
+<p>Creates an Iterator which gives the current iteration count as well as the next value.</p>
+<p>The Iterator returned yields pairs <code>(i, val)</code>, where <code>i</code> is the current index of iteration and <code>val</code> is the value returned by the Iterator.</p>
+<pre class="language-lua"><code class="language-lua"><span class="token keyword">local</span> MyTable <span class="token operator">=</span> <span class="token punctuation">{</span> <span class="token string">"A"</span><span class="token punctuation">,</span> <span class="token string">"B"</span><span class="token punctuation">,</span> <span class="token string">"C"</span> <span class="token punctuation">}</span>
+
+<span class="token keyword">local</span> Enumerated <span class="token operator">=</span> Iter<span class="token punctuation">.</span><span class="token function">fromValues</span><span class="token punctuation">(</span>MyTable<span class="token punctuation">)</span><span class="token punctuation">:</span><span class="token function">Enumerate</span><span class="token punctuation">(</span><span class="token punctuation">)</span>
+
+<span class="token comment">-- This will *not* work in actual Luau code, but you get the idea.</span>
+<span class="token function">assert</span><span class="token punctuation">(</span>Enumerated<span class="token punctuation">.</span><span class="token function">Next</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token operator">==</span> <span class="token punctuation">{</span> First <span class="token operator">=</span> <span class="token number">1</span><span class="token punctuation">,</span> Second <span class="token operator">=</span> <span class="token string">"A"</span> <span class="token punctuation">}</span><span class="token punctuation">)</span>
+<span class="token function">assert</span><span class="token punctuation">(</span>Enumerated<span class="token punctuation">.</span><span class="token function">Next</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token operator">==</span> <span class="token punctuation">{</span> First <span class="token operator">=</span> <span class="token number">2</span><span class="token punctuation">,</span> Second <span class="token operator">=</span> <span class="token string">"B"</span> <span class="token punctuation">}</span><span class="token punctuation">)</span>
+<span class="token function">assert</span><span class="token punctuation">(</span>Enumerated<span class="token punctuation">.</span><span class="token function">Next</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token operator">==</span> <span class="token punctuation">{</span> First <span class="token operator">=</span> <span class="token number">3</span><span class="token punctuation">,</span> Second <span class="token operator">=</span> <span class="token string">"C"</span> <span class="token punctuation">}</span><span class="token punctuation">)</span>
+<span class="token function">assert</span><span class="token punctuation">(</span>Enumerated<span class="token punctuation">.</span><span class="token function">Next</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token operator">==</span> <span class="token keyword">nil</span><span class="token punctuation">)</span>
+</code></pre>
+</div><div class="divider_rE5g"></div><h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="Fold"><code style="text-decoration:none">Fold</code><a href="#Fold" class="hash-link" aria-label="Direct link to Fold" title="Direct link to Fold" translate="no">​</a></h3><span class="docTag__6UZ" style="border-color:#218c74;color:#218c74">Consumers</span><div class="repositoryDetailsContainer_BPdw"><a class="sourceButton_sEho" href="https://github.com/MiaGobble/Praxis/blob/main/src/Packages/Iter/init.luau#L425"><div class="sourceButtonText_Vh0m">&lt;/&gt;</div></a></div><div class="memberString_GwaU"><code>Iter<!-- -->.</code><code class="green_DgR4">Fold</code><code>(</code><div class="inset_uKQm"><div><code>self<!-- -->: </code><code class="blue_P4bS"><a style="text-decoration:underline;color:inherit" href="/api/Iter">Iter</a></code><code class="op_lSLc">&lt;</code><code class="blue_P4bS">T</code><code class="op_lSLc">&gt;</code><code>,</code></div><div><code>initial<!-- -->: </code><code class="blue_P4bS">T</code><code>,</code></div><div><code>folder<!-- -->: </code><code class="purple_ieR2">(</code><div class="inset_uKQm"><code class="blue_P4bS">A</code><code class="purple_ieR2">,</code></div><div class="inset_uKQm"><code class="blue_P4bS">T</code></div><code class="purple_ieR2">)</code><code class="purple_ieR2"> → </code><code class="blue_P4bS">A</code></div></div><code>) → </code><code class="blue_P4bS">A</code></div><div>
+<p>Folds every element into an accumulator by applying an operation, returning the final result.</p>
+<p>
+  <code>Fold()</code> takes two arguments: an initial value, and a function with two arguments: an <code>accumulator</code>, and an element. The function returns the value that the
+  accumulator should have for the next iteration.
+</p>
+<p>The initial value is the value the accumulator will have on the first call.</p>
+<p>After applying this function to every element of the Iterator, <code>Fold()</code> returns the accumulator.</p>
+<p>Folding is useful whenever you have a collection of something, and want to produce a single value from it.</p>
+<pre class="language-lua"><code class="language-lua"><span class="token keyword">local</span> A <span class="token operator">=</span> <span class="token punctuation">{</span> <span class="token number">1</span><span class="token punctuation">,</span> <span class="token number">2</span><span class="token punctuation">,</span> <span class="token number">3</span> <span class="token punctuation">}</span>
+
+<span class="token keyword">local</span> Sum <span class="token operator">=</span> Iter<span class="token punctuation">.</span><span class="token function">fromValues</span><span class="token punctuation">(</span>A<span class="token punctuation">)</span><span class="token punctuation">:</span><span class="token function">Fold</span><span class="token punctuation">(</span><span class="token number">0</span><span class="token punctuation">,</span> <span class="token keyword">function</span><span class="token punctuation">(</span>acc<span class="token punctuation">:</span> number<span class="token punctuation">,</span> x<span class="token punctuation">:</span> number<span class="token punctuation">)</span>
+	<span class="token keyword">return</span> acc <span class="token operator">+</span> x
+<span class="token keyword">end</span><span class="token punctuation">)</span>
+
+<span class="token function">assert</span><span class="token punctuation">(</span>Sum <span class="token operator">==</span> <span class="token number">6</span><span class="token punctuation">)</span>
+</code></pre>
+</div><div class="divider_rE5g"></div><h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="Reduce"><code style="text-decoration:none">Reduce</code><a href="#Reduce" class="hash-link" aria-label="Direct link to Reduce" title="Direct link to Reduce" translate="no">​</a></h3><span class="docTag__6UZ" style="border-color:#218c74;color:#218c74">Consumers</span><div class="repositoryDetailsContainer_BPdw"><a class="sourceButton_sEho" href="https://github.com/MiaGobble/Praxis/blob/main/src/Packages/Iter/init.luau#L462"><div class="sourceButtonText_Vh0m">&lt;/&gt;</div></a></div><div class="memberString_GwaU"><code>Iter<!-- -->.</code><code class="green_DgR4">Reduce</code><code>(</code><div class="inset_uKQm"><div><code>self<!-- -->: </code><code class="blue_P4bS"><a style="text-decoration:underline;color:inherit" href="/api/Iter">Iter</a></code><code class="op_lSLc">&lt;</code><code class="blue_P4bS">T</code><code class="op_lSLc">&gt;</code><code>,</code></div><div><code>reducer<!-- -->: </code><code class="purple_ieR2">(</code><div class="inset_uKQm"><code class="blue_P4bS">T</code><code class="purple_ieR2">,</code></div><div class="inset_uKQm"><code class="blue_P4bS">T</code></div><code class="purple_ieR2">)</code><code class="purple_ieR2"> → </code><code class="blue_P4bS">T</code></div></div><code>) → </code><code class="blue_P4bS">T?</code></div><div>
+<p>Reduces the elements to a single one, by repeatedly applying a reducing operation.</p>
+<p>If the Iterator is empty, returns <code>nil</code>; otherwise, returns the result of the reduction.</p>
+<p>
+  The reducing function is a function with two arguments: an ‘accumulator’, and an element. For iterators with at least one element, this is the same as <code>Fold()</code> with
+  the first element of the Iterator as the initial accumulator value, folding every subsequent element into it.
+</p>
+<pre class="language-lua"><code class="language-lua"><span class="token keyword">local</span> Reduced <span class="token operator">=</span> Iter<span class="token punctuation">.</span><span class="token function">iota</span><span class="token punctuation">(</span><span class="token number">0</span><span class="token punctuation">,</span> <span class="token number">1</span><span class="token punctuation">)</span><span class="token punctuation">:</span><span class="token function">Take</span><span class="token punctuation">(</span><span class="token number">10</span><span class="token punctuation">)</span><span class="token punctuation">:</span><span class="token function">Reduce</span><span class="token punctuation">(</span><span class="token keyword">function</span><span class="token punctuation">(</span>acc<span class="token punctuation">:</span> number<span class="token punctuation">,</span> e<span class="token punctuation">:</span> number<span class="token punctuation">)</span>
+	<span class="token keyword">return</span> acc <span class="token operator">+</span> e
+<span class="token keyword">end</span><span class="token punctuation">)</span>
+<span class="token function">assert</span><span class="token punctuation">(</span>Reduced <span class="token operator">==</span> <span class="token number">45</span><span class="token punctuation">)</span>
+
+<span class="token comment">-- Which is equivalent to doing it with `Fold`:</span>
+<span class="token keyword">local</span> Folded <span class="token operator">=</span> Iter<span class="token punctuation">.</span><span class="token function">iota</span><span class="token punctuation">(</span><span class="token number">0</span><span class="token punctuation">,</span> <span class="token number">1</span><span class="token punctuation">)</span><span class="token punctuation">:</span><span class="token function">Take</span><span class="token punctuation">(</span><span class="token number">10</span><span class="token punctuation">)</span><span class="token punctuation">:</span><span class="token function">Fold</span><span class="token punctuation">(</span><span class="token number">0</span><span class="token punctuation">,</span> <span class="token keyword">function</span><span class="token punctuation">(</span>acc<span class="token punctuation">:</span> number<span class="token punctuation">,</span> e<span class="token punctuation">:</span> number<span class="token punctuation">)</span>
+	<span class="token keyword">return</span> acc <span class="token operator">+</span> e
+<span class="token keyword">end</span><span class="token punctuation">)</span>
+<span class="token function">assert</span><span class="token punctuation">(</span>Reduced <span class="token operator">==</span> Folded<span class="token punctuation">)</span>
+</code></pre>
+</div><div class="divider_rE5g"></div><h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="ForEach"><code style="text-decoration:none">ForEach</code><a href="#ForEach" class="hash-link" aria-label="Direct link to ForEach" title="Direct link to ForEach" translate="no">​</a></h3><span class="docTag__6UZ" style="border-color:#218c74;color:#218c74">Consumers</span><div class="repositoryDetailsContainer_BPdw"><a class="sourceButton_sEho" href="https://github.com/MiaGobble/Praxis/blob/main/src/Packages/Iter/init.luau#L485"><div class="sourceButtonText_Vh0m">&lt;/&gt;</div></a></div><div class="memberString_GwaU"><code>Iter<!-- -->.</code><code class="green_DgR4">ForEach</code><code>(</code><div class="inset_uKQm"><div><code>self<!-- -->: </code><code class="blue_P4bS"><a style="text-decoration:underline;color:inherit" href="/api/Iter">Iter</a></code><code class="op_lSLc">&lt;</code><code class="blue_P4bS">T</code><code class="op_lSLc">&gt;</code><code>,</code></div><div><code>callback<!-- -->: </code><code class="purple_ieR2">(</code><code class="blue_P4bS">T</code><code class="purple_ieR2">)</code><code class="purple_ieR2"> → </code><code class="purple_ieR2">(</code><code class="purple_ieR2">)</code></div></div><code>) → </code><code>(</code><code>)</code></div><div>
+<p>Calls a function on each element of an Iterator.</p>
+<pre class="language-lua"><code class="language-lua"><span class="token comment">-- Prints all the values from the Iterator.</span>
+<span class="token keyword">local</span> A <span class="token operator">=</span> Iter<span class="token punctuation">.</span><span class="token function">fromValues</span><span class="token punctuation">(</span><span class="token punctuation">{</span> <span class="token number">1</span><span class="token punctuation">,</span> <span class="token number">2</span><span class="token punctuation">,</span> <span class="token number">3</span><span class="token punctuation">,</span> <span class="token number">4</span><span class="token punctuation">,</span> <span class="token number">5</span> <span class="token punctuation">}</span><span class="token punctuation">)</span><span class="token punctuation">:</span><span class="token function">ForEach</span><span class="token punctuation">(</span>print<span class="token punctuation">)</span>
+</code></pre>
+</div><div class="divider_rE5g"></div><h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="Drain"><code style="text-decoration:none">Drain</code><a href="#Drain" class="hash-link" aria-label="Direct link to Drain" title="Direct link to Drain" translate="no">​</a></h3><span class="docTag__6UZ" style="border-color:#218c74;color:#218c74">Consumers</span><div class="repositoryDetailsContainer_BPdw"><a class="sourceButton_sEho" href="https://github.com/MiaGobble/Praxis/blob/main/src/Packages/Iter/init.luau#L500"><div class="sourceButtonText_Vh0m">&lt;/&gt;</div></a></div><div class="memberString_GwaU"><code>Iter<!-- -->.</code><code class="green_DgR4">Drain</code><code>(</code><code>self<!-- -->: </code><code class="blue_P4bS"><a style="text-decoration:underline;color:inherit" href="/api/Iter">Iter</a></code><code class="op_lSLc">&lt;</code><code class="blue_P4bS">T</code><code class="op_lSLc">&gt;</code><code>) → </code><code>(</code><code>)</code></div><div>
+<p>Consumes the Iterator without yielding a result.</p>
+</div><div class="divider_rE5g"></div><h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="Any"><code style="text-decoration:none">Any</code><a href="#Any" class="hash-link" aria-label="Direct link to Any" title="Direct link to Any" translate="no">​</a></h3><span class="docTag__6UZ" style="border-color:#218c74;color:#218c74">Consumers</span><div class="repositoryDetailsContainer_BPdw"><a class="sourceButton_sEho" href="https://github.com/MiaGobble/Praxis/blob/main/src/Packages/Iter/init.luau#L537"><div class="sourceButtonText_Vh0m">&lt;/&gt;</div></a></div><div class="memberString_GwaU"><code>Iter<!-- -->.</code><code class="green_DgR4">Any</code><code>(</code><div class="inset_uKQm"><div><code>self<!-- -->: </code><code class="blue_P4bS"><a style="text-decoration:underline;color:inherit" href="/api/Iter">Iter</a></code><code class="op_lSLc">&lt;</code><code class="blue_P4bS">T</code><code class="op_lSLc">&gt;</code><code>,</code></div><div><code>predicate<!-- -->: </code><code class="purple_ieR2">(</code><code class="blue_P4bS">T</code><code class="purple_ieR2">)</code><code class="purple_ieR2"> → </code><code class="blue_P4bS">boolean</code></div></div><code>) → </code><code class="blue_P4bS">boolean</code></div><div>
+<p>Tests if any element of the Iterator matches a predicate.</p>
+<p>
+  <code>Any()</code> takes a function that returns <code>true</code> or <code>false</code>. It applies this function to each element of the Iterator, and if any of them return <code>true</code>, then so does <code>Any()</code>.
+  If they all return <code>false</code>, it returns <code>false</code>.
+</p>
+<p><code>Any()</code> is short-circuiting; in other words, it will stop processing as soon as it finds a <code>true</code>, given that no matter what else happens, the result will also be <code>true</code>.</p>
+<p>An empty Iterator returns <code>false</code>.</p>
+<pre class="language-lua"><code class="language-lua"><span class="token keyword">local</span> A <span class="token operator">=</span> Iter<span class="token punctuation">.</span><span class="token function">fromValues</span><span class="token punctuation">(</span><span class="token punctuation">{</span> <span class="token number">1</span><span class="token punctuation">,</span> <span class="token number">2</span><span class="token punctuation">,</span> <span class="token number">3</span> <span class="token punctuation">}</span><span class="token punctuation">)</span>
+
+<span class="token keyword">local</span> <span class="token keyword">function</span> <span class="token function">IsPositive</span><span class="token punctuation">(</span>x<span class="token punctuation">:</span> number<span class="token punctuation">)</span><span class="token punctuation">:</span> boolean
+	<span class="token keyword">return</span> x <span class="token operator">></span> <span class="token number">0</span>
+<span class="token keyword">end</span>
+<span class="token keyword">local</span> <span class="token keyword">function</span> <span class="token function">IsNegative</span><span class="token punctuation">(</span>x<span class="token punctuation">:</span> number<span class="token punctuation">)</span><span class="token punctuation">:</span> boolean
+	<span class="token keyword">return</span> x <span class="token operator">&#x3C;</span> <span class="token number">0</span>
+<span class="token keyword">end</span>
+
+<span class="token function">assert</span><span class="token punctuation">(</span>A<span class="token punctuation">:</span><span class="token function">Any</span><span class="token punctuation">(</span>IsPositive<span class="token punctuation">)</span><span class="token punctuation">)</span>
+<span class="token function">assert</span><span class="token punctuation">(</span><span class="token keyword">not</span> A<span class="token punctuation">:</span><span class="token function">Any</span><span class="token punctuation">(</span>IsNegative<span class="token punctuation">)</span><span class="token punctuation">)</span>
+</code></pre>
+</div><div class="divider_rE5g"></div><h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="All"><code style="text-decoration:none">All</code><a href="#All" class="hash-link" aria-label="Direct link to All" title="Direct link to All" translate="no">​</a></h3><span class="docTag__6UZ" style="border-color:#218c74;color:#218c74">Consumers</span><div class="repositoryDetailsContainer_BPdw"><a class="sourceButton_sEho" href="https://github.com/MiaGobble/Praxis/blob/main/src/Packages/Iter/init.luau#L574"><div class="sourceButtonText_Vh0m">&lt;/&gt;</div></a></div><div class="memberString_GwaU"><code>Iter<!-- -->.</code><code class="green_DgR4">All</code><code>(</code><div class="inset_uKQm"><div><code>self<!-- -->: </code><code class="blue_P4bS"><a style="text-decoration:underline;color:inherit" href="/api/Iter">Iter</a></code><code class="op_lSLc">&lt;</code><code class="blue_P4bS">T</code><code class="op_lSLc">&gt;</code><code>,</code></div><div><code>predicate<!-- -->: </code><code class="purple_ieR2">(</code><code class="blue_P4bS">T</code><code class="purple_ieR2">)</code><code class="purple_ieR2"> → </code><code class="blue_P4bS">boolean</code></div></div><code>) → </code><code class="blue_P4bS">boolean</code></div><div>
+<p>Tests if every element of the Iterator matches a predicate.</p>
+<p>
+  <code>All()</code> takes a function that returns true or <code>false</code>. It applies this function to each element of the Iterator, and if they all return <code>true</code>, then so does <code>All()</code>.
+  If any of them return <code>false</code>, it returns <code>false</code>.
+</p>
+<p><code>All()</code> is short-circuiting; in other words, it will stop processing as soon as it finds a <code>false</code>, given that no matter what else happens, the result will also be <code>false</code>.</p>
+<p>An empty Iterator returns <code>true</code>.</p>
+<pre class="language-lua"><code class="language-lua"><span class="token keyword">local</span> A <span class="token operator">=</span> Iter<span class="token punctuation">.</span><span class="token function">fromValues</span><span class="token punctuation">(</span><span class="token punctuation">{</span> <span class="token number">1</span><span class="token punctuation">,</span> <span class="token number">2</span><span class="token punctuation">,</span> <span class="token number">3</span> <span class="token punctuation">}</span><span class="token punctuation">)</span>
+
+<span class="token keyword">local</span> <span class="token keyword">function</span> <span class="token function">IsGreaterThanTwo</span><span class="token punctuation">(</span>x<span class="token punctuation">:</span> number<span class="token punctuation">)</span>
+	<span class="token keyword">return</span> x <span class="token operator">></span> <span class="token number">2</span>
+<span class="token keyword">end</span>
+
+<span class="token function">assert</span><span class="token punctuation">(</span><span class="token keyword">not</span> A<span class="token punctuation">:</span><span class="token function">All</span><span class="token punctuation">(</span>IsGreaterThanTwo<span class="token punctuation">)</span><span class="token punctuation">)</span>
+</code></pre>
+</div><div class="divider_rE5g"></div><h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="Find"><code style="text-decoration:none">Find</code><a href="#Find" class="hash-link" aria-label="Direct link to Find" title="Direct link to Find" translate="no">​</a></h3><span class="docTag__6UZ" style="border-color:#218c74;color:#218c74">Consumers</span><div class="repositoryDetailsContainer_BPdw"><a class="sourceButton_sEho" href="https://github.com/MiaGobble/Praxis/blob/main/src/Packages/Iter/init.luau#L606"><div class="sourceButtonText_Vh0m">&lt;/&gt;</div></a></div><div class="memberString_GwaU"><code>Iter<!-- -->.</code><code class="green_DgR4">Find</code><code>(</code><div class="inset_uKQm"><div><code>self<!-- -->: </code><code class="blue_P4bS"><a style="text-decoration:underline;color:inherit" href="/api/Iter">Iter</a></code><code class="op_lSLc">&lt;</code><code class="blue_P4bS">T</code><code class="op_lSLc">&gt;</code><code>,</code></div><div><code>predicate<!-- -->: </code><code class="purple_ieR2">(</code><code class="blue_P4bS">T</code><code class="purple_ieR2">)</code><code class="purple_ieR2"> → </code><code class="blue_P4bS">boolean</code></div></div><code>) → </code><code class="blue_P4bS">T?</code></div><div>
+<p>Searches for an element of an Iterator that satisfies a predicate.</p>
+<p>
+  <code>Find()</code> takes a function that returns <code>true</code> or <code>false</code>. It applies this function to each element of the Iterator, and if any of them
+  return <code>true</code>, then <code>Find()</code> returns the element. If they all return <code>false</code>, it returns <code>nil</code>.
+</p>
+<p><code>Find()</code> is short-circuiting; in other words, it will stop processing as soon as the function returns <code>true</code>.</p>
+<pre class="language-lua"><code class="language-lua"><span class="token keyword">local</span> A <span class="token operator">=</span> Iter<span class="token punctuation">.</span><span class="token function">fromValues</span><span class="token punctuation">(</span><span class="token punctuation">{</span> <span class="token number">1</span><span class="token punctuation">,</span> <span class="token number">2</span><span class="token punctuation">,</span> <span class="token number">3</span><span class="token punctuation">,</span> <span class="token number">4</span> <span class="token punctuation">}</span><span class="token punctuation">)</span>
+
+<span class="token function">assert</span><span class="token punctuation">(</span>A<span class="token punctuation">:</span><span class="token function">Find</span><span class="token punctuation">(</span><span class="token keyword">function</span><span class="token punctuation">(</span>x<span class="token punctuation">)</span> <span class="token keyword">return</span> x <span class="token operator">==</span> <span class="token number">2</span> <span class="token keyword">end</span><span class="token punctuation">)</span> <span class="token operator">==</span> <span class="token number">2</span><span class="token punctuation">)</span>
+<span class="token function">assert</span><span class="token punctuation">(</span>A<span class="token punctuation">:</span><span class="token function">Find</span><span class="token punctuation">(</span><span class="token keyword">function</span><span class="token punctuation">(</span>x<span class="token punctuation">)</span> <span class="token keyword">return</span> x <span class="token operator">==</span> <span class="token number">5</span> <span class="token keyword">end</span><span class="token punctuation">)</span> <span class="token operator">==</span> <span class="token keyword">nil</span><span class="token punctuation">)</span>
+</code></pre>
+</div><div class="divider_rE5g"></div><h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="Position"><code style="text-decoration:none">Position</code><a href="#Position" class="hash-link" aria-label="Direct link to Position" title="Direct link to Position" translate="no">​</a></h3><span class="docTag__6UZ" style="border-color:#218c74;color:#218c74">Consumers</span><div class="repositoryDetailsContainer_BPdw"><a class="sourceButton_sEho" href="https://github.com/MiaGobble/Praxis/blob/main/src/Packages/Iter/init.luau#L631"><div class="sourceButtonText_Vh0m">&lt;/&gt;</div></a></div><div class="memberString_GwaU"><code>Iter<!-- -->.</code><code class="green_DgR4">Position</code><code>(</code><div class="inset_uKQm"><div><code>self<!-- -->: </code><code class="blue_P4bS"><a style="text-decoration:underline;color:inherit" href="/api/Iter">Iter</a></code><code class="op_lSLc">&lt;</code><code class="blue_P4bS">T</code><code class="op_lSLc">&gt;</code><code>,</code></div><div><code>predicate<!-- -->: </code><code class="purple_ieR2">(</code><code class="blue_P4bS">T</code><code class="purple_ieR2">)</code><code class="purple_ieR2"> → </code><code class="blue_P4bS">boolean</code></div></div><code>) → </code><code class="blue_P4bS">number?</code></div><div>
+<p>Searches for an element in an Iterator, returning its index.</p>
+<p>
+  <code>Position()</code> takes a function that returns <code>true</code> or <code>false</code>. It applies this function to each element of the Iterator, and if one
+  of them returns <code>true</code>, then <code>Position()</code> returns the index. If all of them return <code>false</code>, it returns <code>nil</code>.
+</p>
+<p><code>Position()</code> is short-circuiting; in other words, it will stop processing as soon as it finds a <code>true</code>.</p>
+</div><div class="divider_rE5g"></div><h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="Count"><code style="text-decoration:none">Count</code><a href="#Count" class="hash-link" aria-label="Direct link to Count" title="Direct link to Count" translate="no">​</a></h3><span class="docTag__6UZ" style="border-color:#218c74;color:#218c74">Consumers</span><div class="repositoryDetailsContainer_BPdw"><a class="sourceButton_sEho" href="https://github.com/MiaGobble/Praxis/blob/main/src/Packages/Iter/init.luau#L660"><div class="sourceButtonText_Vh0m">&lt;/&gt;</div></a></div><div class="memberString_GwaU"><code>Iter<!-- -->.</code><code class="green_DgR4">Count</code><code>(</code><code>self<!-- -->: </code><code class="blue_P4bS"><a style="text-decoration:underline;color:inherit" href="/api/Iter">Iter</a></code><code class="op_lSLc">&lt;</code><code class="blue_P4bS">T</code><code class="op_lSLc">&gt;</code><code>) → </code><code class="blue_P4bS">number</code></div><div>
+<p>Consumes the Iterator, counting the number of iterations and returning it.</p>
+<pre class="language-lua"><code class="language-lua"><span class="token keyword">local</span> A <span class="token operator">=</span> Iter<span class="token punctuation">.</span><span class="token function">fromValues</span><span class="token punctuation">(</span><span class="token punctuation">{</span> <span class="token number">1</span><span class="token punctuation">,</span> <span class="token number">2</span><span class="token punctuation">,</span> <span class="token number">3</span> <span class="token punctuation">}</span><span class="token punctuation">)</span>
+<span class="token function">assert</span><span class="token punctuation">(</span>A<span class="token punctuation">:</span><span class="token function">Count</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token operator">==</span> <span class="token number">3</span><span class="token punctuation">)</span>
+
+<span class="token keyword">local</span> B <span class="token operator">=</span> Iter<span class="token punctuation">.</span><span class="token function">fromValues</span><span class="token punctuation">(</span><span class="token punctuation">{</span> <span class="token number">1</span><span class="token punctuation">,</span> <span class="token number">2</span><span class="token punctuation">,</span> <span class="token number">3</span><span class="token punctuation">,</span> <span class="token number">4</span><span class="token punctuation">,</span> <span class="token number">5</span> <span class="token punctuation">}</span><span class="token punctuation">)</span>
+<span class="token function">assert</span><span class="token punctuation">(</span>B<span class="token punctuation">:</span><span class="token function">Count</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token operator">==</span> <span class="token number">5</span><span class="token punctuation">)</span>
+</code></pre>
+</div><div class="divider_rE5g"></div><h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="Collect"><code style="text-decoration:none">Collect</code><a href="#Collect" class="hash-link" aria-label="Direct link to Collect" title="Direct link to Collect" translate="no">​</a></h3><span class="docTag__6UZ" style="border-color:#218c74;color:#218c74">Consumers</span><div class="repositoryDetailsContainer_BPdw"><a class="sourceButton_sEho" href="https://github.com/MiaGobble/Praxis/blob/main/src/Packages/Iter/init.luau#L692"><div class="sourceButtonText_Vh0m">&lt;/&gt;</div></a></div><div class="memberString_GwaU"><code>Iter<!-- -->.</code><code class="green_DgR4">Collect</code><code>(</code><code>self<!-- -->: </code><code class="blue_P4bS"><a style="text-decoration:underline;color:inherit" href="/api/Iter">Iter</a></code><code class="op_lSLc">&lt;</code><code class="blue_P4bS">T</code><code class="op_lSLc">&gt;</code><code>) → </code><code class="purple_ieR2">{</code><code class="blue_P4bS">T</code><code class="purple_ieR2">}</code></div><div>
+<p>Transforms an Iterator into a collection.</p>
+<p>In other words, this function <code>collects</code> all the elements of the Iterator, and returns them in a <code>table</code>.</p>
+<pre class="language-lua"><code class="language-lua"><span class="token keyword">local</span> A <span class="token operator">=</span> Iter<span class="token punctuation">.</span><span class="token function">fromValues</span><span class="token punctuation">(</span><span class="token punctuation">{</span> <span class="token number">1</span><span class="token punctuation">,</span> <span class="token number">2</span><span class="token punctuation">,</span> <span class="token number">3</span> <span class="token punctuation">}</span><span class="token punctuation">)</span>
+<span class="token keyword">local</span> Doubled <span class="token operator">=</span> A<span class="token punctuation">:</span><span class="token function">Map</span><span class="token punctuation">(</span><span class="token keyword">function</span><span class="token punctuation">(</span>x<span class="token punctuation">:</span> number<span class="token punctuation">)</span>
+	<span class="token keyword">return</span> x <span class="token operator">*</span> <span class="token number">2</span>
+<span class="token keyword">end</span><span class="token punctuation">)</span><span class="token punctuation">:</span><span class="token function">Collect</span><span class="token punctuation">(</span><span class="token punctuation">)</span>
+
+<span class="token function">assert</span><span class="token punctuation">(</span>Doubled<span class="token punctuation">[</span><span class="token number">1</span><span class="token punctuation">]</span> <span class="token operator">==</span> <span class="token number">2</span><span class="token punctuation">)</span>
+<span class="token function">assert</span><span class="token punctuation">(</span>Doubled<span class="token punctuation">[</span><span class="token number">2</span><span class="token punctuation">]</span> <span class="token operator">==</span> <span class="token number">4</span><span class="token punctuation">)</span>
+<span class="token function">assert</span><span class="token punctuation">(</span>Doubled<span class="token punctuation">[</span><span class="token number">3</span><span class="token punctuation">]</span> <span class="token operator">==</span> <span class="token number">6</span><span class="token punctuation">)</span>
+</code></pre>
+</div><div class="divider_rE5g"></div><h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="Unzip"><code style="text-decoration:none">Unzip</code><a href="#Unzip" class="hash-link" aria-label="Direct link to Unzip" title="Direct link to Unzip" translate="no">​</a></h3><span class="docTag__6UZ" style="border-color:#218c74;color:#218c74">Consumers</span><div class="repositoryDetailsContainer_BPdw"><a class="sourceButton_sEho" href="https://github.com/MiaGobble/Praxis/blob/main/src/Packages/Iter/init.luau#L734"><div class="sourceButtonText_Vh0m">&lt;/&gt;</div></a></div><div class="memberString_GwaU"><code>Iter<!-- -->.</code><code class="green_DgR4">Unzip</code><code>(</code><code>self<!-- -->: </code><code class="blue_P4bS"><a style="text-decoration:underline;color:inherit" href="/api/Iter">Iter</a></code><code class="op_lSLc">&lt;</code><code class="blue_P4bS">Pair</code><code class="op_lSLc">&lt;</code><code class="blue_P4bS">A,</code><code class="blue_P4bS">B</code><code class="op_lSLc">&gt;</code><code class="op_lSLc">&gt;</code><code>) → </code><code>(</code><div class="inset_uKQm"><div><code class="purple_ieR2">{</code><code class="blue_P4bS">A</code><code class="purple_ieR2">}</code><code>,</code></div><div><code class="purple_ieR2">{</code><code class="blue_P4bS">B</code><code class="purple_ieR2">}</code></div></div><code>)</code></div><div>
+<p>Converts an Iterator of pairs into a pair of tables.</p>
+<p>
+  <code>Unzip()</code> consumes an entire Iterator of pairs, producing two collections: one from the left elements of the pairs, and one from
+  the right elements.
+</p>
+<p>This function is, in some sense, the opposite of <code>Zip()</code>.</p>
+<pre class="language-lua"><code class="language-lua"><span class="token keyword">local</span> FirstIter <span class="token operator">=</span> Iter<span class="token punctuation">.</span><span class="token function">fromValues</span><span class="token punctuation">(</span><span class="token punctuation">{</span> <span class="token number">1</span><span class="token punctuation">,</span> <span class="token number">2</span><span class="token punctuation">,</span> <span class="token number">3</span><span class="token punctuation">,</span> <span class="token number">4</span> <span class="token punctuation">}</span><span class="token punctuation">)</span>
+<span class="token keyword">local</span> SecondIter <span class="token operator">=</span> Iter<span class="token punctuation">.</span><span class="token function">fromValues</span><span class="token punctuation">(</span><span class="token punctuation">{</span> <span class="token number">5</span><span class="token punctuation">,</span> <span class="token number">6</span><span class="token punctuation">,</span> <span class="token number">7</span><span class="token punctuation">,</span> <span class="token number">8</span> <span class="token punctuation">}</span><span class="token punctuation">)</span>
+
+<span class="token comment">-- { First = 1, Second = 5 }, { First = 2, Second = 6 } ...</span>
+<span class="token keyword">local</span> Zipped <span class="token operator">=</span> FirstIter<span class="token punctuation">:</span><span class="token function">Zip</span><span class="token punctuation">(</span>SecondIter<span class="token punctuation">)</span>
+
+<span class="token comment">-- FirstIterValues = { 1, 2, 3, 4 }</span>
+<span class="token comment">-- SecondIterValues = { 5, 6, 7, 8 }</span>
+<span class="token keyword">local</span> FirstIterValues<span class="token punctuation">,</span> SecondIterValues <span class="token operator">=</span> Zipped<span class="token punctuation">:</span><span class="token function">Unzip</span><span class="token punctuation">(</span><span class="token punctuation">)</span>
+</code></pre>
+</div></div></article></div><details><summary>Show raw api</summary><pre style="max-width:100%;white-space:pre-wrap">{
+    &quot;functions&quot;: [
+        {
+            &quot;name&quot;: &quot;new&quot;,
+            &quot;desc&quot;: &quot;Creates a new Iterator, given the `next` and `sizeHint` methods.&quot;,
+            &quot;params&quot;: [
+                {
+                    &quot;name&quot;: &quot;next&quot;,
+                    &quot;desc&quot;: &quot;&quot;,
+                    &quot;lua_type&quot;: &quot;() -&gt; T?&quot;
+                },
+                {
+                    &quot;name&quot;: &quot;sizeHint&quot;,
+                    &quot;desc&quot;: &quot;&quot;,
+                    &quot;lua_type&quot;: &quot;() -&gt; (number, number?)&quot;
+                }
+            ],
+            &quot;returns&quot;: [
+                {
+                    &quot;desc&quot;: &quot;&quot;,
+                    &quot;lua_type&quot;: &quot;Iter&lt;T&gt;&quot;
+                }
+            ],
+            &quot;function_type&quot;: &quot;static&quot;,
+            &quot;tags&quot;: [
+                &quot;Constructors&quot;
+            ],
+            &quot;source&quot;: {
+                &quot;line&quot;: 87,
+                &quot;path&quot;: &quot;src/Packages/Iter/init.luau&quot;
+            }
+        },
+        {
+            &quot;name&quot;: &quot;fromKeys&quot;,
+            &quot;desc&quot;: &quot;Creates and returns an Iterator of the keys of the given iterable.&quot;,
+            &quot;params&quot;: [
+                {
+                    &quot;name&quot;: &quot;iterable&quot;,
+                    &quot;desc&quot;: &quot;&quot;,
+                    &quot;lua_type&quot;: &quot;{ [K]: V }&quot;
+                }
+            ],
+            &quot;returns&quot;: [
+                {
+                    &quot;desc&quot;: &quot;&quot;,
+                    &quot;lua_type&quot;: &quot;Iter&lt;K&gt;&quot;
+                }
+            ],
+            &quot;function_type&quot;: &quot;static&quot;,
+            &quot;tags&quot;: [
+                &quot;Constructors&quot;
+            ],
+            &quot;source&quot;: {
+                &quot;line&quot;: 105,
+                &quot;path&quot;: &quot;src/Packages/Iter/init.luau&quot;
+            }
+        },
+        {
+            &quot;name&quot;: &quot;fromValues&quot;,
+            &quot;desc&quot;: &quot;Creates and returns an Iterator of the values of the given iterable.&quot;,
+            &quot;params&quot;: [
+                {
+                    &quot;name&quot;: &quot;iterable&quot;,
+                    &quot;desc&quot;: &quot;&quot;,
+                    &quot;lua_type&quot;: &quot;{ [K]: V }&quot;
+                }
+            ],
+            &quot;returns&quot;: [
+                {
+                    &quot;desc&quot;: &quot;&quot;,
+                    &quot;lua_type&quot;: &quot;Iter&lt;V&gt;&quot;
+                }
+            ],
+            &quot;function_type&quot;: &quot;static&quot;,
+            &quot;tags&quot;: [
+                &quot;Constructors&quot;
+            ],
+            &quot;source&quot;: {
+                &quot;line&quot;: 128,
+                &quot;path&quot;: &quot;src/Packages/Iter/init.luau&quot;
+            }
+        },
+        {
+            &quot;name&quot;: &quot;empty&quot;,
+            &quot;desc&quot;: &quot;Creates and returns an empty Iterator.&quot;,
+            &quot;params&quot;: [],
+            &quot;returns&quot;: [
+                {
+                    &quot;desc&quot;: &quot;&quot;,
+                    &quot;lua_type&quot;: &quot;Iter&quot;
+                }
+            ],
+            &quot;function_type&quot;: &quot;static&quot;,
+            &quot;tags&quot;: [
+                &quot;Constructors&quot;
+            ],
+            &quot;source&quot;: {
+                &quot;line&quot;: 150,
+                &quot;path&quot;: &quot;src/Packages/Iter/init.luau&quot;
+            }
+        },
+        {
+            &quot;name&quot;: &quot;iota&quot;,
+            &quot;desc&quot;: &quot;Creates a sequential Iterator, starting at `start` and incrementing by `step`.\n\nThe first value returned will always be `start + step` and not `start`.\n\nIts bounds are defined by `(start, inf]`&quot;,
+            &quot;params&quot;: [
+                {
+                    &quot;name&quot;: &quot;start&quot;,
+                    &quot;desc&quot;: &quot;&quot;,
+                    &quot;lua_type&quot;: &quot;number&quot;
+                },
+                {
+                    &quot;name&quot;: &quot;step&quot;,
+                    &quot;desc&quot;: &quot;&quot;,
+                    &quot;lua_type&quot;: &quot;number&quot;
+                }
+            ],
+            &quot;returns&quot;: [
+                {
+                    &quot;desc&quot;: &quot;&quot;,
+                    &quot;lua_type&quot;: &quot;Iter&lt;number&gt;&quot;
+                }
+            ],
+            &quot;function_type&quot;: &quot;static&quot;,
+            &quot;tags&quot;: [
+                &quot;Constructors&quot;
+            ],
+            &quot;source&quot;: {
+                &quot;line&quot;: 173,
+                &quot;path&quot;: &quot;src/Packages/Iter/init.luau&quot;
+            }
+        },
+        {
+            &quot;name&quot;: &quot;Map&quot;,
+            &quot;desc&quot;: &quot;Takes a function and creates an Iterator which calls that function on each element.\n\nIf you have an Iterator that gives you elements of some type `A`, and you want an Iterator of some other type `B`,\nyou can use `Map()`, passing a function that takes an `A` and returns a `B`.\n\n```lua\nlocal A = { 1, 2, 3 }\n\nlocal Iterator = Iter.fromValues(A):Map(function(val: number): number\n\treturn val * 2\nend)\n\nassert(Iterator.Next() == 2)\nassert(Iterator.Next() == 4)\nassert(Iterator.Next() == 6)\nassert(Iterator.Next() == nil)\n```&quot;,
+            &quot;params&quot;: [
+                {
+                    &quot;name&quot;: &quot;self&quot;,
+                    &quot;desc&quot;: &quot;&quot;,
+                    &quot;lua_type&quot;: &quot;Iter&lt;A&gt;&quot;
+                },
+                {
+                    &quot;name&quot;: &quot;f&quot;,
+                    &quot;desc&quot;: &quot;&quot;,
+                    &quot;lua_type&quot;: &quot;(A) -&gt; B&quot;
+                }
+            ],
+            &quot;returns&quot;: [
+                {
+                    &quot;desc&quot;: &quot;&quot;,
+                    &quot;lua_type&quot;: &quot;Iter&lt;B&gt;&quot;
+                }
+            ],
+            &quot;function_type&quot;: &quot;static&quot;,
+            &quot;tags&quot;: [
+                &quot;Adapters&quot;
+            ],
+            &quot;source&quot;: {
+                &quot;line&quot;: 209,
+                &quot;path&quot;: &quot;src/Packages/Iter/init.luau&quot;
+            }
+        },
+        {
+            &quot;name&quot;: &quot;Filter&quot;,
+            &quot;desc&quot;: &quot;Creates an Iterator which uses a function to determine if an element should be yielded.\n\nGiven an element the function must return `true` or `false`. The returned Iterator will yield only the elements for which the\nfunction returns `true`.\n\n```lua\nlocal A = { -1, 0, 1, 2 }\n\nlocal Iterator = Iter.fromValues(A):Filter(function(val: number): boolean\n\treturn val &gt; 0\nend)\n\nassert(Iterator.Next() == 1)\nassert(Iterator.Next() == 2)\nassert(Iterator.Next() == nil)\n```&quot;,
+            &quot;params&quot;: [
+                {
+                    &quot;name&quot;: &quot;self&quot;,
+                    &quot;desc&quot;: &quot;&quot;,
+                    &quot;lua_type&quot;: &quot;Iter&lt;T&gt;&quot;
+                },
+                {
+                    &quot;name&quot;: &quot;predicate&quot;,
+                    &quot;desc&quot;: &quot;&quot;,
+                    &quot;lua_type&quot;: &quot;(T) -&gt; boolean&quot;
+                }
+            ],
+            &quot;returns&quot;: [
+                {
+                    &quot;desc&quot;: &quot;&quot;,
+                    &quot;lua_type&quot;: &quot;Iter&lt;T&gt;&quot;
+                }
+            ],
+            &quot;function_type&quot;: &quot;static&quot;,
+            &quot;tags&quot;: [
+                &quot;Adapters&quot;
+            ],
+            &quot;source&quot;: {
+                &quot;line&quot;: 245,
+                &quot;path&quot;: &quot;src/Packages/Iter/init.luau&quot;
+            }
+        },
+        {
+            &quot;name&quot;: &quot;Take&quot;,
+            &quot;desc&quot;: &quot;Creates an Iterator that yields the first `n` elements, or fewer if the underlying Iterator ends sooner.\n\n`Take(n)` yields elements until n elements are yielded or the end of the Iterator is reached (whichever happens first). The returned Iterator is a prefix of length `n`\nif the original Iterator contains at least `n` elements, otherwise it contains all of the (fewer than `n`) elements of the original Iterator.\n\n```lua\nlocal A = { 1, 2, 3 }\nlocal Iterator = Iter.fromValues(A):Take(2)\n\nassert(Iterator.Next() == 1)\nassert(Iterator.Next() == 2)\nassert(Iterator.Next() == nil)\n```\n\n`Take()` is often used with an infinite Iterator, to make it finite:\n```lua\nlocal Iterator = Iter.iota(0, 1):Take(3)\n\nassert(Iterator.Next() == 1)\nassert(Iterator.Next() == 2)\nassert(Iterator.Next() == 3)\nassert(Iterator.Next() == nil)\n```&quot;,
+            &quot;params&quot;: [
+                {
+                    &quot;name&quot;: &quot;self&quot;,
+                    &quot;desc&quot;: &quot;&quot;,
+                    &quot;lua_type&quot;: &quot;Iter&lt;T&gt;&quot;
+                },
+                {
+                    &quot;name&quot;: &quot;count&quot;,
+                    &quot;desc&quot;: &quot;&quot;,
+                    &quot;lua_type&quot;: &quot;number&quot;
+                }
+            ],
+            &quot;returns&quot;: [
+                {
+                    &quot;desc&quot;: &quot;&quot;,
+                    &quot;lua_type&quot;: &quot;Iter&lt;T&gt;&quot;
+                }
+            ],
+            &quot;function_type&quot;: &quot;static&quot;,
+            &quot;tags&quot;: [
+                &quot;Adapters&quot;
+            ],
+            &quot;source&quot;: {
+                &quot;line&quot;: 295,
+                &quot;path&quot;: &quot;src/Packages/Iter/init.luau&quot;
+            }
+        },
+        {
+            &quot;name&quot;: &quot;Zip&quot;,
+            &quot;desc&quot;: &quot;\&quot;Zips up\&quot; two iterators into a single Iterator of pairs.\n\n`Zip()` returns a new Iterator that will iterate over two other iterators, returning a `Pair` where the first element comes from the first Iterator, and the second\nelement comes from the second Iterator.\n\nIn other words, it zips two iterators together, into a single one.\n\nIf either Iterator returns `nil`, next from the zipped Iterator will return `nil`. If the zipped Iterator has no more elements to return then each further attempt to\nadvance it will first try to advance the first Iterator at most one time and if it still yielded an item try to advance the second Iterator at most one time.\n\n```lua\nlocal A = Iter.fromValues({ 1, 2, 3 })\nlocal B = Iter.fromValues({ 4, 5, 6 })\n\nlocal Zipped = A:Zip(B)\n\n-- This will *not* work in actual Luau code, but you get the idea.\nassert(Zipped.Next() == { First = 1, Second = 4 })\nassert(Zipped.Next() == { First = 2, Second = 5 })\nassert(Zipped.Next() == { First = 3, Second = 6 })\nassert(Zipped.Next() == nil)\n```&quot;,
+            &quot;params&quot;: [
+                {
+                    &quot;name&quot;: &quot;self&quot;,
+                    &quot;desc&quot;: &quot;&quot;,
+                    &quot;lua_type&quot;: &quot;Iter&lt;A&gt;&quot;
+                },
+                {
+                    &quot;name&quot;: &quot;other&quot;,
+                    &quot;desc&quot;: &quot;&quot;,
+                    &quot;lua_type&quot;: &quot;Iter&lt;B&gt;&quot;
+                }
+            ],
+            &quot;returns&quot;: [
+                {
+                    &quot;desc&quot;: &quot;&quot;,
+                    &quot;lua_type&quot;: &quot;Iter&lt;Pair&lt;A, B&gt;&gt;&quot;
+                }
+            ],
+            &quot;function_type&quot;: &quot;static&quot;,
+            &quot;tags&quot;: [
+                &quot;Adapters&quot;
+            ],
+            &quot;source&quot;: {
+                &quot;line&quot;: 339,
+                &quot;path&quot;: &quot;src/Packages/Iter/init.luau&quot;
+            }
+        },
+        {
+            &quot;name&quot;: &quot;Enumerate&quot;,
+            &quot;desc&quot;: &quot;Creates an Iterator which gives the current iteration count as well as the next value.\n\nThe Iterator returned yields pairs `(i, val)`, where `i` is the current index of iteration and `val` is the value returned by the Iterator.\n\n```lua\nlocal MyTable = { \&quot;A\&quot;, \&quot;B\&quot;, \&quot;C\&quot; }\n\nlocal Enumerated = Iter.fromValues(MyTable):Enumerate()\n\n-- This will *not* work in actual Luau code, but you get the idea.\nassert(Enumerated.Next() == { First = 1, Second = \&quot;A\&quot; })\nassert(Enumerated.Next() == { First = 2, Second = \&quot;B\&quot; })\nassert(Enumerated.Next() == { First = 3, Second = \&quot;C\&quot; })\nassert(Enumerated.Next() == nil)\n```&quot;,
+            &quot;params&quot;: [
+                {
+                    &quot;name&quot;: &quot;self&quot;,
+                    &quot;desc&quot;: &quot;&quot;,
+                    &quot;lua_type&quot;: &quot;Iter&lt;T&gt;&quot;
+                }
+            ],
+            &quot;returns&quot;: [
+                {
+                    &quot;desc&quot;: &quot;&quot;,
+                    &quot;lua_type&quot;: &quot;Iter&lt;Pair&lt;number, T&gt;&gt;&quot;
+                }
+            ],
+            &quot;function_type&quot;: &quot;static&quot;,
+            &quot;tags&quot;: [
+                &quot;Adapters&quot;
+            ],
+            &quot;source&quot;: {
+                &quot;line&quot;: 388,
+                &quot;path&quot;: &quot;src/Packages/Iter/init.luau&quot;
+            }
+        },
+        {
+            &quot;name&quot;: &quot;Fold&quot;,
+            &quot;desc&quot;: &quot;Folds every element into an accumulator by applying an operation, returning the final result.\n\n`Fold()` takes two arguments: an initial value, and a function with two arguments: an `accumulator`, and an element. The function returns the value that the\naccumulator should have for the next iteration.\n\nThe initial value is the value the accumulator will have on the first call.\n\nAfter applying this function to every element of the Iterator, `Fold()` returns the accumulator.\n\nFolding is useful whenever you have a collection of something, and want to produce a single value from it.\n\n```lua\nlocal A = { 1, 2, 3 }\n\nlocal Sum = Iter.fromValues(A):Fold(0, function(acc: number, x: number)\n\treturn acc + x\nend)\n\nassert(Sum == 6)\n```&quot;,
+            &quot;params&quot;: [
+                {
+                    &quot;name&quot;: &quot;self&quot;,
+                    &quot;desc&quot;: &quot;&quot;,
+                    &quot;lua_type&quot;: &quot;Iter&lt;T&gt;&quot;
+                },
+                {
+                    &quot;name&quot;: &quot;initial&quot;,
+                    &quot;desc&quot;: &quot;&quot;,
+                    &quot;lua_type&quot;: &quot;T&quot;
+                },
+                {
+                    &quot;name&quot;: &quot;folder&quot;,
+                    &quot;desc&quot;: &quot;&quot;,
+                    &quot;lua_type&quot;: &quot;(A, T) -&gt; A&quot;
+                }
+            ],
+            &quot;returns&quot;: [
+                {
+                    &quot;desc&quot;: &quot;&quot;,
+                    &quot;lua_type&quot;: &quot;A&quot;
+                }
+            ],
+            &quot;function_type&quot;: &quot;static&quot;,
+            &quot;tags&quot;: [
+                &quot;Consumers&quot;
+            ],
+            &quot;source&quot;: {
+                &quot;line&quot;: 425,
+                &quot;path&quot;: &quot;src/Packages/Iter/init.luau&quot;
+            }
+        },
+        {
+            &quot;name&quot;: &quot;Reduce&quot;,
+            &quot;desc&quot;: &quot;Reduces the elements to a single one, by repeatedly applying a reducing operation.\n\nIf the Iterator is empty, returns `nil`; otherwise, returns the result of the reduction.\n\nThe reducing function is a function with two arguments: an ‘accumulator’, and an element. For iterators with at least one element, this is the same as `Fold()` with\nthe first element of the Iterator as the initial accumulator value, folding every subsequent element into it.\n\n```lua\nlocal Reduced = Iter.iota(0, 1):Take(10):Reduce(function(acc: number, e: number)\n\treturn acc + e\nend)\nassert(Reduced == 45)\n\n-- Which is equivalent to doing it with `Fold`:\nlocal Folded = Iter.iota(0, 1):Take(10):Fold(0, function(acc: number, e: number)\n\treturn acc + e\nend)\nassert(Reduced == Folded)\n```&quot;,
+            &quot;params&quot;: [
+                {
+                    &quot;name&quot;: &quot;self&quot;,
+                    &quot;desc&quot;: &quot;&quot;,
+                    &quot;lua_type&quot;: &quot;Iter&lt;T&gt;&quot;
+                },
+                {
+                    &quot;name&quot;: &quot;reducer&quot;,
+                    &quot;desc&quot;: &quot;&quot;,
+                    &quot;lua_type&quot;: &quot;(T, T) -&gt; T&quot;
+                }
+            ],
+            &quot;returns&quot;: [
+                {
+                    &quot;desc&quot;: &quot;&quot;,
+                    &quot;lua_type&quot;: &quot;T?&quot;
+                }
+            ],
+            &quot;function_type&quot;: &quot;static&quot;,
+            &quot;tags&quot;: [
+                &quot;Consumers&quot;
+            ],
+            &quot;source&quot;: {
+                &quot;line&quot;: 462,
+                &quot;path&quot;: &quot;src/Packages/Iter/init.luau&quot;
+            }
+        },
+        {
+            &quot;name&quot;: &quot;ForEach&quot;,
+            &quot;desc&quot;: &quot;Calls a function on each element of an Iterator.\n\n```lua\n-- Prints all the values from the Iterator.\nlocal A = Iter.fromValues({ 1, 2, 3, 4, 5 }):ForEach(print)\n```&quot;,
+            &quot;params&quot;: [
+                {
+                    &quot;name&quot;: &quot;self&quot;,
+                    &quot;desc&quot;: &quot;&quot;,
+                    &quot;lua_type&quot;: &quot;Iter&lt;T&gt;&quot;
+                },
+                {
+                    &quot;name&quot;: &quot;callback&quot;,
+                    &quot;desc&quot;: &quot;&quot;,
+                    &quot;lua_type&quot;: &quot;(T) -&gt; ()&quot;
+                }
+            ],
+            &quot;returns&quot;: [],
+            &quot;function_type&quot;: &quot;static&quot;,
+            &quot;tags&quot;: [
+                &quot;Consumers&quot;
+            ],
+            &quot;source&quot;: {
+                &quot;line&quot;: 485,
+                &quot;path&quot;: &quot;src/Packages/Iter/init.luau&quot;
+            }
+        },
+        {
+            &quot;name&quot;: &quot;Drain&quot;,
+            &quot;desc&quot;: &quot;Consumes the Iterator without yielding a result.&quot;,
+            &quot;params&quot;: [
+                {
+                    &quot;name&quot;: &quot;self&quot;,
+                    &quot;desc&quot;: &quot;&quot;,
+                    &quot;lua_type&quot;: &quot;Iter&lt;T&gt;&quot;
+                }
+            ],
+            &quot;returns&quot;: [],
+            &quot;function_type&quot;: &quot;static&quot;,
+            &quot;tags&quot;: [
+                &quot;Consumers&quot;
+            ],
+            &quot;source&quot;: {
+                &quot;line&quot;: 500,
+                &quot;path&quot;: &quot;src/Packages/Iter/init.luau&quot;
+            }
+        },
+        {
+            &quot;name&quot;: &quot;Any&quot;,
+            &quot;desc&quot;: &quot;Tests if any element of the Iterator matches a predicate.\n\n`Any()` takes a function that returns `true` or `false`. It applies this function to each element of the Iterator, and if any of them return `true`, then so does `Any()`.\nIf they all return `false`, it returns `false`.\n\n`Any()` is short-circuiting; in other words, it will stop processing as soon as it finds a `true`, given that no matter what else happens, the result will also be `true`.\n\nAn empty Iterator returns `false`.\n\n```lua\nlocal A = Iter.fromValues({ 1, 2, 3 })\n\nlocal function IsPositive(x: number): boolean\n\treturn x &gt; 0\nend\nlocal function IsNegative(x: number): boolean\n\treturn x &lt; 0\nend\n\nassert(A:Any(IsPositive))\nassert(not A:Any(IsNegative))\n```&quot;,
+            &quot;params&quot;: [
+                {
+                    &quot;name&quot;: &quot;self&quot;,
+                    &quot;desc&quot;: &quot;&quot;,
+                    &quot;lua_type&quot;: &quot;Iter&lt;T&gt;&quot;
+                },
+                {
+                    &quot;name&quot;: &quot;predicate&quot;,
+                    &quot;desc&quot;: &quot;&quot;,
+                    &quot;lua_type&quot;: &quot;(T) -&gt; boolean&quot;
+                }
+            ],
+            &quot;returns&quot;: [
+                {
+                    &quot;desc&quot;: &quot;&quot;,
+                    &quot;lua_type&quot;: &quot;boolean&quot;
+                }
+            ],
+            &quot;function_type&quot;: &quot;static&quot;,
+            &quot;tags&quot;: [
+                &quot;Consumers&quot;
+            ],
+            &quot;source&quot;: {
+                &quot;line&quot;: 537,
+                &quot;path&quot;: &quot;src/Packages/Iter/init.luau&quot;
+            }
+        },
+        {
+            &quot;name&quot;: &quot;All&quot;,
+            &quot;desc&quot;: &quot;Tests if every element of the Iterator matches a predicate.\n\n`All()` takes a function that returns true or `false`. It applies this function to each element of the Iterator, and if they all return `true`, then so does `All()`.\nIf any of them return `false`, it returns `false`.\n\n`All()` is short-circuiting; in other words, it will stop processing as soon as it finds a `false`, given that no matter what else happens, the result will also be `false`.\n\nAn empty Iterator returns `true`.\n\n```lua\nlocal A = Iter.fromValues({ 1, 2, 3 })\n\nlocal function IsGreaterThanTwo(x: number)\n\treturn x &gt; 2\nend\n\nassert(not A:All(IsGreaterThanTwo))\n```&quot;,
+            &quot;params&quot;: [
+                {
+                    &quot;name&quot;: &quot;self&quot;,
+                    &quot;desc&quot;: &quot;&quot;,
+                    &quot;lua_type&quot;: &quot;Iter&lt;T&gt;&quot;
+                },
+                {
+                    &quot;name&quot;: &quot;predicate&quot;,
+                    &quot;desc&quot;: &quot;&quot;,
+                    &quot;lua_type&quot;: &quot;(T) -&gt; boolean&quot;
+                }
+            ],
+            &quot;returns&quot;: [
+                {
+                    &quot;desc&quot;: &quot;&quot;,
+                    &quot;lua_type&quot;: &quot;boolean&quot;
+                }
+            ],
+            &quot;function_type&quot;: &quot;static&quot;,
+            &quot;tags&quot;: [
+                &quot;Consumers&quot;
+            ],
+            &quot;source&quot;: {
+                &quot;line&quot;: 574,
+                &quot;path&quot;: &quot;src/Packages/Iter/init.luau&quot;
+            }
+        },
+        {
+            &quot;name&quot;: &quot;Find&quot;,
+            &quot;desc&quot;: &quot;Searches for an element of an Iterator that satisfies a predicate.\n\n`Find()` takes a function that returns `true` or `false`. It applies this function to each element of the Iterator, and if any of them\nreturn `true`, then `Find()` returns the element. If they all return `false`, it returns `nil`.\n\n`Find()` is short-circuiting; in other words, it will stop processing as soon as the function returns `true`.\n\n```lua\nlocal A = Iter.fromValues({ 1, 2, 3, 4 })\n\nassert(A:Find(function(x) return x == 2 end) == 2)\nassert(A:Find(function(x) return x == 5 end) == nil)\n```&quot;,
+            &quot;params&quot;: [
+                {
+                    &quot;name&quot;: &quot;self&quot;,
+                    &quot;desc&quot;: &quot;&quot;,
+                    &quot;lua_type&quot;: &quot;Iter&lt;T&gt;&quot;
+                },
+                {
+                    &quot;name&quot;: &quot;predicate&quot;,
+                    &quot;desc&quot;: &quot;&quot;,
+                    &quot;lua_type&quot;: &quot;(T) -&gt; boolean&quot;
+                }
+            ],
+            &quot;returns&quot;: [
+                {
+                    &quot;desc&quot;: &quot;&quot;,
+                    &quot;lua_type&quot;: &quot;T?&quot;
+                }
+            ],
+            &quot;function_type&quot;: &quot;static&quot;,
+            &quot;tags&quot;: [
+                &quot;Consumers&quot;
+            ],
+            &quot;source&quot;: {
+                &quot;line&quot;: 606,
+                &quot;path&quot;: &quot;src/Packages/Iter/init.luau&quot;
+            }
+        },
+        {
+            &quot;name&quot;: &quot;Position&quot;,
+            &quot;desc&quot;: &quot;Searches for an element in an Iterator, returning its index.\n\n`Position()` takes a function that returns `true` or `false`. It applies this function to each element of the Iterator, and if one\nof them returns `true`, then `Position()` returns the index. If all of them return `false`, it returns `nil`.\n\n`Position()` is short-circuiting; in other words, it will stop processing as soon as it finds a `true`.&quot;,
+            &quot;params&quot;: [
+                {
+                    &quot;name&quot;: &quot;self&quot;,
+                    &quot;desc&quot;: &quot;&quot;,
+                    &quot;lua_type&quot;: &quot;Iter&lt;T&gt;&quot;
+                },
+                {
+                    &quot;name&quot;: &quot;predicate&quot;,
+                    &quot;desc&quot;: &quot;&quot;,
+                    &quot;lua_type&quot;: &quot;(T) -&gt; boolean&quot;
+                }
+            ],
+            &quot;returns&quot;: [
+                {
+                    &quot;desc&quot;: &quot;&quot;,
+                    &quot;lua_type&quot;: &quot;number?&quot;
+                }
+            ],
+            &quot;function_type&quot;: &quot;static&quot;,
+            &quot;tags&quot;: [
+                &quot;Consumers&quot;
+            ],
+            &quot;source&quot;: {
+                &quot;line&quot;: 631,
+                &quot;path&quot;: &quot;src/Packages/Iter/init.luau&quot;
+            }
+        },
+        {
+            &quot;name&quot;: &quot;Count&quot;,
+            &quot;desc&quot;: &quot;Consumes the Iterator, counting the number of iterations and returning it.\n\n```lua\nlocal A = Iter.fromValues({ 1, 2, 3 })\nassert(A:Count() == 3)\n\nlocal B = Iter.fromValues({ 1, 2, 3, 4, 5 })\nassert(B:Count() == 5)\n```&quot;,
+            &quot;params&quot;: [
+                {
+                    &quot;name&quot;: &quot;self&quot;,
+                    &quot;desc&quot;: &quot;&quot;,
+                    &quot;lua_type&quot;: &quot;Iter&lt;T&gt;&quot;
+                }
+            ],
+            &quot;returns&quot;: [
+                {
+                    &quot;desc&quot;: &quot;&quot;,
+                    &quot;lua_type&quot;: &quot;number&quot;
+                }
+            ],
+            &quot;function_type&quot;: &quot;static&quot;,
+            &quot;tags&quot;: [
+                &quot;Consumers&quot;
+            ],
+            &quot;source&quot;: {
+                &quot;line&quot;: 660,
+                &quot;path&quot;: &quot;src/Packages/Iter/init.luau&quot;
+            }
+        },
+        {
+            &quot;name&quot;: &quot;Collect&quot;,
+            &quot;desc&quot;: &quot;Transforms an Iterator into a collection.\n\nIn other words, this function `collects` all the elements of the Iterator, and returns them in a `table`.\n\n```lua\nlocal A = Iter.fromValues({ 1, 2, 3 })\nlocal Doubled = A:Map(function(x: number)\n\treturn x * 2\nend):Collect()\n\nassert(Doubled[1] == 2)\nassert(Doubled[2] == 4)\nassert(Doubled[3] == 6)\n```&quot;,
+            &quot;params&quot;: [
+                {
+                    &quot;name&quot;: &quot;self&quot;,
+                    &quot;desc&quot;: &quot;&quot;,
+                    &quot;lua_type&quot;: &quot;Iter&lt;T&gt;&quot;
+                }
+            ],
+            &quot;returns&quot;: [
+                {
+                    &quot;desc&quot;: &quot;&quot;,
+                    &quot;lua_type&quot;: &quot;{ T }&quot;
+                }
+            ],
+            &quot;function_type&quot;: &quot;static&quot;,
+            &quot;tags&quot;: [
+                &quot;Consumers&quot;
+            ],
+            &quot;source&quot;: {
+                &quot;line&quot;: 692,
+                &quot;path&quot;: &quot;src/Packages/Iter/init.luau&quot;
+            }
+        },
+        {
+            &quot;name&quot;: &quot;Unzip&quot;,
+            &quot;desc&quot;: &quot;Converts an Iterator of pairs into a pair of tables.\n\n`Unzip()` consumes an entire Iterator of pairs, producing two collections: one from the left elements of the pairs, and one from\nthe right elements.\n\nThis function is, in some sense, the opposite of `Zip()`.\n\n```lua\nlocal FirstIter = Iter.fromValues({ 1, 2, 3, 4 })\nlocal SecondIter = Iter.fromValues({ 5, 6, 7, 8 })\n\n-- { First = 1, Second = 5 }, { First = 2, Second = 6 } ...\nlocal Zipped = FirstIter:Zip(SecondIter)\n\n-- FirstIterValues = { 1, 2, 3, 4 }\n-- SecondIterValues = { 5, 6, 7, 8 }\nlocal FirstIterValues, SecondIterValues = Zipped:Unzip()\n```&quot;,
+            &quot;params&quot;: [
+                {
+                    &quot;name&quot;: &quot;self&quot;,
+                    &quot;desc&quot;: &quot;&quot;,
+                    &quot;lua_type&quot;: &quot;Iter&lt;Pair&lt;A, B&gt;&gt;&quot;
+                }
+            ],
+            &quot;returns&quot;: [
+                {
+                    &quot;desc&quot;: &quot;&quot;,
+                    &quot;lua_type&quot;: &quot;{ A }&quot;
+                },
+                {
+                    &quot;desc&quot;: &quot;&quot;,
+                    &quot;lua_type&quot;: &quot;{ B }&quot;
+                }
+            ],
+            &quot;function_type&quot;: &quot;static&quot;,
+            &quot;tags&quot;: [
+                &quot;Consumers&quot;
+            ],
+            &quot;source&quot;: {
+                &quot;line&quot;: 734,
+                &quot;path&quot;: &quot;src/Packages/Iter/init.luau&quot;
+            }
+        }
+    ],
+    &quot;properties&quot;: [],
+    &quot;types&quot;: [
+        {
+            &quot;name&quot;: &quot;NextFunction&lt;T&gt;&quot;,
+            &quot;desc&quot;: &quot;&quot;,
+            &quot;lua_type&quot;: &quot;() -&gt; T?&quot;,
+            &quot;source&quot;: {
+                &quot;line&quot;: 22,
+                &quot;path&quot;: &quot;src/Packages/Iter/init.luau&quot;
+            }
+        },
+        {
+            &quot;name&quot;: &quot;SizeHintFunction&quot;,
+            &quot;desc&quot;: &quot;&quot;,
+            &quot;lua_type&quot;: &quot;() -&gt; (number, number?)&quot;,
+            &quot;source&quot;: {
+                &quot;line&quot;: 28,
+                &quot;path&quot;: &quot;src/Packages/Iter/init.luau&quot;
+            }
+        },
+        {
+            &quot;name&quot;: &quot;IterProps&lt;T&gt;&quot;,
+            &quot;desc&quot;: &quot;&quot;,
+            &quot;fields&quot;: [
+                {
+                    &quot;name&quot;: &quot;Next&quot;,
+                    &quot;lua_type&quot;: &quot;NextFunction&lt;T&gt;&quot;,
+                    &quot;desc&quot;: &quot;Advances the Iterator and returns the next value; Returns `nil` when iteration is finished.&quot;
+                },
+                {
+                    &quot;name&quot;: &quot;SizeHint&quot;,
+                    &quot;lua_type&quot;: &quot;SizeHintFunction&quot;,
+                    &quot;desc&quot;: &quot;Returns the bounds on the remaining length of the Iterator.&quot;
+                }
+            ],
+            &quot;source&quot;: {
+                &quot;line&quot;: 37,
+                &quot;path&quot;: &quot;src/Packages/Iter/init.luau&quot;
+            }
+        },
+        {
+            &quot;name&quot;: &quot;Iterable&lt;K,V&gt;&quot;,
+            &quot;desc&quot;: &quot;&quot;,
+            &quot;lua_type&quot;: &quot;{[K]: V}&quot;,
+            &quot;source&quot;: {
+                &quot;line&quot;: 47,
+                &quot;path&quot;: &quot;src/Packages/Iter/init.luau&quot;
+            }
+        },
+        {
+            &quot;name&quot;: &quot;Pair&lt;A, B&gt;&quot;,
+            &quot;desc&quot;: &quot;&quot;,
+            &quot;fields&quot;: [
+                {
+                    &quot;name&quot;: &quot;First&quot;,
+                    &quot;lua_type&quot;: &quot;A&quot;,
+                    &quot;desc&quot;: &quot;&quot;
+                },
+                {
+                    &quot;name&quot;: &quot;Second&quot;,
+                    &quot;lua_type&quot;: &quot;B&quot;,
+                    &quot;desc&quot;: &quot;&quot;
+                }
+            ],
+            &quot;source&quot;: {
+                &quot;line&quot;: 56,
+                &quot;path&quot;: &quot;src/Packages/Iter/init.luau&quot;
+            }
+        }
+    ],
+    &quot;name&quot;: &quot;Iter&quot;,
+    &quot;desc&quot;: &quot;Lazy iterator helpers for Luau.&quot;,
+    &quot;source&quot;: {
+        &quot;line&quot;: 13,
+        &quot;path&quot;: &quot;src/Packages/Iter/init.luau&quot;
+    }
+}</pre></details></div><div class="col col--3"><div class="tableOfContents_bqdL thin-scrollbar"><ul class="table-of-contents table-of-contents__left-border"><li><a href="#types" class="table-of-contents__link toc-highlight">Types</a><ul><li><a href="#Iterable&lt;K,V&gt;" class="table-of-contents__link toc-highlight">Iterable<k ,v></k></a></li><li><a href="#IterProps&lt;T&gt;" class="table-of-contents__link toc-highlight">IterProps<t></t></a></li><li><a href="#NextFunction&lt;T&gt;" class="table-of-contents__link toc-highlight">NextFunction<t></t></a></li><li><a href="#Pair&lt;A, B&gt;" class="table-of-contents__link toc-highlight">Pair<a , b></a></a></li><li><a href="#SizeHintFunction" class="table-of-contents__link toc-highlight">SizeHintFunction</a></li></ul></li><li><a href="#functions" class="table-of-contents__link toc-highlight">Functions</a><ul><li><a href="#All" class="table-of-contents__link toc-highlight">.All</a></li><li><a href="#Any" class="table-of-contents__link toc-highlight">.Any</a></li><li><a href="#Collect" class="table-of-contents__link toc-highlight">.Collect</a></li><li><a href="#Count" class="table-of-contents__link toc-highlight">.Count</a></li><li><a href="#Drain" class="table-of-contents__link toc-highlight">.Drain</a></li><li><a href="#empty" class="table-of-contents__link toc-highlight">.empty</a></li><li><a href="#Enumerate" class="table-of-contents__link toc-highlight">.Enumerate</a></li><li><a href="#Filter" class="table-of-contents__link toc-highlight">.Filter</a></li><li><a href="#Find" class="table-of-contents__link toc-highlight">.Find</a></li><li><a href="#Fold" class="table-of-contents__link toc-highlight">.Fold</a></li><li><a href="#ForEach" class="table-of-contents__link toc-highlight">.ForEach</a></li><li><a href="#fromKeys" class="table-of-contents__link toc-highlight">.fromKeys</a></li><li><a href="#fromValues" class="table-of-contents__link toc-highlight">.fromValues</a></li><li><a href="#iota" class="table-of-contents__link toc-highlight">.iota</a></li><li><a href="#Map" class="table-of-contents__link toc-highlight">.Map</a></li><li><a href="#new" class="table-of-contents__link toc-highlight">.new</a></li><li><a href="#Position" class="table-of-contents__link toc-highlight">.Position</a></li><li><a href="#Reduce" class="table-of-contents__link toc-highlight">.Reduce</a></li><li><a href="#Take" class="table-of-contents__link toc-highlight">.Take</a></li><li><a href="#Unzip" class="table-of-contents__link toc-highlight">.Unzip</a></li><li><a href="#Zip" class="table-of-contents__link toc-highlight">.Zip</a></li></ul></li></ul></div></div></div></div></main></div></div><footer class="theme-layout-footer footer footer--dark"><div class="container container-fluid"><div class="footer__bottom text--center"><div class="footer__copyright">Copyright © 2026 Mia Gobble</div></div></div></footer></div>
+</body>
+</html>
