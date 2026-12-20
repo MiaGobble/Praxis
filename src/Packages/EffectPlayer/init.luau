@@ -167,7 +167,8 @@ local function AnimateBezier(ParentAttachment : Attachment): (number?)
             continue
         end
 
-        local MidpointIndex = tonumber(Midpoint.Name:gsub("Midpoint", ""))
+        local IndexText = Midpoint.Name:gsub("Midpoint", "")
+        local MidpointIndex = tonumber(IndexText)
 
         if MidpointIndex then
             Midpoints[MidpointIndex] = Midpoint
@@ -225,7 +226,7 @@ end
 -- Actually plays the effect
 local function PlayEffect(This : Instance, Bin : Instance) : number?
     local TotalDuration = nil
-	local EmitDelay = This:GetAttribute(`"EmitDelay"`) :: number? or 0
+	local EmitDelay = This:GetAttribute("EmitDelay") :: number? or 0
 	local EmitDuration = This:GetAttribute("EmitDuration") :: number? or 0
 
     if This:IsA("ModuleScript") then
