@@ -86,7 +86,7 @@ describe("Static", function()
 		end).toThrow("expecting return Types")
 	end)
 
-	xit("returns a function when only parameter types are set", function()
+	it("returns a function when only parameter types are set", function()
 		local Asserted = Typer.Static(Join).WithParameterTypes("number", "string").Asserted()
 
 		expect(Asserted).toBeTruthy()
@@ -128,7 +128,7 @@ describe("Env", function()
 		expect(Environment.Bar).toBe(11)
 	end)
 
-	xit("stores false like any other value", function()
+	it("stores false like any other value", function()
 		local Environment = Typer.Env()
 		Environment.IsEnabled = false
 
