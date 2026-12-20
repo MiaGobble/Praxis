@@ -1,3 +1,5 @@
+![logo](./logo.png)
+
 # Praxis
 A collection of libraries and utilities made by iGottic (Mia Gobble), compiled into one mega-library.
 
