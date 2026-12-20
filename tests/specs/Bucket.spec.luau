@@ -230,7 +230,7 @@ describe("AddPromise", function()
 	end)
 end)
 
-xit("returns the object passed to Add, as its docs say", function()
+it("returns the object passed to Add, as its docs say", function()
 	local Part = Instance.new("Part")
 
 	expect(Bucket.new():Add(Part)).toBe(Part)
