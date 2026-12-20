@@ -92,7 +92,7 @@ describe("Consumers", function()
 		expect(Drained).toBe(2)
 	end)
 
-	xit("stays finished once a table iterator runs out", function()
+	it("stays finished once a table iterator runs out", function()
 		local Values = Iter.fromValues({1, 2})
 		Values:Drain()
 
