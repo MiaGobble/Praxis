@@ -173,13 +173,14 @@ function Replicator.initServer()
 
 		LastTick = os.clock()
 
-		for _, queuedReplication in QueuedReplication do
+		local Pending = QueuedReplication
+		QueuedReplication = {}
+
+		for _, queuedReplication in Pending do
 			MainRemote:FireClient(queuedReplication.Player, queuedReplication.Identifier, SerDes.SerializeToBuffer({
 				Path = queuedReplication.Path,
 				Value = queuedReplication.Value,
 			}))
-			
-			table.remove(QueuedReplication, table.find(QueuedReplication, queuedReplication))
 		end
 	end)
 
