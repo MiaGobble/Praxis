@@ -137,6 +137,8 @@ function Bucket.Add(self : Bucket, Object : any, CleanupMethodName : string?)
 	end
 
 	self.CleanupQueue[Object] = GetMatchingCleanupCallback(Object, CleanupMethodName)
+
+	return Object
 end
 
 --[=[
