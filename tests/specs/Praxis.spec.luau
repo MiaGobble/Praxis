@@ -12,10 +12,10 @@ it("exposes each package as it loads on its own", function()
 	end
 end)
 
-xit("exposes SeamStoryUtils under its name", function()
+it("exposes SeamStoryUtils under its name", function()
 	expect(Praxis.SeamStoryUtils).toBe(require("@pkg/SeamStoryUtils"))
 end)
 
-xit("exposes Select, which it depends on", function()
+it("exposes Select, which it depends on", function()
 	expect(Praxis.Select).toBe(require("@pkg/Select"))
 end)
