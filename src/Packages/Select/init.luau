@@ -21,7 +21,7 @@ local Select = {}
 ]=]
 
 function Select.Only<T>(index : number, ... : T?) : T?
-    local Args = {...}
+    local Args = table.pack(...)
 
     return Args[index]
 end
@@ -56,8 +56,9 @@ end
 ]=]
 
 function Select.Last<T>(... : T?) : T?
-    local Args = {...}
-    return Args[#Args]
+    local Args = table.pack(...)
+
+    return Args[Args.n]
 end
 
 --[=[
@@ -72,9 +73,9 @@ end
 ]=]
 
 function Select.Random<T>(... : T?) : T?
-    local Args = {...}
+    local Args = table.pack(...)
 
-    return Args[math.random(1, #Args)]
+    return Args[math.random(1, Args.n)]
 end
 
 return Select
