@@ -1,54 +1,68 @@
 --[=[
-    A helper library for observing the preferred user input of the player.
+	A helper library for observing the preferred user input of the player.
 
-    @class PreferredInput
+	@class PreferredInput
 ]=]
 
 local PreferredInput = {}
 
+-- Types
+type Observer = {
+	Cleanup : (() -> ())?,
+	ObserveId : number,
+	Callback : (preferred : Enum.PreferredInput) -> (() -> ())?,
+}
+
 -- Services
-local UserInputService = game:GetService("UserInputService")
+const UserInputService = game:GetService("UserInputService")
 
-function PreferredInput.observe(Callback : (Preferred : Enum.PreferredInput) -> (() -> ())?)
-    local Cleanup : (() -> ())? = nil
-    local ObserveId = 0
+local function RunCleanup(observer : Observer)
+	if typeof(observer.Cleanup) == "function" then
+		task.spawn(observer.Cleanup)
+		observer.Cleanup = nil
+	end
+end
 
-    local function RunCleanup()
-        if typeof(Cleanup) == "function" then
-            task.spawn(Cleanup)
-            Cleanup = nil
-        end
-    end
+local function OnPreferredInputChanged(observer : Observer)
+	observer.ObserveId += 1
+	local CurrentId = observer.ObserveId
 
-    local function OnPreferredInputChanged()
-        ObserveId += 1
-        local CurrentId = ObserveId
+	RunCleanup(observer)
 
-        RunCleanup()
+	local CleanupFunction = observer.Callback(UserInputService.PreferredInput)
 
-        local CleanupFunction = Callback(UserInputService.PreferredInput)
+	if typeof(CleanupFunction) ~= "function" then
+		return
+	end
 
-        if typeof(CleanupFunction) == "function" then
-            if ObserveId == CurrentId then
-                Cleanup = CleanupFunction
-            else
-                task.spawn(CleanupFunction)
-            end
-        end
-    end
+	if observer.ObserveId == CurrentId then
+		observer.Cleanup = CleanupFunction
+	else
+		task.spawn(CleanupFunction)
+	end
+end
 
-    task.spawn(OnPreferredInputChanged)
+function PreferredInput.observe(callback : (preferred : Enum.PreferredInput) -> (() -> ())?)
+	local Observer : Observer = {
+		Cleanup = nil,
+		ObserveId = 0,
+		Callback = callback,
+	}
 
-    local Connection = UserInputService:GetPropertyChangedSignal("PreferredInput"):Connect(OnPreferredInputChanged)
+	task.spawn(OnPreferredInputChanged, Observer)
 
-    return function()
-        Connection:Disconnect()
-        RunCleanup()
-    end
+	local Connection = UserInputService:GetPropertyChangedSignal("PreferredInput"):Connect(function()
+		OnPreferredInputChanged(Observer)
+	end)
+
+	return function()
+		Connection:Disconnect()
+		RunCleanup(Observer)
+	end
 end
 
 function PreferredInput.get() : Enum.PreferredInput
-    return UserInputService.PreferredInput
+	return UserInputService.PreferredInput
 end
 
 return PreferredInput

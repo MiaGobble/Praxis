@@ -1,205 +1,205 @@
 local Quests = {}
 
 -- Services
-local HttpService = game:GetService("HttpService")
+const HttpService = game:GetService("HttpService")
 
 -- Imports
 local Signal = require("@pkg/Signal")
 
 -- Types extended
 export type QuestData = {
-    QuestId : string,
-    QuestName : string?,
-    QuestDescription : string?,
-    QuestReward : (Player : Player) -> nil,
-    RequireStepsInOrder : boolean,
+	QuestId : string,
+	QuestName : string?,
+	QuestDescription : string?,
+	QuestReward : (player : Player) -> nil,
+	RequireStepsInOrder : boolean,
 
-    QuestSteps : {[number] : {
-        MaxProgressionAmount : number,
-        StepName : string?,
-        StepDescription : string?,
-    }}
+	QuestSteps : {[number] : {
+		MaxProgressionAmount : number,
+		StepName : string?,
+		StepDescription : string?,
+	}},
 }
 
 export type QuestProgress = {
-    CompletedQuestIds : {string},
+	CompletedQuestIds : {string},
 
-    QuestsInProgress : {
-        {
-            QuestId : string,
-            StepProgress : {[number] : number},
-            StepsCompleted : number,
-            PercentCompleted : number,
-        }
-    }
+	QuestsInProgress : {
+		{
+			QuestId : string,
+			StepProgress : {[number] : number},
+			StepsCompleted : number,
+			PercentCompleted : number,
+		}
+	},
 }
 
 export type Quest = QuestData & {
-    OnStepIncrement : Signal.Signal<Player, number>,
-    OnStart : Signal.Signal<Player>,
-    OnComplete : Signal.Signal<Player>,
-    OnStepComplete : Signal.Signal<Player>,
+	OnStepIncrement : Signal.Signal<Player, number>,
+	OnStart : Signal.Signal<Player>,
+	OnComplete : Signal.Signal<Player>,
+	OnStepComplete : Signal.Signal<Player>,
 
-    Start : (Player : Player, ExistingProgress : QuestProgress) -> QuestProgress,
-    MakeProgress : (Player : Player, ExistingProgress : QuestProgress, StepProgressed : number, AmountProgressed : number) -> QuestProgress,
+	Start : (player : Player, existingProgress : QuestProgress) -> QuestProgress,
+	MakeProgress : (player : Player, existingProgress : QuestProgress, stepProgressed : number, amountProgressed : number) -> QuestProgress,
 }
 
-local function RequireIndexes(Table : {[any] : any} | {}, Indexes : {any}, ObjectPrefix : string)
-    for _, RequiredIndex in Indexes do
-        if Table[RequiredIndex] == nil then
-            error(`{ObjectPrefix} requires index {RequiredIndex}`)
-        end
-    end
+local function RequireIndexes(target : {[any] : any} | {}, indexes : {any}, objectPrefix : string)
+	for _, requiredIndex in indexes do
+		if target[requiredIndex] == nil then
+			error(`{objectPrefix} requires index {requiredIndex}`)
+		end
+	end
 end
 
-function Quests.MakeQuest(QuestData : QuestData) : Quest
-    local Quest = table.clone(QuestData) :: Quest
+function Quests.MakeQuest(questData : QuestData) : Quest
+	local Quest = table.clone(questData) :: Quest
 
-    RequireIndexes(QuestData, {"QuestId", "RequireStepsInOrder", "QuestSteps"}, "Quest")
-    RequireIndexes(QuestData.QuestSteps, {1}, "Quest.QuestSteps")
+	RequireIndexes(questData, {"QuestId", "RequireStepsInOrder", "QuestSteps"}, "Quest")
+	RequireIndexes(questData.QuestSteps, {1}, "Quest.QuestSteps")
 
-    for Index, QuestStep in QuestData.QuestSteps do
-        RequireIndexes(QuestStep, {"MaxProgressionAmount"}, `Quest.QuestSteps[{Index}]`)
-    end
+	for index, questStep in questData.QuestSteps do
+		RequireIndexes(questStep, {"MaxProgressionAmount"}, `Quest.QuestSteps[{index}]`)
+	end
 
-    Quest.OnStepIncrement = Signal.new()
-    Quest.OnStart = Signal.new()
-    Quest.OnComplete = Signal.new()
-    Quest.OnStepComplete = Signal.new()
+	Quest.OnStepIncrement = Signal.new()
+	Quest.OnStart = Signal.new()
+	Quest.OnComplete = Signal.new()
+	Quest.OnStepComplete = Signal.new()
 
-    function Quest.Start(Player : Player, ExistingProgress : QuestProgress) : QuestProgress
-        if not Player then
-            error("Can not start quest without player")
-        end
+	function Quest.Start(player : Player, existingProgress : QuestProgress) : QuestProgress
+		if not player then
+			error("Can not start quest without player")
+		end
 
-        if not ExistingProgress then
-            error("Can not start quest without ExistingProgress")
-        end
+		if not existingProgress then
+			error("Can not start quest without ExistingProgress")
+		end
 
-        for _, QuestInProgress in ExistingProgress.QuestsInProgress do
-            if QuestInProgress.QuestId == Quest.QuestId then
-                error("Attempt to start a quest already in progress")
-            end
-        end
+		for _, questInProgress in existingProgress.QuestsInProgress do
+			if questInProgress.QuestId == Quest.QuestId then
+				error("Attempt to start a quest already in progress")
+			end
+		end
 
-        local BlankStepProgress = {}
+		local BlankStepProgress = {}
 
-        for StepIndex, _ in Quest.QuestSteps do
-            BlankStepProgress[StepIndex] = 0
-        end
+		for stepIndex, _ in Quest.QuestSteps do
+			BlankStepProgress[stepIndex] = 0
+		end
 
-        table.insert(ExistingProgress.QuestsInProgress, {
-            QuestId = Quest.QuestId,
-            StepProgress = BlankStepProgress,
-            StepsCompleted = 0,
-            PercentCompleted = 0,
-        })
+		table.insert(existingProgress.QuestsInProgress, {
+			QuestId = Quest.QuestId,
+			StepProgress = BlankStepProgress,
+			StepsCompleted = 0,
+			PercentCompleted = 0,
+		})
 
-        Quest.OnStart:Fire(Player)
+		Quest.OnStart:Fire(player)
 
-        return ExistingProgress
-    end
+		return existingProgress
+	end
 
-    function Quest.MakeProgress(Player : Player, ExistingProgress : QuestProgress, StepProgressed : number, AmountProgressed : number) : QuestProgress
-        if not Player then
-            error("Can not progress quest without player")
-        end
+	function Quest.MakeProgress(player : Player, existingProgress : QuestProgress, stepProgressed : number, amountProgressed : number) : QuestProgress
+		if not player then
+			error("Can not progress quest without player")
+		end
 
-        if not ExistingProgress then
-            error("Can not progress quest without ExistingProgress")
-        end
+		if not existingProgress then
+			error("Can not progress quest without ExistingProgress")
+		end
 
-        if not StepProgressed then
-            error("Can not progress quest without StepProgressed")
-        end
+		if not stepProgressed then
+			error("Can not progress quest without StepProgressed")
+		end
 
-        if not AmountProgressed then
-            error("Can not progress quest without AmountProgressed")
-        end
-       
-        local ProgressIndex = nil
+		if not amountProgressed then
+			error("Can not progress quest without AmountProgressed")
+		end
 
-        for Index, QuestInProgress in ExistingProgress.QuestsInProgress do
-            if QuestInProgress.QuestId == Quest.QuestId then
-                ProgressIndex = Index
-                break
-            end
-        end
+		local ProgressIndex = nil
 
-        if not ProgressIndex then
-            error("Attempt to make progress on a quest that wasn't started")
-        end
+		for index, questInProgress in existingProgress.QuestsInProgress do
+			if questInProgress.QuestId == Quest.QuestId then
+				ProgressIndex = index
+				break
+			end
+		end
 
-        local SubTable = ExistingProgress.QuestsInProgress[ProgressIndex]
+		if not ProgressIndex then
+			error("Attempt to make progress on a quest that wasn't started")
+		end
 
-        if not SubTable.StepProgress[StepProgressed] then
-            error("Attempt to progress quest step that doesn't exist")
-        end
+		local SubTable = existingProgress.QuestsInProgress[ProgressIndex]
 
-        if SubTable.StepProgress[StepProgressed] >= Quest.QuestSteps[StepProgressed].MaxProgressionAmount then
-            return ExistingProgress -- Don't progress a complete step
-        end
+		if not SubTable.StepProgress[stepProgressed] then
+			error("Attempt to progress quest step that doesn't exist")
+		end
 
-        if SubTable.StepsCompleted + 1 < StepProgressed and Quest.RequireStepsInOrder then
-            return ExistingProgress -- Don't progress out of order
-        end
+		if SubTable.StepProgress[stepProgressed] >= Quest.QuestSteps[stepProgressed].MaxProgressionAmount then
+			return existingProgress -- Don't progress a complete step
+		end
 
-        local NewAmount = math.min(SubTable.StepProgress[StepProgressed] + AmountProgressed, Quest.QuestSteps[StepProgressed].MaxProgressionAmount)
+		if SubTable.StepsCompleted + 1 < stepProgressed and Quest.RequireStepsInOrder then
+			return existingProgress -- Don't progress out of order
+		end
 
-        SubTable.StepProgress[StepProgressed] = NewAmount
+		local NewAmount = math.min(SubTable.StepProgress[stepProgressed] + amountProgressed, Quest.QuestSteps[stepProgressed].MaxProgressionAmount)
 
-        Quest.OnStepIncrement:Fire(Player, StepProgressed)
+		SubTable.StepProgress[stepProgressed] = NewAmount
 
-        if NewAmount >= Quest.QuestSteps[StepProgressed].MaxProgressionAmount then
-            -- Completed step
+		Quest.OnStepIncrement:Fire(player, stepProgressed)
 
-            SubTable.StepsCompleted += 1
-            SubTable.PercentCompleted = SubTable.StepsCompleted / #Quest.QuestSteps
+		if NewAmount >= Quest.QuestSteps[stepProgressed].MaxProgressionAmount then
+			-- Completed step
 
-            Quest.OnStepComplete:Fire(Player)
-            
-            if SubTable.PercentCompleted == 1 then
-                -- Completed quest
+			SubTable.StepsCompleted += 1
+			SubTable.PercentCompleted = SubTable.StepsCompleted / #Quest.QuestSteps
 
-                table.insert(ExistingProgress.CompletedQuestIds, Quest.QuestId)
-                table.remove(ExistingProgress.QuestsInProgress, ProgressIndex)
-                Quest.OnComplete:Fire(Player)
-                
-                if Quest.QuestReward then
-                    task.spawn(Quest.QuestReward, Player)
-                end
-            end
-        end
+			Quest.OnStepComplete:Fire(player)
 
-        return ExistingProgress
-    end
+			if SubTable.PercentCompleted == 1 then
+				-- Completed quest
 
-    return Quest
+				table.insert(existingProgress.CompletedQuestIds, Quest.QuestId)
+				table.remove(existingProgress.QuestsInProgress, ProgressIndex)
+				Quest.OnComplete:Fire(player)
+
+				if Quest.QuestReward then
+					task.spawn(Quest.QuestReward, player)
+				end
+			end
+		end
+
+		return existingProgress
+	end
+
+	return Quest
 end
 
 function Quests.GetBlankProgressTable() : QuestProgress
-    local BlankProgress : QuestProgress = {
-        CompletedQuestIds = {},
-        QuestsInProgress = {},
-    }
+	local BlankProgress : QuestProgress = {
+		CompletedQuestIds = {},
+		QuestsInProgress = {},
+	}
 
-    return BlankProgress
+	return BlankProgress
 end
 
-function Quests.SerializeProgressTable(Progress : QuestProgress) : string
-    return HttpService:JSONEncode(Progress)
+function Quests.SerializeProgressTable(progress : QuestProgress) : string
+	return HttpService:JSONEncode(progress)
 end
 
-function Quests.DeserializeProgressTable(ProgressSerialized : string) : QuestProgress
-    return HttpService:JSONDecode(ProgressSerialized)
+function Quests.DeserializeProgressTable(progressSerialized : string) : QuestProgress
+	return HttpService:JSONDecode(progressSerialized)
 end
 
-function Quests.HasCompletedQuest(ExistingProgress : QuestProgress, QuestId : string) : boolean
-    if table.find(ExistingProgress.CompletedQuestIds, QuestId) then
-        return true
-    end
+function Quests.HasCompletedQuest(existingProgress : QuestProgress, questId : string) : boolean
+	if table.find(existingProgress.CompletedQuestIds, questId) then
+		return true
+	end
 
-    return false
+	return false
 end
 
 return Quests

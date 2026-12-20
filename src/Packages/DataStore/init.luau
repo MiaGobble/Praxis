@@ -1,249 +1,254 @@
 --[=[
-    DataStore wrapper with serialized table saves and reconciliation support.
+	DataStore wrapper with serialized table saves and reconciliation support.
 
-    @class DataStore
+	@class DataStore
 ]=]
 
 local DataStore = {}
-
--- Constants
-local DEFAULT_MAX_RETRIES = 5
-local DEFAULT_RETRY_DELAY_SECONDS = 1
-
--- Services
-local RunService = game:GetService("RunService")
-local DataStoreService = game:GetService("DataStoreService")
-
--- Imports
-local SerDes = require("@pkg/SerDes")
 
 -- Types
 export type SaveTable = {[any] : any}
 
 export type Config = {
-    Name : string,
-    Scope : string?,
-    Template : SaveTable,
-    MaxRetries : number?,
-    RetryDelaySeconds : number?,
+	Name : string,
+	Scope : string?,
+	Template : SaveTable,
+	MaxRetries : number?,
+	RetryDelaySeconds : number?,
 }
 
 export type StoreHandle = Config & {
-    Store : GlobalDataStore,
+	Store : GlobalDataStore,
 }
+
+-- Constants
+const DEFAULT_MAX_RETRIES = 5
+const DEFAULT_RETRY_DELAY_SECONDS = 1
+
+-- Services
+const RunService = game:GetService("RunService")
+const DataStoreService = game:GetService("DataStoreService")
+
+-- Imports
+local SerDes = require("@pkg/SerDes")
 
 if RunService:IsClient() then
 	-- Note: Returns an empty table at this point, but we should not return a new empty table literal as the type solver
 	-- won't be able to figure out the types.
-    return DataStore
+	return DataStore
 end
 
-local function Retry(OperationName : string, Callback : () -> any, MaxRetries : number?, RetryDelaySeconds : number?)
-    local Attempts = MaxRetries or DEFAULT_MAX_RETRIES
-    local Delay = RetryDelaySeconds or DEFAULT_RETRY_DELAY_SECONDS
-    local LastError = nil
+local function Retry(operationName : string, callback : () -> any, maxRetries : number?, retryDelaySeconds : number?)
+	local Attempts = maxRetries or DEFAULT_MAX_RETRIES
+	local Delay = retryDelaySeconds or DEFAULT_RETRY_DELAY_SECONDS
+	local LastError = nil
 
-    for Attempt = 1, Attempts do
-        local Success, ResultOrError = pcall(Callback)
+	for attempt = 1, Attempts do
+		local IsSuccess, ResultOrError = pcall(callback)
 
-        if Success then
-            return ResultOrError
-        end
+		if IsSuccess then
+			return ResultOrError
+		end
 
-        LastError = ResultOrError
+		LastError = ResultOrError
 
-        if Attempt < Attempts then
-            task.wait(Delay)
-        end
-    end
+		if attempt < Attempts then
+			task.wait(Delay)
+		end
+	end
 
-    error(`DataStore {OperationName} failed after {Attempts} attempts: {tostring(LastError)}`)
+	error(`DataStore {operationName} failed after {Attempts} attempts: {tostring(LastError)}`)
 end
 
-local function DeepClone(Value : any) : any
-    if type(Value) ~= "table" then
-        return Value
-    end
+local function DeepClone(value : any) : any
+	if type(value) ~= "table" then
+		return value
+	end
 
-    local NewTable = {}
+	local NewTable = {}
 
-    for Key, SubValue in Value do
-        NewTable[DeepClone(Key)] = DeepClone(SubValue)
-    end
+	for key, subValue in value do
+		NewTable[DeepClone(key)] = DeepClone(subValue)
+	end
 
-    return NewTable
+	return NewTable
 end
 
-local function ReconcileInto(Template : SaveTable, Existing : SaveTable) : SaveTable
-    local Result = DeepClone(Existing)
+local function ReconcileInto(template : SaveTable, existing : SaveTable) : SaveTable
+	local Result = DeepClone(existing)
 
-    for Key, TemplateValue in Template do
-        local ExistingValue = Result[Key]
+	for key, templateValue in template do
+		local ExistingValue = Result[key]
 
-        if ExistingValue == nil then
-            Result[Key] = DeepClone(TemplateValue)
-        elseif type(TemplateValue) == "table" and type(ExistingValue) == "table" then
-            Result[Key] = ReconcileInto(TemplateValue, ExistingValue)
-        end
-    end
+		if ExistingValue == nil then
+			Result[key] = DeepClone(templateValue)
+		elseif type(templateValue) == "table" and type(ExistingValue) == "table" then
+			Result[key] = ReconcileInto(templateValue, ExistingValue)
+		end
+	end
 
-    return Result
-end
-
---[=[
-    Creates a validated datastore handle from config.
-
-    @param Config Config
-    @return StoreHandle
-]=]
-function DataStore.CreateStore(Config : Config) : StoreHandle
-    if type(Config) ~= "table" then
-        error("DataStore.CreateStore expects a config table")
-    end
-
-    if type(Config.Name) ~= "string" then
-        error("DataStore config requires Name as string")
-    end
-
-    if type(Config.Template) ~= "table" then
-        error("DataStore config requires Template as table")
-    end
-
-    return {
-        Name = Config.Name,
-        Scope = Config.Scope,
-        Template = DeepClone(Config.Template),
-        MaxRetries = Config.MaxRetries or DEFAULT_MAX_RETRIES,
-        RetryDelaySeconds = Config.RetryDelaySeconds or DEFAULT_RETRY_DELAY_SECONDS,
-        Store = DataStoreService:GetDataStore(Config.Name, Config.Scope),
-    }
+	return Result
 end
 
 --[=[
-    Reconciles existing save data with template.
+	Creates a validated datastore handle from config.
 
-    Missing keys in existing save data are filled from template recursively.
-
-    @param Template SaveTable
-    @param ExistingSaveData SaveTable?
-    @return SaveTable
+	@param config Config
+	@return StoreHandle
 ]=]
-function DataStore.Reconcile(Template : SaveTable, ExistingSaveData : SaveTable?) : SaveTable
-    if ExistingSaveData == nil then
-        return DeepClone(Template)
-    end
 
-    if type(ExistingSaveData) ~= "table" then
-        error("Reconcile expects existing save data to be a table or nil")
-    end
+function DataStore.CreateStore(config : Config) : StoreHandle
+	if type(config) ~= "table" then
+		error("DataStore.CreateStore expects a config table")
+	end
 
-    return ReconcileInto(Template, ExistingSaveData)
+	if type(config.Name) ~= "string" then
+		error("DataStore config requires Name as string")
+	end
+
+	if type(config.Template) ~= "table" then
+		error("DataStore config requires Template as table")
+	end
+
+	return {
+		Name = config.Name,
+		Scope = config.Scope,
+		Template = DeepClone(config.Template),
+		MaxRetries = config.MaxRetries or DEFAULT_MAX_RETRIES,
+		RetryDelaySeconds = config.RetryDelaySeconds or DEFAULT_RETRY_DELAY_SECONDS,
+		Store = DataStoreService:GetDataStore(config.Name, config.Scope),
+	}
 end
 
 --[=[
-    Loads and deserializes save data as a table, then reconciles with template.
+	Reconciles existing save data with template.
 
-    @param StoreHandle StoreHandle
-    @param Key string
-    @return SaveTable
+	Missing keys in existing save data are filled from template recursively.
+
+	@param template SaveTable
+	@param existingSaveData SaveTable?
+	@return SaveTable
 ]=]
-function DataStore.Load(StoreHandle : StoreHandle, Key : string) : SaveTable
-    local Encoded = Retry("GetAsync", function()
-        return StoreHandle.Store:GetAsync(Key)
-    end, StoreHandle.MaxRetries, StoreHandle.RetryDelaySeconds)
 
-    if Encoded == nil then
-        return DataStore.Reconcile(StoreHandle.Template, nil)
-    end
+function DataStore.Reconcile(template : SaveTable, existingSaveData : SaveTable?) : SaveTable
+	if existingSaveData == nil then
+		return DeepClone(template)
+	end
 
-    if type(Encoded) ~= "string" then
-        error("Stored save value must be a serialized string")
-    end
+	if type(existingSaveData) ~= "table" then
+		error("Reconcile expects existing save data to be a table or nil")
+	end
 
-    local SaveData = SerDes.DeserializeFromDataStore(Encoded)
-
-    if type(SaveData) ~= "table" then
-        error("Deserialized save value must be a table")
-    end
-
-    return DataStore.Reconcile(StoreHandle.Template, SaveData)
+	return ReconcileInto(template, existingSaveData)
 end
 
 --[=[
-    Serializes and saves a table.
+	Loads and deserializes save data as a table, then reconciles with template.
 
-    @param StoreHandle StoreHandle
-    @param Key string
-    @param SaveData SaveTable
+	@param storeHandle StoreHandle
+	@param key string
+	@return SaveTable
 ]=]
-function DataStore.Save(StoreHandle : StoreHandle, Key : string, SaveData : SaveTable)
-    if type(SaveData) ~= "table" then
-        error("Save expects SaveData as table")
-    end
 
-    local Reconciled = DataStore.Reconcile(StoreHandle.Template, SaveData)
-    local Encoded = SerDes.SerializeForDataStore(Reconciled)
+function DataStore.Load(storeHandle : StoreHandle, key : string) : SaveTable
+	local Encoded = Retry("GetAsync", function()
+		return storeHandle.Store:GetAsync(key)
+	end, storeHandle.MaxRetries, storeHandle.RetryDelaySeconds)
 
-    Retry("SetAsync", function()
-        StoreHandle.Store:SetAsync(Key, Encoded)
-        return true
-    end, StoreHandle.MaxRetries, StoreHandle.RetryDelaySeconds)
+	if Encoded == nil then
+		return DataStore.Reconcile(storeHandle.Template, nil)
+	end
+
+	if type(Encoded) ~= "string" then
+		error("Stored save value must be a serialized string")
+	end
+
+	local SaveData = SerDes.DeserializeFromDataStore(Encoded)
+
+	if type(SaveData) ~= "table" then
+		error("Deserialized save value must be a table")
+	end
+
+	return DataStore.Reconcile(storeHandle.Template, SaveData)
 end
 
 --[=[
-    Atomically updates save data as a table.
+	Serializes and saves a table.
 
-    @param StoreHandle StoreHandle
-    @param Key string
-    @param Transform (SaveData : SaveTable) -> SaveTable
-    @return SaveTable
+	@param storeHandle StoreHandle
+	@param key string
+	@param saveData SaveTable
 ]=]
-function DataStore.Update(StoreHandle : StoreHandle, Key : string, Transform : (SaveData : SaveTable) -> SaveTable) : SaveTable
-    local Encoded = Retry("UpdateAsync", function()
-        return StoreHandle.Store:UpdateAsync(Key, function(CurrentEncoded)
-            local CurrentData : SaveTable?
 
-            if CurrentEncoded ~= nil then
-                if type(CurrentEncoded) ~= "string" then
-                    error("Stored save value must be a serialized string")
-                end
+function DataStore.Save(storeHandle : StoreHandle, key : string, saveData : SaveTable)
+	if type(saveData) ~= "table" then
+		error("Save expects SaveData as table")
+	end
 
-                local Decoded = SerDes.DeserializeFromDataStore(CurrentEncoded)
+	local Reconciled = DataStore.Reconcile(storeHandle.Template, saveData)
+	local Encoded = SerDes.SerializeForDataStore(Reconciled)
 
-                if type(Decoded) ~= "table" then
-                    error("Deserialized save value must be a table")
-                end
+	Retry("SetAsync", function()
+		storeHandle.Store:SetAsync(key, Encoded)
+		return true
+	end, storeHandle.MaxRetries, storeHandle.RetryDelaySeconds)
+end
 
-                CurrentData = Decoded
-            end
+--[=[
+	Atomically updates save data as a table.
 
-            local Reconciled = DataStore.Reconcile(StoreHandle.Template, CurrentData)
-            local Updated = Transform(Reconciled)
+	@param storeHandle StoreHandle
+	@param key string
+	@param transform (saveData : SaveTable) -> SaveTable
+	@return SaveTable
+]=]
 
-            if type(Updated) ~= "table" then
-                error("Update transform must return a table")
-            end
+function DataStore.Update(storeHandle : StoreHandle, key : string, transform : (saveData : SaveTable) -> SaveTable) : SaveTable
+	local Encoded = Retry("UpdateAsync", function()
+		return storeHandle.Store:UpdateAsync(key, function(currentEncoded)
+			local CurrentData : SaveTable?
 
-            local UpdatedReconciled = DataStore.Reconcile(StoreHandle.Template, Updated)
-            return SerDes.SerializeForDataStore(UpdatedReconciled)
-        end)
-    end, StoreHandle.MaxRetries, StoreHandle.RetryDelaySeconds)
+			if currentEncoded ~= nil then
+				if type(currentEncoded) ~= "string" then
+					error("Stored save value must be a serialized string")
+				end
 
-    if Encoded == nil then
-        return DataStore.Reconcile(StoreHandle.Template, nil)
-    end
+				local Decoded = SerDes.DeserializeFromDataStore(currentEncoded)
 
-    if type(Encoded) ~= "string" then
-        error("Stored save value must be a serialized string")
-    end
+				if type(Decoded) ~= "table" then
+					error("Deserialized save value must be a table")
+				end
 
-    local SaveData = SerDes.DeserializeFromDataStore(Encoded)
+				CurrentData = Decoded
+			end
 
-    if type(SaveData) ~= "table" then
-        error("Deserialized save value must be a table")
-    end
+			local Reconciled = DataStore.Reconcile(storeHandle.Template, CurrentData)
+			local Updated = transform(Reconciled)
 
-    return DataStore.Reconcile(StoreHandle.Template, SaveData)
+			if type(Updated) ~= "table" then
+				error("Update transform must return a table")
+			end
+
+			local UpdatedReconciled = DataStore.Reconcile(storeHandle.Template, Updated)
+			return SerDes.SerializeForDataStore(UpdatedReconciled)
+		end)
+	end, storeHandle.MaxRetries, storeHandle.RetryDelaySeconds)
+
+	if Encoded == nil then
+		return DataStore.Reconcile(storeHandle.Template, nil)
+	end
+
+	if type(Encoded) ~= "string" then
+		error("Stored save value must be a serialized string")
+	end
+
+	local SaveData = SerDes.DeserializeFromDataStore(Encoded)
+
+	if type(SaveData) ~= "table" then
+		error("Deserialized save value must be a table")
+	end
+
+	return DataStore.Reconcile(storeHandle.Template, SaveData)
 end
 
 return DataStore

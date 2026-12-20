@@ -1,27 +1,27 @@
 --[=[
-    Utilities for hooking up Seam to UI Labs for UI stories.
+	Utilities for hooking up Seam to UI Labs for UI stories.
 
-    @class SeamStoryUtils
+	@class SeamStoryUtils
 ]=]
 
 local SeamStoryUtils = {}
 
---Types
+-- Types
 type BaseState<T> = {
-    Value : T,
+	Value : T,
 }
 
 type ValueInstance<T> = {
-    Changed : RBXScriptSignal,
+	Changed : RBXScriptSignal,
 } & BaseState<T>
 
 type SpringInstance<T> = {
-    Velocity : T,
-    Target : T
+	Velocity : T,
+	Target : T,
 } & BaseState<T>
 
 type TweenInstance<T> = {
-    Target : T
+	Target : T,
 } & BaseState<T>
 
 type RenderedInstance<T> = {} & BaseState<T>
@@ -29,71 +29,71 @@ type ComputedInstance<T> = {} & BaseState<T>
 type ForPairsInstance<T> = {} & BaseState<T>
 
 type ScopeInstance = {
-    New : (self : ScopeInstance, Class : string | Instance | {[string] : any?}, Properties : {[any] : any}, From : any?) -> Instance,
-    Rendered : (self : ScopeInstance, Callback : (number) -> any?) -> RenderedInstance<any>,
-    Value : (self : ScopeInstance, InitialValue : any) -> ValueInstance<any>,
-    Spring : (self : ScopeInstance, Value : BaseState<any> | any, Speed : number, Dampening : number) -> SpringInstance<any>,
-    Tween : (self : ScopeInstance, Value : BaseState<any> | any, TweenInformation : TweenInfo) -> TweenInstance<any>,
-    Computed : (self : ScopeInstance, Callback : ((Value : ValueInstance<any>) -> any) -> any?) -> ComputedInstance<any>,
-    ForPairs : (self : ScopeInstance, TrackedValue : ValueInstance<any>, Callback : ((Value : ValueInstance<any>) -> any) -> any?) -> ForPairsInstance<any>,
-    OnChanged : (self : ScopeInstance, Object : any, Callback : (PropertyChanged : string, NewValue : any) -> nil) -> RBXScriptConnection,
-    OnAttributeChanged : (self : ScopeInstance, AttributeName : string) -> (...any) -> RBXScriptConnection,
-    OnEvent : (self : ScopeInstance, EventName : string) -> (...any) -> RBXScriptConnection,
-    OnAttached : (self : ScopeInstance, Object : any, Callback : (AttachedInstance : Instance) -> nil) -> RBXScriptConnection,
+	New : (self : ScopeInstance, class : string | Instance | {[string] : any?}, properties : {[any] : any}, from : any?) -> Instance,
+	Rendered : (self : ScopeInstance, callback : (number) -> any?) -> RenderedInstance<any>,
+	Value : (self : ScopeInstance, initialValue : any) -> ValueInstance<any>,
+	Spring : (self : ScopeInstance, value : BaseState<any> | any, speed : number, dampening : number) -> SpringInstance<any>,
+	Tween : (self : ScopeInstance, value : BaseState<any> | any, tweenInformation : TweenInfo) -> TweenInstance<any>,
+	Computed : (self : ScopeInstance, callback : ((value : ValueInstance<any>) -> any) -> any?) -> ComputedInstance<any>,
+	ForPairs : (self : ScopeInstance, trackedValue : ValueInstance<any>, callback : ((value : ValueInstance<any>) -> any) -> any?) -> ForPairsInstance<any>,
+	OnChanged : (self : ScopeInstance, object : any, callback : (propertyChanged : string, newValue : any) -> nil) -> RBXScriptConnection,
+	OnAttributeChanged : (self : ScopeInstance, attributeName : string) -> (...any) -> RBXScriptConnection,
+	OnEvent : (self : ScopeInstance, eventName : string) -> (...any) -> RBXScriptConnection,
+	OnAttached : (self : ScopeInstance, object : any, callback : (attachedInstance : Instance) -> nil) -> RBXScriptConnection,
 
-    InnerScope : (self : ScopeInstance, ScopedObjects : {[string] : any}?) -> ScopeInstance,
-    AddObject : <T>(self : ScopeInstance, Object : T) -> (T),
-    RemoveObject : (self : ScopeInstance, Object : any) -> (),
-    Destroy : (self : ScopeInstance) -> (),
+	InnerScope : (self : ScopeInstance, scopedObjects : {[string] : any}?) -> ScopeInstance,
+	AddObject : <T>(self : ScopeInstance, object : T) -> T,
+	RemoveObject : (self : ScopeInstance, object : any) -> (),
+	Destroy : (self : ScopeInstance) -> (),
 }
 
 --[=[
-    Returns reactive Seam value states based on the generic controls of a UI labs story.
+	Returns reactive Seam value states based on the generic controls of a UI labs story.
 
-    @param Scope Scope -- The Seam scope
-    @param Props {[any] : any} -- The `props` table passed into the generic story
-    @return {[string] : ValueInstance<any>} -- The dictionary of controls mapped to value states
+	@param scope Scope -- The Seam scope
+	@param props {[any] : any} -- The `props` table passed into the generic story
+	@return {[string] : ValueInstance<any>} -- The dictionary of controls mapped to value states
 ]=]
 
-function SeamStoryUtils.GetValuesFromControls(Scope : ScopeInstance, Props : {[any] : any}) : {[string] : ValueInstance<any>}
-    if not Scope then
-        error("Scope required to get values from controls")
-    end
+function SeamStoryUtils.GetValuesFromControls(scope : ScopeInstance, props : {[any] : any}) : {[string] : ValueInstance<any>}
+	if not scope then
+		error("Scope required to get values from controls")
+	end
 
-    local Values : {[string] : ValueInstance<any>} = {}
+	local Values : {[string] : ValueInstance<any>} = {}
 
-    for Index, ControlValue in Props.controls do
-        Values[Index] = Scope:Value(ControlValue)
-    end
+	for index, controlValue in props.controls do
+		Values[index] = scope:Value(controlValue)
+	end
 
-    local Unsubscribe = Props.subscribe(function(_, Data)
-        for Index, Info in Data do
-            if not Values[Index] then
-                continue
-            end
+	local Unsubscribe = props.subscribe(function(_, data)
+		for index, info in data do
+			if not Values[index] then
+				continue
+			end
 
-            if Info.__new ~= Info.__old then
-                Values[Index].Value = Info.__new 
-            end
-        end
-    end)
+			if info.__new ~= info.__old then
+				Values[index].Value = info.__new
+			end
+		end
+	end)
 
-    Scope:AddObject(Unsubscribe)
+	scope:AddObject(Unsubscribe)
 
-    return Values
+	return Values
 end
 
 --[=[
-    Returns a function that cleans up the scope
+	Returns a function that cleans up the scope
 
-    @param Scope Scope -- The Seam scope
-    @return () -> () -- The wrapped cleanup function
+	@param scope Scope -- The Seam scope
+	@return () -> () -- The wrapped cleanup function
 ]=]
 
-function SeamStoryUtils.WrappedScopeCleanup(Scope : ScopeInstance) : () -> ()
-    return function()
-        Scope:Destroy()
-    end
+function SeamStoryUtils.WrappedScopeCleanup(scope : ScopeInstance) : () -> ()
+	return function()
+		scope:Destroy()
+	end
 end
 
 return SeamStoryUtils

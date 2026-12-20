@@ -1,198 +1,206 @@
 --[=[
-    Serialization and deserialization utilities using ValuePacker with buffer support.
+	Serialization and deserialization utilities using ValuePacker with buffer support.
 
-    @class SerDes
+	@class SerDes
 ]=]
 
 local SerDes = {}
 
+-- Types
+type EncodedNode = {
+	t : string,
+	v : any?,
+	vt : string?,
+	d : {number}?,
+	e : {{k : EncodedNode, v : EncodedNode}}?,
+}
+
+-- Constants
+const VALUE_PACKER_TYPES : {[string] : boolean} = {
+	number = true,
+	CFrame = true,
+	Color3 = true,
+	ColorSequenceKeypoint = true,
+	DateTime = true,
+	NumberRange = true,
+	NumberSequenceKeypoint = true,
+	PhysicalProperties = true,
+	Ray = true,
+	Rect = true,
+	Region3 = true,
+	Region3int16 = true,
+	UDim = true,
+	UDim2 = true,
+	Vector2 = true,
+	Vector2int16 = true,
+	Vector3 = true,
+	Vector3int16 = true,
+}
+
 -- Services
-local HttpService = game:GetService("HttpService")
+const HttpService = game:GetService("HttpService")
 
 -- Imports
 local ValuePacker = require("@pkg/ValuePacker")
 
--- Types
-type EncodedNode = {
-    t : string,
-    v : any?,
-    vt : string?,
-    d : {number}?,
-    e : {{k : EncodedNode, v : EncodedNode}}?,
-}
+local function BufferToByteArray(packedBuffer : buffer) : {number}
+	local ByteLength = buffer.len(packedBuffer)
+	local Bytes = table.create(ByteLength) :: {number}
 
-local VALUE_PACKER_TYPES : {[string] : boolean} = {
-    number = true,
-    CFrame = true,
-    Color3 = true,
-    ColorSequenceKeypoint = true,
-    DateTime = true,
-    NumberRange = true,
-    NumberSequenceKeypoint = true,
-    PhysicalProperties = true,
-    Ray = true,
-    Rect = true,
-    Region3 = true,
-    Region3int16 = true,
-    UDim = true,
-    UDim2 = true,
-    Vector2 = true,
-    Vector2int16 = true,
-    Vector3 = true,
-    Vector3int16 = true,
-}
+	for index = 0, ByteLength - 1 do
+		Bytes[index + 1] = buffer.readu8(packedBuffer, index)
+	end
 
-local function BufferToByteArray(PackedBuffer : buffer) : {number}
-    local ByteLength = buffer.len(PackedBuffer)
-    local Bytes = table.create(ByteLength) :: {number}
-
-    for Index = 0, ByteLength - 1 do
-        Bytes[Index + 1] = buffer.readu8(PackedBuffer, Index)
-    end
-
-    return Bytes
+	return Bytes
 end
 
-local function ByteArrayToBuffer(Bytes : {number}) : buffer
-    local PackedBuffer = buffer.create(#Bytes)
+local function ByteArrayToBuffer(bytes : {number}) : buffer
+	local PackedBuffer = buffer.create(#bytes)
 
-    for Index, Byte in Bytes do
-        if type(Byte) ~= "number" or Byte < 0 or Byte > 255 or math.floor(Byte) ~= Byte then
-            error("Corrupted byte array during deserialization")
-        end
+	for index, byte in bytes do
+		if type(byte) ~= "number" or byte < 0 or byte > 255 or math.floor(byte) ~= byte then
+			error("Corrupted byte array during deserialization")
+		end
 
-        buffer.writeu8(PackedBuffer, Index - 1, Byte)
-    end
+		buffer.writeu8(PackedBuffer, index - 1, byte)
+	end
 
-    return PackedBuffer
+	return PackedBuffer
 end
 
-local function Encode(Value : any) : EncodedNode
-    if Value == nil then
-        return {t = "nil"}
-    end
+local function Encode(value : any) : EncodedNode
+	if value == nil then
+		return {t = "nil"}
+	end
 
-    local ValueType = typeof(Value)
+	local ValueType = typeof(value)
 
-    if ValueType == "boolean" or ValueType == "string" then
-        return {
-            t = ValueType,
-            v = Value,
-        }
-    end
+	if ValueType == "boolean" or ValueType == "string" then
+		return {
+			t = ValueType,
+			v = value,
+		}
+	end
 
-    if VALUE_PACKER_TYPES[ValueType] then
-        return {
-            t = "vp",
-            vt = ValueType,
-            d = ValuePacker.UnpackValue(Value, ValueType),
-        }
-    end
+	if VALUE_PACKER_TYPES[ValueType] then
+		return {
+			t = "vp",
+			vt = ValueType,
+			d = ValuePacker.UnpackValue(value, ValueType),
+		}
+	end
 
-    if ValueType == "table" then
-        local Entries = {}
+	if ValueType == "table" then
+		local Entries = {}
 
-        for Key, SubValue in Value do
-            table.insert(Entries, {
-                k = Encode(Key),
-                v = Encode(SubValue),
-            })
-        end
+		for key, subValue in value do
+			table.insert(Entries, {
+				k = Encode(key),
+				v = Encode(subValue),
+			})
+		end
 
-        return {
-            t = "table",
-            e = Entries,
-        }
-    end
+		return {
+			t = "table",
+			e = Entries,
+		}
+	end
 
-    error("Unsupported value type for serialization: " .. ValueType)
+	error(`Unsupported value type for serialization: {ValueType}`)
 end
 
-local function Decode(Node : EncodedNode) : any
-    if Node.t == "nil" then
-        return nil
-    end
+local function Decode(node : EncodedNode) : any
+	if node.t == "nil" then
+		return nil
+	end
 
-    if Node.t == "boolean" or Node.t == "string" then
-        return Node.v
-    end
+	if node.t == "boolean" or node.t == "string" then
+		return node.v
+	end
 
-    if Node.t == "vp" then
-        if not Node.vt or not Node.d then
-            error("Corrupted vp node during deserialization")
-        end
+	if node.t == "vp" then
+		if not node.vt or not node.d then
+			error("Corrupted vp node during deserialization")
+		end
 
-        return ValuePacker.PackValue(Node.d, Node.vt)
-    end
+		return ValuePacker.PackValue(node.d, node.vt)
+	end
 
-    if Node.t == "table" then
-        local NewTable = {}
+	if node.t == "table" then
+		local NewTable = {}
 
-        for _, Entry in Node.e or {} do
-            NewTable[Decode(Entry.k)] = Decode(Entry.v)
-        end
+		for _, entry in node.e or {} do
+			NewTable[Decode(entry.k)] = Decode(entry.v)
+		end
 
-        return NewTable
-    end
+		return NewTable
+	end
 
-    error("Unsupported encoded node type during deserialization: " .. tostring(Node.t))
+	error(`Unsupported encoded node type during deserialization: {tostring(node.t)}`)
 end
 
 --[=[
-    Serializes any supported value into a buffer.
+	Serializes any supported value into a buffer.
 
-    @param Value any
-    @return buffer
+	@param value any
+	@return buffer
 ]=]
-function SerDes.SerializeToBuffer(Value : any) : buffer
-    local Encoded = Encode(Value)
-    local Json = HttpService:JSONEncode(Encoded)
-    return buffer.fromstring(Json)
+
+function SerDes.SerializeToBuffer(value : any) : buffer
+	local Encoded = Encode(value)
+	local Json = HttpService:JSONEncode(Encoded)
+
+	return buffer.fromstring(Json)
 end
 
 --[=[
-    Deserializes a value from a buffer.
+	Deserializes a value from a buffer.
 
-    @param PackedBuffer buffer
-    @return any
+	@param packedBuffer buffer
+	@return any
 ]=]
-function SerDes.DeserializeFromBuffer(PackedBuffer : buffer) : any
-    local Json = buffer.tostring(PackedBuffer)
-    local Encoded = HttpService:JSONDecode(Json)
-    return Decode(Encoded)
+
+function SerDes.DeserializeFromBuffer(packedBuffer : buffer) : any
+	local Json = buffer.tostring(packedBuffer)
+	local Encoded = HttpService:JSONDecode(Json)
+
+	return Decode(Encoded)
 end
 
 --[=[
-    Serializes any supported value to a DataStore-safe string.
+	Serializes any supported value to a DataStore-safe string.
 
-    @param Value any
-    @return string
+	@param value any
+	@return string
 ]=]
-function SerDes.SerializeForDataStore(Value : any) : string
-    local PackedBuffer = SerDes.SerializeToBuffer(Value)
-    local Payload = {
-        v = 1,
-        b = BufferToByteArray(PackedBuffer),
-    }
 
-    return HttpService:JSONEncode(Payload)
+function SerDes.SerializeForDataStore(value : any) : string
+	local PackedBuffer = SerDes.SerializeToBuffer(value)
+	local Payload = {
+		v = 1,
+		b = BufferToByteArray(PackedBuffer),
+	}
+
+	return HttpService:JSONEncode(Payload)
 end
 
 --[=[
-    Deserializes a value from a DataStore-safe string.
+	Deserializes a value from a DataStore-safe string.
 
-    @param Encoded string
-    @return any
+	@param encoded string
+	@return any
 ]=]
-function SerDes.DeserializeFromDataStore(Encoded : string) : any
-    local Payload = HttpService:JSONDecode(Encoded)
 
-    if type(Payload) ~= "table" or type(Payload.b) ~= "table" then
-        error("Corrupted datastore payload during deserialization")
-    end
+function SerDes.DeserializeFromDataStore(encoded : string) : any
+	local Payload = HttpService:JSONDecode(encoded)
 
-    local PackedBuffer = ByteArrayToBuffer(Payload.b)
-    return SerDes.DeserializeFromBuffer(PackedBuffer)
+	if type(Payload) ~= "table" or type(Payload.b) ~= "table" then
+		error("Corrupted datastore payload during deserialization")
+	end
+
+	local PackedBuffer = ByteArrayToBuffer(Payload.b)
+
+	return SerDes.DeserializeFromBuffer(PackedBuffer)
 end
 
 return SerDes

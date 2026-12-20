@@ -1,7 +1,7 @@
 --[=[
-    @class RateLimiter
+	@class RateLimiter
 
-    A simple OOP class for rate limiting.
+	A simple OOP class for rate limiting.
 ]=]
 
 local RateLimiter = {}
@@ -9,67 +9,69 @@ RateLimiter.__index = RateLimiter
 
 -- Types
 type RateLimiter = typeof(setmetatable({} :: {
-    LastTrigger : number?,
-    Cooldown : number,
+	LastTrigger : number?,
+	Cooldown : number,
 }, RateLimiter))
 
 --[=[
-    @param cooldown number -- The cooldown time in seconds.
-    @return RateLimiter
+	@param cooldown number -- The cooldown time in seconds.
+	@return RateLimiter
 
-    Creates a new RateLimiter instance.
+	Creates a new RateLimiter instance.
 ]=]
 
 function RateLimiter.new(cooldown : number) : RateLimiter
-    local self = setmetatable({}, RateLimiter) :: RateLimiter
+	local self = setmetatable({}, RateLimiter) :: RateLimiter
 
-    self.LastTrigger = nil
-    self.Cooldown = cooldown
+	self.LastTrigger = nil
+	self.Cooldown = cooldown
 
-    return self
+	return self
 end
 
 --[=[
-    @return boolean
+	@return boolean
 
-    Checks if the rate limiter is ready to be triggered.
+	Checks if the rate limiter is ready to be triggered.
 ]=]
 
 function RateLimiter.IsReady(self : RateLimiter) : boolean
-    if self.LastTrigger == nil then
-        return true
-    end
+	if self.LastTrigger == nil then
+		return true
+	end
 
-    return os.clock() - self.LastTrigger >= self.Cooldown
+	return os.clock() - self.LastTrigger >= self.Cooldown
 end
 
 --[=[
-    Triggers the rate limiter, updating the last trigger time.
+	Triggers the rate limiter, updating the last trigger time.
 ]=]
 
 function RateLimiter.Trigger(self : RateLimiter)
-    self.LastTrigger = os.clock()
+	self.LastTrigger = os.clock()
 end
 
 --[=[
-    Resets the rate limiter, allowing it to be triggered immediately.
+	Resets the rate limiter, allowing it to be triggered immediately.
 ]=]
 
 function RateLimiter.Reset(self : RateLimiter)
-    self.LastTrigger = nil
+	self.LastTrigger = nil
 end
 
 --[=[
-    @param callback () -> nil -- The callback function to execute if the rate limiter is ready.
+	@param callback () -> nil -- The callback function to execute if the rate limiter is ready.
 
-    Executes the callback if the rate limiter is ready, and triggers the rate limiter.
+	Executes the callback if the rate limiter is ready, and triggers the rate limiter.
 ]=]
 
 function RateLimiter.Compute(self : RateLimiter, callback : () -> nil)
-    if self:IsReady() then
-        self:Trigger()
-        task.spawn(callback)
-    end
+	if not self:IsReady() then
+		return
+	end
+
+	self:Trigger()
+	task.spawn(callback)
 end
 
 return RateLimiter

@@ -9,24 +9,23 @@
 local Symbol = {}
 
 -- Types
-
 -- `typeof(newproxy())` is just `any`, so we don't do it.
 export type Symbol = {
-	AsString: (self: Symbol) -> (string)
+	AsString : (self : Symbol) -> string,
 }
 
 --[=[
 	Creates a blank userdata that can be converted into a string.
 
-	@param Name string -- The string representing the symbol
+	@param name string -- The string representing the symbol
 	@return Symbol
 ]=]
 
-function Symbol.new(Name : string): (Symbol)
+function Symbol.new(name : string) : Symbol
 	local self = newproxy(true)
 
 	getmetatable(self).__tostring = function()
-		return Name
+		return name
 	end
 
 	return self
@@ -38,7 +37,7 @@ end
 	@return Symbol
 ]=]
 
-function Symbol.newNameless(): (Symbol)
+function Symbol.newNameless() : Symbol
 	local self = newproxy(true)
 
 	return self
@@ -47,12 +46,12 @@ end
 --[=[
 	Equivalent to `tostring`, gets the string name from a Symbol.
 
-	@param ThisSymbol Symbol -- The symbol you're checking
+	@param thisSymbol Symbol -- The symbol you're checking
 	@return Symbol
 ]=]
 
-function Symbol.AsString(ThisSymbol : Symbol)
-	return tostring(ThisSymbol)
+function Symbol.AsString(thisSymbol : Symbol) : string
+	return tostring(thisSymbol)
 end
 
 return Symbol

@@ -15,90 +15,90 @@ Scores.SetScore = (nil :: any) :: ((Player, string, number) -> ())
 Scores.GetScore = (nil :: any) :: ((Player, string) -> (number))
 
 local function AssertScoreCallbacks()
-    Typer.TupleAssertion("function", "function")(Scores.SetScore, Scores.GetScore)
+	Typer.TupleAssertion("function", "function")(Scores.SetScore, Scores.GetScore)
 end
 
-local function AssertScoreAsNumber(Value : any)
-    Typer.Cast(Value)("number")
+local function AssertScoreAsNumber(value : any)
+	Typer.Cast(value)("number")
 
-    if math.round(Value) ~= Value then
-        error("Read score was not an integer")
-    end
+	if math.round(value) ~= value then
+		error("Read score was not an integer")
+	end
 end
 
-function Scores.DeclareSetScoreCallback(Callback : (Player : Player, ScoreType : string, ScoreValue : number) -> nil)
-    if Scores.SetScore then
-        error("Attempt to declare SetScore callback when it already exists")
-    end
+function Scores.DeclareSetScoreCallback(callback : (player : Player, scoreType : string, scoreValue : number) -> nil)
+	if Scores.SetScore then
+		error("Attempt to declare SetScore callback when it already exists")
+	end
 
-    Scores.SetScore = Callback
+	Scores.SetScore = callback
 end
 
-function Scores.DeclareGetScoreCallback(Callback : (Player : Player, ScoreType : string) -> nil)
-    if Scores.GetScore then
-        error("Attempt to declare GetScore callback when it already exists")
-    end
+function Scores.DeclareGetScoreCallback(callback : (player : Player, scoreType : string) -> nil)
+	if Scores.GetScore then
+		error("Attempt to declare GetScore callback when it already exists")
+	end
 
-    Scores.GetScore = Callback
+	Scores.GetScore = callback
 end
 
-function Scores.AddScoreForPlayer(Player : Player, ScoreType : string, AddedAmount : number)
-    AssertScoreCallbacks()
-    AssertScoreAsNumber(AddedAmount)
-	
-    local ExistingScore = Scores.GetScore(Player, ScoreType)
+function Scores.AddScoreForPlayer(player : Player, scoreType : string, addedAmount : number)
+	AssertScoreCallbacks()
+	AssertScoreAsNumber(addedAmount)
 
-    AssertScoreAsNumber(ExistingScore)
+	local ExistingScore = Scores.GetScore(player, scoreType)
 
-    ExistingScore = math.floor(ExistingScore + AddedAmount * Boosters.GetScoreMultiplier(Player, ScoreType))
-    Scores.SetScore(Player, ScoreType, ExistingScore)
-    Scores.OnScoreAdded:Fire(Player, ScoreType, AddedAmount)
+	AssertScoreAsNumber(ExistingScore)
+
+	ExistingScore = math.floor(ExistingScore + addedAmount * Boosters.GetScoreMultiplier(player, scoreType))
+	Scores.SetScore(player, scoreType, ExistingScore)
+	Scores.OnScoreAdded:Fire(player, scoreType, addedAmount)
 end
 
-function Scores.AddScoreForPlayerRaw(Player : Player, ScoreType : string, AddedAmount : number)
-    AssertScoreCallbacks()
-    AssertScoreAsNumber(AddedAmount)
+function Scores.AddScoreForPlayerRaw(player : Player, scoreType : string, addedAmount : number)
+	AssertScoreCallbacks()
+	AssertScoreAsNumber(addedAmount)
 
-    local ExistingScore = Scores.GetScore(Player, ScoreType)
+	local ExistingScore = Scores.GetScore(player, scoreType)
 
-    AssertScoreAsNumber(ExistingScore)
+	AssertScoreAsNumber(ExistingScore)
 
-    ExistingScore += AddedAmount
-    Scores.SetScore(Player, ScoreType, ExistingScore)
-    Scores.OnScoreAdded:Fire(Player, ScoreType, AddedAmount)
+	ExistingScore += addedAmount
+	Scores.SetScore(player, scoreType, ExistingScore)
+	Scores.OnScoreAdded:Fire(player, scoreType, addedAmount)
 end
 
-function Scores.RemoveScoreForPlayer(Player : Player, ScoreType : string, RemovedAmount : number)
-    AssertScoreCallbacks()
-    AssertScoreAsNumber(RemovedAmount)
+function Scores.RemoveScoreForPlayer(player : Player, scoreType : string, removedAmount : number)
+	AssertScoreCallbacks()
+	AssertScoreAsNumber(removedAmount)
 
-    local ExistingScore = Scores.GetScore(Player, ScoreType)
+	local ExistingScore = Scores.GetScore(player, scoreType)
 
-    AssertScoreAsNumber(ExistingScore)
+	AssertScoreAsNumber(ExistingScore)
 
-    ExistingScore -= RemovedAmount
+	ExistingScore -= removedAmount
 
-    if ExistingScore < 0 then
-        error("Attempt to remove more score than exists for type " .. ScoreType)
-    end
+	if ExistingScore < 0 then
+		error(`Attempt to remove more score than exists for type {scoreType}`)
+	end
 
-    Scores.SetScore(Player, ScoreType, ExistingScore)
-    Scores.OnScoreRemoved:Fire(Player, ScoreType, RemovedAmount)
+	Scores.SetScore(player, scoreType, ExistingScore)
+	Scores.OnScoreRemoved:Fire(player, scoreType, removedAmount)
 end
 
-function Scores.HasAtLeast(Player : Player, ScoreType : string, Minimum : number) : boolean
-    AssertScoreCallbacks()
-    AssertScoreAsNumber(Minimum)
+function Scores.HasAtLeast(player : Player, scoreType : string, minimum : number) : boolean
+	AssertScoreCallbacks()
+	AssertScoreAsNumber(minimum)
 
-    local ExistingScore = Scores.GetScore(Player, ScoreType)
+	local ExistingScore = Scores.GetScore(player, scoreType)
 
-    AssertScoreAsNumber(ExistingScore)
+	AssertScoreAsNumber(ExistingScore)
 
-    if ExistingScore >= Minimum then
-        return true
-    end
+	if ExistingScore >= minimum then
+		return true
+	end
 
-    return false
+	return false
 end
 
 return Scores
