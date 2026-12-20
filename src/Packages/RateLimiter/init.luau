@@ -9,7 +9,7 @@ RateLimiter.__index = RateLimiter
 
 -- Types
 type RateLimiter = typeof(setmetatable({} :: {
-    LastTrigger : number,
+    LastTrigger : number?,
     Cooldown : number,
 }, RateLimiter))
 
@@ -23,7 +23,7 @@ type RateLimiter = typeof(setmetatable({} :: {
 function RateLimiter.new(cooldown : number) : RateLimiter
     local self = setmetatable({}, RateLimiter) :: RateLimiter
 
-    self.LastTrigger = 0
+    self.LastTrigger = nil
     self.Cooldown = cooldown
 
     return self
@@ -36,6 +36,10 @@ end
 ]=]
 
 function RateLimiter.IsReady(self : RateLimiter) : boolean
+    if self.LastTrigger == nil then
+        return true
+    end
+
     return os.clock() - self.LastTrigger >= self.Cooldown
 end
 
@@ -52,7 +56,7 @@ end
 ]=]
 
 function RateLimiter.Reset(self : RateLimiter)
-    self.LastTrigger = 0
+    self.LastTrigger = nil
 end
 
 --[=[
