@@ -139,6 +139,8 @@ describe("Server", function()
 
 		expect(table.find(Stats.SubscribedPlayers, Existing)).toBeTruthy()
 		expect(table.find(Stats.SubscribedPlayers, Joined)).toBeTruthy()
+
+		Stats:Destroy()
 	end)
 
 	it("forgets its identifier and freezes on Destroy", function()
@@ -150,7 +152,7 @@ describe("Server", function()
 		expect(table.isfrozen(Stats)).toBe(true)
 	end)
 
-	xit("sends every queued change in one tick", function()
+	it("sends every queued change in one tick", function()
 		local Player = AddPlayer(1)
 		local Stats = Replicator.new("Queued", {})
 
