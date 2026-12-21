@@ -4,8 +4,8 @@
 <meta charset="UTF-8">
 <meta name="generator" content="Docusaurus v3.10.1">
 <title data-rh="true">TracebackUtils | Praxis</title><meta data-rh="true" name="viewport" content="width=device-width,initial-scale=1"><meta data-rh="true" name="twitter:card" content="summary_large_image"><meta data-rh="true" property="og:url" content="https://praxis.igottic.com/api/TracebackUtils"><meta data-rh="true" property="og:locale" content="en"><meta data-rh="true" name="docusaurus_locale" content="en"><meta data-rh="true" name="docusaurus_tag" content="default"><meta data-rh="true" name="docsearch:language" content="en"><meta data-rh="true" name="docsearch:docusaurus_tag" content="default"><meta data-rh="true" property="og:title" content="TracebackUtils | Praxis"><meta data-rh="true" name="description" content="A collection of utilities related to debug library on Roblox."><meta data-rh="true" property="og:description" content="A collection of utilities related to debug library on Roblox."><link data-rh="true" rel="canonical" href="https://praxis.igottic.com/api/TracebackUtils"><link data-rh="true" rel="alternate" href="https://praxis.igottic.com/api/TracebackUtils" hreflang="en"><link data-rh="true" rel="alternate" href="https://praxis.igottic.com/api/TracebackUtils" hreflang="x-default"><link rel="stylesheet" href="/assets/css/styles.e8e96400.css">
-<script src="/assets/js/runtime~main.37ab6c85.js" defer="defer"></script>
-<script src="/assets/js/main.6d1d2be5.js" defer="defer"></script>
+<script src="/assets/js/runtime~main.349f9c4f.js" defer="defer"></script>
+<script src="/assets/js/main.242a92ad.js" defer="defer"></script>
 </head>
 <body>
 <svg style="display: none;"><defs>
@@ -25,7 +25,7 @@
 
 <span class="token function">Init</span><span class="token punctuation">(</span><span class="token punctuation">)</span>
 </code></pre>
-</div><div class="divider_rE5g"></div><h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="GetCallingFunctionName"><code style="text-decoration:none">GetCallingFunctionName</code><a href="#GetCallingFunctionName" class="hash-link" aria-label="Direct link to GetCallingFunctionName" title="Direct link to GetCallingFunctionName" translate="no">​</a></h3><div class="repositoryDetailsContainer_BPdw"><a class="sourceButton_sEho" href="https://github.com/MiaGobble/Praxis/blob/main/src/Packages/TracebackUtils/init.luau#L49"><div class="sourceButtonText_Vh0m">&lt;/&gt;</div></a></div><div class="memberString_GwaU"><code>TracebackUtils<!-- -->.</code><code class="green_DgR4">GetCallingFunctionName</code><code>(</code><code>) → </code><code class="blue_P4bS">string</code></div><div>
+</div><div class="divider_rE5g"></div><h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="GetCallingFunctionName"><code style="text-decoration:none">GetCallingFunctionName</code><a href="#GetCallingFunctionName" class="hash-link" aria-label="Direct link to GetCallingFunctionName" title="Direct link to GetCallingFunctionName" translate="no">​</a></h3><div class="repositoryDetailsContainer_BPdw"><a class="sourceButton_sEho" href="https://github.com/MiaGobble/Praxis/blob/main/src/Packages/TracebackUtils/init.luau#L48"><div class="sourceButtonText_Vh0m">&lt;/&gt;</div></a></div><div class="memberString_GwaU"><code>TracebackUtils<!-- -->.</code><code class="green_DgR4">GetCallingFunctionName</code><code>(</code><code>) → </code><code class="blue_P4bS">string</code></div><div>
 <p>Returns the name of the function a level above.</p>
 <pre class="language-lua"><code class="language-lua"><span class="token keyword">local</span> <span class="token keyword">function</span> <span class="token function">TestFunction</span><span class="token punctuation">(</span><span class="token punctuation">)</span>
 	<span class="token function">print</span><span class="token punctuation">(</span>TracebackUtils<span class="token punctuation">.</span><span class="token function">GetCallingFunctionName</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">)</span> <span class="token comment">-- Prints "Init"</span>
@@ -37,11 +37,11 @@
 
 <span class="token function">Init</span><span class="token punctuation">(</span><span class="token punctuation">)</span>
 </code></pre>
-</div><div class="divider_rE5g"></div><h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="GetShallowTraceback"><code style="text-decoration:none">GetShallowTraceback</code><a href="#GetShallowTraceback" class="hash-link" aria-label="Direct link to GetShallowTraceback" title="Direct link to GetShallowTraceback" translate="no">​</a></h3><div class="repositoryDetailsContainer_BPdw"><a class="sourceButton_sEho" href="https://github.com/MiaGobble/Praxis/blob/main/src/Packages/TracebackUtils/init.luau#L59"><div class="sourceButtonText_Vh0m">&lt;/&gt;</div></a></div><div class="memberString_GwaU"><code>TracebackUtils<!-- -->.</code><code class="green_DgR4">GetShallowTraceback</code><code>(</code><code>) → </code><code class="blue_P4bS">string</code></div><div>
+</div><div class="divider_rE5g"></div><h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="GetShallowTraceback"><code style="text-decoration:none">GetShallowTraceback</code><a href="#GetShallowTraceback" class="hash-link" aria-label="Direct link to GetShallowTraceback" title="Direct link to GetShallowTraceback" translate="no">​</a></h3><div class="repositoryDetailsContainer_BPdw"><a class="sourceButton_sEho" href="https://github.com/MiaGobble/Praxis/blob/main/src/Packages/TracebackUtils/init.luau#L58"><div class="sourceButtonText_Vh0m">&lt;/&gt;</div></a></div><div class="memberString_GwaU"><code>TracebackUtils<!-- -->.</code><code class="green_DgR4">GetShallowTraceback</code><code>(</code><code>) → </code><code class="blue_P4bS">string</code></div><div>
 <p>Equivalent to calling debug.traceback() without any message or level.</p>
-</div><div class="divider_rE5g"></div><h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="ErrorTraceback"><code style="text-decoration:none">ErrorTraceback</code><a href="#ErrorTraceback" class="hash-link" aria-label="Direct link to ErrorTraceback" title="Direct link to ErrorTraceback" translate="no">​</a></h3><div class="repositoryDetailsContainer_BPdw"><a class="sourceButton_sEho" href="https://github.com/MiaGobble/Praxis/blob/main/src/Packages/TracebackUtils/init.luau#L67"><div class="sourceButtonText_Vh0m">&lt;/&gt;</div></a></div><div class="memberString_GwaU"><code>TracebackUtils<!-- -->.</code><code class="green_DgR4">ErrorTraceback</code><code>(</code><code>ErrorMessage<!-- -->: </code><code class="blue_P4bS">string</code><code>) → </code><code>(</code><code>)</code></div><div>
+</div><div class="divider_rE5g"></div><h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="ErrorTraceback"><code style="text-decoration:none">ErrorTraceback</code><a href="#ErrorTraceback" class="hash-link" aria-label="Direct link to ErrorTraceback" title="Direct link to ErrorTraceback" translate="no">​</a></h3><div class="repositoryDetailsContainer_BPdw"><a class="sourceButton_sEho" href="https://github.com/MiaGobble/Praxis/blob/main/src/Packages/TracebackUtils/init.luau#L66"><div class="sourceButtonText_Vh0m">&lt;/&gt;</div></a></div><div class="memberString_GwaU"><code>TracebackUtils<!-- -->.</code><code class="green_DgR4">ErrorTraceback</code><code>(</code><code>errorMessage<!-- -->: </code><code class="blue_P4bS">string</code><code>) → </code><code>(</code><code>)</code></div><div>
 <p>Throws an error with a traceback string.</p>
-</div><div class="divider_rE5g"></div><h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="WarnTraceback"><code style="text-decoration:none">WarnTraceback</code><a href="#WarnTraceback" class="hash-link" aria-label="Direct link to WarnTraceback" title="Direct link to WarnTraceback" translate="no">​</a></h3><div class="repositoryDetailsContainer_BPdw"><a class="sourceButton_sEho" href="https://github.com/MiaGobble/Praxis/blob/main/src/Packages/TracebackUtils/init.luau#L75"><div class="sourceButtonText_Vh0m">&lt;/&gt;</div></a></div><div class="memberString_GwaU"><code>TracebackUtils<!-- -->.</code><code class="green_DgR4">WarnTraceback</code><code>(</code><code>WarningMessage<!-- -->: </code><code class="blue_P4bS">string</code><code>) → </code><code>(</code><code>)</code></div><div>
+</div><div class="divider_rE5g"></div><h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="WarnTraceback"><code style="text-decoration:none">WarnTraceback</code><a href="#WarnTraceback" class="hash-link" aria-label="Direct link to WarnTraceback" title="Direct link to WarnTraceback" translate="no">​</a></h3><div class="repositoryDetailsContainer_BPdw"><a class="sourceButton_sEho" href="https://github.com/MiaGobble/Praxis/blob/main/src/Packages/TracebackUtils/init.luau#L74"><div class="sourceButtonText_Vh0m">&lt;/&gt;</div></a></div><div class="memberString_GwaU"><code>TracebackUtils<!-- -->.</code><code class="green_DgR4">WarnTraceback</code><code>(</code><code>warningMessage<!-- -->: </code><code class="blue_P4bS">string</code><code>) → </code><code>(</code><code>)</code></div><div>
 <p>Throws a warning with a traceback string.</p>
 </div></div></article></div><details><summary>Show raw api</summary><pre style="max-width:100%;white-space:pre-wrap">{
     &quot;functions&quot;: [
@@ -73,7 +73,7 @@
             ],
             &quot;function_type&quot;: &quot;static&quot;,
             &quot;source&quot;: {
-                &quot;line&quot;: 49,
+                &quot;line&quot;: 48,
                 &quot;path&quot;: &quot;src/Packages/TracebackUtils/init.luau&quot;
             }
         },
@@ -89,7 +89,7 @@
             ],
             &quot;function_type&quot;: &quot;static&quot;,
             &quot;source&quot;: {
-                &quot;line&quot;: 59,
+                &quot;line&quot;: 58,
                 &quot;path&quot;: &quot;src/Packages/TracebackUtils/init.luau&quot;
             }
         },
@@ -98,7 +98,7 @@
             &quot;desc&quot;: &quot;Throws an error with a traceback string.&quot;,
             &quot;params&quot;: [
                 {
-                    &quot;name&quot;: &quot;ErrorMessage&quot;,
+                    &quot;name&quot;: &quot;errorMessage&quot;,
                     &quot;desc&quot;: &quot;&quot;,
                     &quot;lua_type&quot;: &quot;string&quot;
                 }
@@ -106,7 +106,7 @@
             &quot;returns&quot;: [],
             &quot;function_type&quot;: &quot;static&quot;,
             &quot;source&quot;: {
-                &quot;line&quot;: 67,
+                &quot;line&quot;: 66,
                 &quot;path&quot;: &quot;src/Packages/TracebackUtils/init.luau&quot;
             }
         },
@@ -115,7 +115,7 @@
             &quot;desc&quot;: &quot;Throws a warning with a traceback string.&quot;,
             &quot;params&quot;: [
                 {
-                    &quot;name&quot;: &quot;WarningMessage&quot;,
+                    &quot;name&quot;: &quot;warningMessage&quot;,
                     &quot;desc&quot;: &quot;&quot;,
                     &quot;lua_type&quot;: &quot;string&quot;
                 }
@@ -123,7 +123,7 @@
             &quot;returns&quot;: [],
             &quot;function_type&quot;: &quot;static&quot;,
             &quot;source&quot;: {
-                &quot;line&quot;: 75,
+                &quot;line&quot;: 74,
                 &quot;path&quot;: &quot;src/Packages/TracebackUtils/init.luau&quot;
             }
         }
