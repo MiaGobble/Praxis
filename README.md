@@ -35,6 +35,7 @@ Praxis contains the following libraries (with "TBD" ones being planned but not i
 | Select | Used to select singular values from a list of arguments | https://wally.run/package/miagobble/select | https://pesde.dev/packages/miagobble/select/ |
 | Replicator | Server-to-client diff-based replication system | https://wally.run/package/miagobble/replicator | https://pesde.dev/packages/miagobble/replicator/ |
 | Iter | Lazy iterator helpers for Luau | https://wally.run/package/miagobble/iter | https://pesde.dev/packages/miagobble/iter/ |
+| Letterbox | Remotes declared as typed Luau values | https://wally.run/package/miagobble/letterbox | https://pesde.dev/packages/miagobble/letterbox |
 | Session | Session-style system that binds players to sessions with cleanup and updates | TBD | TBD |
 | Flipbook | Utility for managing flipbooks | TBD | TBD |
 | Hint | Simple interface based on old Roblox `Hint` instance | TBD | TBD |
