@@ -8,5 +8,5 @@ homepage = "https://praxis.igottic.com/"
 description = "Utilities for preferred input, mouse, keyboard, touch, and gamepad capture."
 
 [dependencies]
-Signal = "miagobble/signal@1.0.1"
-Bucket = "miagobble/bucket@1.0.5"
+Signal = "miagobble/signal@1.1.0"
+Bucket = "miagobble/bucket@1.1.0"

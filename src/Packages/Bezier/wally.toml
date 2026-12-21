@@ -8,4 +8,4 @@ homepage = "https://praxis.igottic.com/"
 description = "A utility module for working with Bezier curves."
 
 [dependencies]
-ValuePacker = "miagobble/value-packer@1.0.0"
+ValuePacker = "miagobble/value-packer@1.1.0"

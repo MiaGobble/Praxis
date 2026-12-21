@@ -8,4 +8,4 @@ homepage = "https://praxis.igottic.com/"
 description = "Wrapper utilities around Roblox DataStoreService with retry support and ser/des for any type."
 
 [dependencies]
-SerDes = "miagobble/ser-des@1.0.0"
+SerDes = "miagobble/ser-des@1.1.0"

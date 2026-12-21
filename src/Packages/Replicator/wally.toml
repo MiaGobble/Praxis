@@ -8,5 +8,5 @@ homepage = "https://praxis.igottic.com/"
 description = "Server-to-client diff-based replication system"
 
 [dependencies]
-SerDes = "miagobble/ser-des@1.0.0"
-Signal = "miagobble/signal@1.0.1"
+SerDes = "miagobble/ser-des@1.1.0"
+Signal = "miagobble/signal@1.1.0"

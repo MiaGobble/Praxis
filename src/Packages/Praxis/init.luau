@@ -30,6 +30,7 @@ local Binder = require("@pkg/Binder")
 local Select = require("@pkg/Select")
 local Replicator = require("@pkg/Replicator")
 local Iter = require("@pkg/Iter")
+local Letterbox = require("@pkg/Letterbox")
 
 Praxis.Bucket = Bucket
 Praxis.Symbol = Symbol
@@ -57,5 +58,6 @@ Praxis.Binder = Binder
 Praxis.Select = Select
 Praxis.Replicator = Replicator
 Praxis.Iter = Iter
+Praxis.Letterbox = Letterbox
 
 return Praxis

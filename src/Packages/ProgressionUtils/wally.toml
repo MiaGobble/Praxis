@@ -8,7 +8,7 @@ homepage = "https://praxis.igottic.com/"
 description = "Utilities for managing quest data and progress."
 
 [dependencies]
-Signal = "miagobble/signal@1.0.1"
-Symbol = "miagobble/symbol@1.0.1"
-Typer = "miagobble/typer@0.1.1"
-Bucket = "miagobble/bucket@1.0.5"
+Signal = "miagobble/signal@1.1.0"
+Symbol = "miagobble/symbol@1.1.0"
+Typer = "miagobble/typer@0.2.0"
+Bucket = "miagobble/bucket@1.1.0"

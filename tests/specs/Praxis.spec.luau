@@ -2,7 +2,7 @@ local Praxis = require("@pkg/Praxis")
 
 const PACKAGE_NAMES = {
 	"Badges", "Bezier", "Binder", "Bucket", "Child", "DataStore", "DialogueTree", "EffectPlayer", "Initializer",
-	"Input", "Iter", "Oklab", "Optional", "ProgressionUtils", "RateLimiter", "Replicator", "SerDes", "Signal",
+	"Input", "Iter", "Letterbox", "Oklab", "Optional", "ProgressionUtils", "RateLimiter", "Replicator", "SerDes", "Signal",
 	"Symbol", "TagUtils", "Time", "TracebackUtils", "Typer", "ValuePacker",
 }
 

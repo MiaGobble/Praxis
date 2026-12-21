@@ -8,6 +8,6 @@ homepage = "https://praxis.igottic.com/"
 description = "Binds OOP classes to Roblox instances through CollectionService tags."
 
 [dependencies]
-Signal = "miagobble/signal@1.0.1"
-Bucket = "miagobble/bucket@1.0.5"
-TagUtils = "miagobble/tag-utils@1.0.1"
+Signal = "miagobble/signal@1.1.0"
+Bucket = "miagobble/bucket@1.1.0"
+TagUtils = "miagobble/tag-utils@1.1.0"
