@@ -10,7 +10,7 @@ Replicator.__index = Replicator
 -- Types
 export type Replicator = typeof(setmetatable({} :: {
 	Name : string,
-	CurrentState : {[string]: any},
+	CurrentState : {[string] : any},
 	Changed : RBXScriptSignal & {Fire : () -> nil},
 	SubscribedPlayers : {Player},
 	Connections : {RBXScriptConnection},
@@ -22,11 +22,11 @@ export type Diff = {
 }
 
 -- Constants
-local TICK_RATE = 1 / 15
+const TICK_RATE = 1 / 15
 
 -- Services
-local RunService = game:GetService("RunService")
-local PlayersService = game:GetService("Players")
+const RunService = game:GetService("RunService")
+const PlayersService = game:GetService("Players")
 
 -- Imports
 local SerDes = require("@pkg/SerDes")
@@ -44,7 +44,7 @@ local RequestAllDataRemote : RemoteEvent = nil
 	Creates a new Replicator instance. Use only on server.
 ]=]
 
-function Replicator.new(identifier  : string, baseData : {[string]: any})
+function Replicator.new(identifier : string, baseData : {[string] : any})
 	if OccupiedIdentifiers[identifier] then
 		error(`Identifier '{identifier}' is already in use`)
 	end
@@ -81,9 +81,9 @@ function Replicator.waitForReplicator(identifier : string, maxTime : number?) : 
 		maxTime = math.huge
 	end
 
-	local startTime = os.clock()
+	local StartTime = os.clock()
 
-	while not OccupiedIdentifiers[identifier] and os.clock() - startTime < maxTime do
+	while not OccupiedIdentifiers[identifier] and os.clock() - StartTime < maxTime do
 		task.wait()
 	end
 
@@ -92,7 +92,7 @@ end
 
 --[=[
 	@client
-	
+
 	Initializes the Replicator system on the client.
 ]=]
 
@@ -141,7 +141,7 @@ end
 
 --[=[
 	@server
-	
+
 	Initializes the Replicator system on the server.
 ]=]
 
@@ -173,13 +173,14 @@ function Replicator.initServer()
 
 		LastTick = os.clock()
 
-		for _, queuedReplication in QueuedReplication do
+		local Pending = QueuedReplication
+		QueuedReplication = {}
+
+		for _, queuedReplication in Pending do
 			MainRemote:FireClient(queuedReplication.Player, queuedReplication.Identifier, SerDes.SerializeToBuffer({
 				Path = queuedReplication.Path,
 				Value = queuedReplication.Value,
 			}))
-			
-			table.remove(QueuedReplication, table.find(QueuedReplication, queuedReplication))
 		end
 	end)
 
@@ -205,7 +206,7 @@ end
 
 --[=[
 	@server
-	
+
 	Sets the value of the Replicator instance at the given path, which replicates to all subscribed players.
 ]=]
 
@@ -254,7 +255,7 @@ end
 
 --[=[
 	@server
-	
+
 	Subscribes the given player to the Replicator instance.
 ]=]
 
@@ -279,7 +280,7 @@ end
 
 --[=[
 	@server
-	
+
 	Unsubscribes the given player from the Replicator instance.
 ]=]
 
@@ -297,7 +298,7 @@ end
 
 --[=[
 	@server
-	
+
 	Subscribes all players to the Replicator instance.
 ]=]
 
@@ -313,7 +314,7 @@ end
 
 --[=[
 	@server
-	
+
 	Destroys the Replicator instance.
 ]=]
 

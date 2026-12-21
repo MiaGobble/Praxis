@@ -43,7 +43,7 @@ it("runs Compute callbacks once per cooldown", function()
 	expect(Calls).toBe(2)
 end)
 
-xit("is ready right after the server starts, when os.clock() is below the cooldown", function()
+it("is ready right after the server starts, when os.clock() is below the cooldown", function()
 	Advance(-os.clock() + 1)
 
 	expect(RateLimiter.new(60):IsReady()).toBe(true)

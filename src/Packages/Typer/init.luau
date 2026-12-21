@@ -18,53 +18,53 @@ local Typer = {}
 	local Value2, Value3 = ExampleStaticFunction({}, true) -- Errors
 	```
 
-	@param CallbackFunction (any?) -> any? -- The wrapped function
+	@param callbackFunction (any?) -> any? -- The wrapped function
 	@return StaticFunction
 ]=]
 
-function Typer.Static(CallbackFunction : (any?) -> any?)
+function Typer.Static(callbackFunction : (any?) -> any?)
 	local self = {}
 	local ParameterAssertion = nil
 	local ReturnAssertion = nil
-	
+
 	function self.WithParameterTypes(...)
 		ParameterAssertion = Typer.TupleAssertion(...)
 		return self
 	end
-	
+
 	function self.WithReturnTypes(...)
 		ReturnAssertion = Typer.TupleAssertion(...)
 		return self
 	end
-	
-	function self.Asserted(): ((...any) -> (...any?))?
-		if ParameterAssertion and ReturnAssertion then
-			return function(...)
-				local Args = {...}
-				
-				if ParameterAssertion then
-					ParameterAssertion(unpack(Args))
-				end
-				
-				local ReturnedValues = {CallbackFunction(...)}
 
-				if ReturnAssertion then
-					local Success, Output = pcall(function()
-						(ReturnAssertion :: any)(unpack(ReturnedValues))
-					end)
-
-					if not Success then
-						error(`An error occurred when expecting return Types from static function: {Output}`)
-					end
-				end
-				
-				return unpack(ReturnedValues)
-			end
+	function self.Asserted() : ((...any) -> (...any?))?
+		if not ParameterAssertion and not ReturnAssertion then
+			return nil
 		end
 
-		return nil
+		return function(...)
+			local Args = {...}
+
+			if ParameterAssertion then
+				ParameterAssertion(unpack(Args))
+			end
+
+			local ReturnedValues = {callbackFunction(...)}
+
+			if ReturnAssertion then
+				local IsSuccess, Output = pcall(function()
+					(ReturnAssertion :: any)(unpack(ReturnedValues))
+				end)
+
+				if not IsSuccess then
+					error(`An error occurred when expecting return Types from static function: {Output}`)
+				end
+			end
+
+			return unpack(ReturnedValues)
+		end
 	end
-	
+
 	return self
 end
 
@@ -78,17 +78,17 @@ end
 	Typer.Cast(MyValue)("table") -- Error
 	```
 
-	@param Value any -- The cast value
+	@param value any -- The cast value
 	@return (... : string) : any -- The casting method
 ]=]
 
-function Typer.Cast<T>(Value : T) : (...string) -> T
+function Typer.Cast<T>(value : T) : (...string) -> T
 	return function(... : string) : T
-		if not table.find({...}, typeof(Value)) then
-			error(`Expected casted Value to be a {table.concat({...}, ", or ")}, instead got a {typeof(Value)} type`)
+		if not table.find({...}, typeof(value)) then
+			error(`Expected casted Value to be a {table.concat({...}, ", or ")}, instead got a {typeof(value)} type`)
 		end
-		
-		return Value
+
+		return value
 	end
 end
 
@@ -105,17 +105,17 @@ end
 	local Value2 = Typer.CastEq(1, "Foo") -- Error
 	```
 
-	@param Value0 -- The first value for comparison
-	@param Value1 -- The second value for comparison
+	@param value0 -- The first value for comparison
+	@param value1 -- The second value for comparison
 	@return boolean -- Whether the values are the same
 ]=]
 
-function Typer.CastEq(Value0 : any, Value1 : any)
-	if typeof(Value0) ~= typeof(Value1) then
-		error(`Attempted to compare a {typeof(Value0)} to a {typeof(Value1)}`)
+function Typer.CastEq(value0 : any, value1 : any)
+	if typeof(value0) ~= typeof(value1) then
+		error(`Attempted to compare a {typeof(value0)} to a {typeof(value1)}`)
 	end
-	
-	return Value0 == Value1
+
+	return value0 == value1
 end
 
 --[=[
@@ -132,13 +132,13 @@ end
 
 function Typer.TupleAssertion(... : string)
 	local Types = {...}
-	
+
 	return function(... : any)
 		local Args = {...}
-		
-		for Index, ThisType in Types do
-			if typeof(Args[Index]) ~= ThisType then
-				error(`Tuple #{Index} in function does not match type; expected a {ThisType}, got a {typeof(Args[Index])}.`)
+
+		for index, thisType in Types do
+			if typeof(Args[index]) ~= thisType then
+				error(`Tuple #{index} in function does not match type; expected a {thisType}, got a {typeof(Args[index])}.`)
 			end
 		end
 	end
@@ -162,41 +162,41 @@ end
 	```
 
 	@param ... any -- The arguments to be checked
-	@return ExpectInstance -- The table of methods to be called back, each returning itself 
+	@return ExpectInstance -- The table of methods to be called back, each returning itself
 ]=]
 
 function Typer.Expect(... : any)
 	local self = {}
-	
+
 	local Args = {...}
-	local Success, Output
-	
+	local IsSuccess, Output
+
 	function self.ToBe(... : string)
 		local Types = {...}
-		
-		Success, Output = pcall(function()
+
+		IsSuccess, Output = pcall(function()
 			Typer.TupleAssertion(unpack(Types))(unpack(Args))
 		end)
-		
+
 		return self
 	end
-	
-	function self.AndIfNot(Callback : (any?) -> nil)
-		if not Success then
-			Callback(Output)
+
+	function self.AndIfNot(callback : (any?) -> nil)
+		if not IsSuccess then
+			callback(Output)
 		end
-		
+
 		return self
 	end
-	
-	function self.AndIfSo(Callback : (any?) -> nil)
-		if Success then
-			Callback(Output)
+
+	function self.AndIfSo(callback : (any?) -> nil)
+		if IsSuccess then
+			callback(Output)
 		end
-		
+
 		return self
 	end
-	
+
 	return self
 end
 
@@ -227,54 +227,52 @@ end
 	@return Environment -- The created proxy table
 ]=]
 
-function Typer.Env() : typeof(setmetatable({},{}))
+function Typer.Env() : typeof(setmetatable({}, {}))
 	local self = {}
-	
-	return setmetatable({}, {
-		__index = function(_, Index)
-			if not self[Index] then
-				warn(`Attemped to access an immutable Value named "{Index}" but it does not exist, returning nil`)
-			end
-			
-			return self[Index]
-		end,
-		
-		__newindex = function(_, Index, Value)
-			if self[Index] then
-				error("Attemped to modify an immutable Value")
-			end
-			
-			self[Index] = Value
-			
-			if typeof(Value) == "Instance" then
-				Value.AncestryChanged:Connect(function()
-					if Value:FindFirstAncestor(game) == nil then
-						self[Index] = nil
-					end
-				end)
-			end
-		end,
-		
-		__call = function(_, Command, ...)
-			({
-				DumpAll = function()
-					self = {}
-				end,
-				
-				DumpValue = function(Index)
-					self[Index] = nil
-				end,
-				
-				PrintAll = function()
-					print(self)
-				end,
-				
-				PrintValue = function(Index)
-					print(self[Index])
-				end,
-			})[Command](...)
-		end,
-	})
+	local Metatable = {}
+
+	function Metatable.__index(_, index)
+		if self[index] == nil then
+			warn(`Attemped to access an immutable Value named "{index}" but it does not exist, returning nil`)
+		end
+
+		return self[index]
+	end
+
+	function Metatable.__newindex(_, index, value)
+		if self[index] ~= nil then
+			error("Attemped to modify an immutable Value")
+		end
+
+		self[index] = value
+
+		if typeof(value) == "Instance" then
+			value.AncestryChanged:Connect(function()
+				if value:FindFirstAncestor(game) == nil then
+					self[index] = nil
+				end
+			end)
+		end
+	end
+
+	function Metatable.__call(_, command, ...)
+		if command == "DumpAll" then
+			self = {}
+		elseif command == "DumpValue" then
+			local Index = ...
+			self[Index] = nil
+		elseif command == "PrintAll" then
+			print(self)
+		elseif command == "PrintValue" then
+			local Index = ...
+			print(self[Index])
+		else
+			local MissingCommand = nil
+			MissingCommand(...)
+		end
+	end
+
+	return setmetatable({}, Metatable)
 end
 
 return Typer

@@ -107,6 +107,9 @@ function Module.fromKeys<K, V>(iterable: { [K]: V }): Iter<K>
 	local Key: K?, _: V?
 
 	return Module.new(function(): K?
+		if Size <= 0 then
+			return nil
+		end
 		Key, _ = next(iterable, Key)
 		Size -= 1
 		return Key
@@ -130,6 +133,9 @@ function Module.fromValues<K, V>(iterable: { [K]: V }): Iter<V>
 	local Key: K?, Value: V?
 
 	return Module.new(function(): V?
+		if Size <= 0 then
+			return nil
+		end
 		Key, Value = next(iterable, Key)
 		Size -= 1
 		return Value

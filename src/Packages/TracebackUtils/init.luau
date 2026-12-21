@@ -24,7 +24,6 @@ local TracebackUtils = {}
 	@return string
 ]=]
 
-
 function TracebackUtils.GetCallingFunctionId()
 	return debug.info(3, "f")
 end
@@ -65,16 +64,16 @@ end
 	Throws an error with a traceback string.
 ]=]
 
-function TracebackUtils.ErrorTraceback(ErrorMessage : string)
-	error(ErrorMessage .. "\n" .. debug.traceback())
+function TracebackUtils.ErrorTraceback(errorMessage : string)
+	error(`{errorMessage}\n{debug.traceback()}`)
 end
 
 --[=[
 	Throws a warning with a traceback string.
 ]=]
 
-function TracebackUtils.WarnTraceback(WarningMessage : string)
-	warn(WarningMessage .. "\n" .. debug.traceback())
+function TracebackUtils.WarnTraceback(warningMessage : string)
+	warn(`{warningMessage}\n{debug.traceback()}`)
 end
 
 return TracebackUtils

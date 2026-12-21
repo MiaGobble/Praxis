@@ -1,178 +1,182 @@
 --[=[
-    Utilities related to time, including for daily rewards.
+	Utilities related to time, including for daily rewards.
 
-    @class Time
+	@class Time
 ]=]
 
 local Time = {}
 
--- Constants
-local SECONDS_PER_DAY = 24 * 60 * 60
-
+-- Types
 export type DateTimeComponents = {
-	Year: number,
-	Month: number,
-	Day: number,
-	Hour: number,
-	Minute: number,
-	Second: number,
-	Millisecond: number,
+	Year : number,
+	Month : number,
+	Day : number,
+	Hour : number,
+	Minute : number,
+	Second : number,
+	Millisecond : number,
 }
 
-local function GetDateTimeUTC(unixTimestamp : number?) : DateTimeComponents
-    if unixTimestamp == nil then
-        return DateTime.now():ToUniversalTime() :: DateTimeComponents
-    end
+-- Constants
+const SECONDS_PER_DAY = 24 * 60 * 60
 
-    return DateTime.fromUnixTimestamp(unixTimestamp):ToUniversalTime() :: DateTimeComponents
+local function GetDateTimeUTC(unixTimestamp : number?) : DateTimeComponents
+	if unixTimestamp == nil then
+		return DateTime.now():ToUniversalTime() :: DateTimeComponents
+	end
+
+	return DateTime.fromUnixTimestamp(unixTimestamp):ToUniversalTime() :: DateTimeComponents
 end
 
 --[=[
-    @param unixTimestamp number?
-    @return number
+	@param unixTimestamp number?
+	@return number
 
-    Returns the current unix timestamp in UTC, or the inputted timestamp if provided.
+	Returns the current unix timestamp in UTC, or the inputted timestamp if provided.
 ]=]
 
 function Time.GetUnixTimestampUTC(unixTimestamp : number?) : number
-    if unixTimestamp ~= nil then
-        return unixTimestamp
-    end
+	if unixTimestamp ~= nil then
+		return unixTimestamp
+	end
 
-    return DateTime.now().UnixTimestamp
+	return DateTime.now().UnixTimestamp
 end
 
 --[=[
-    @param unixTimestamp number?
-    @return DateTime
+	@param unixTimestamp number?
+	@return DateTime
 
-    Returns a `DateTime` converted to universal time.
+	Returns a `DateTime` converted to universal time.
 ]=]
 
 function Time.GetDateTimeUTC(unixTimestamp : number?) : DateTimeComponents
-    return GetDateTimeUTC(unixTimestamp)
+	return GetDateTimeUTC(unixTimestamp)
 end
 
 --[=[
-    @param unixTimestamp number?
-    @return number
+	@param unixTimestamp number?
+	@return number
 
-    Returns the unix timestamp for the start of the UTC day.
+	Returns the unix timestamp for the start of the UTC day.
 ]=]
 
 function Time.GetStartOfDayUTC(unixTimestamp : number?) : number
-    local dateValue = GetDateTimeUTC(unixTimestamp)
+	local DateValue = GetDateTimeUTC(unixTimestamp)
 
-    return DateTime.fromUniversalTime(
-        dateValue.Year,
-        dateValue.Month,
-        dateValue.Day,
-        0,
-        0,
-        0,
-        0
-    ).UnixTimestamp
+	return DateTime.fromUniversalTime(
+		DateValue.Year,
+		DateValue.Month,
+		DateValue.Day,
+		0,
+		0,
+		0,
+		0
+	).UnixTimestamp
 end
 
 --[=[
-    @param unixTimestamp number?
-    @return number
+	@param unixTimestamp number?
+	@return number
 
-    Returns the unix timestamp for the start of the next UTC day.
+	Returns the unix timestamp for the start of the next UTC day.
 ]=]
 
 function Time.GetStartOfNextDayUTC(unixTimestamp : number?) : number
-    return Time.GetStartOfDayUTC(unixTimestamp) + SECONDS_PER_DAY
+	return Time.GetStartOfDayUTC(unixTimestamp) + SECONDS_PER_DAY
 end
 
 --[=[
-    @param unixTimestamp number?
-    @return number
+	@param unixTimestamp number?
+	@return number
 
-    Returns the amount of seconds until the next UTC day begins.
+	Returns the amount of seconds until the next UTC day begins.
 ]=]
 
 function Time.GetSecondsUntilNextDayUTC(unixTimestamp : number?) : number
-    local currentTimestamp = Time.GetUnixTimestampUTC(unixTimestamp)
-    return Time.GetStartOfNextDayUTC(currentTimestamp) - currentTimestamp
+	local CurrentTimestamp = Time.GetUnixTimestampUTC(unixTimestamp)
+
+	return Time.GetStartOfNextDayUTC(CurrentTimestamp) - CurrentTimestamp
 end
 
 --[=[
-    @param firstUnixTimestamp number
-    @param secondUnixTimestamp number
-    @return boolean
+	@param firstUnixTimestamp number
+	@param secondUnixTimestamp number
+	@return boolean
 
-    Returns `true` if both timestamps occur on the same UTC day.
+	Returns `true` if both timestamps occur on the same UTC day.
 ]=]
 
 function Time.IsSameDayUTC(firstUnixTimestamp : number, secondUnixTimestamp : number) : boolean
-    return Time.GetStartOfDayUTC(firstUnixTimestamp) == Time.GetStartOfDayUTC(secondUnixTimestamp)
+	return Time.GetStartOfDayUTC(firstUnixTimestamp) == Time.GetStartOfDayUTC(secondUnixTimestamp)
 end
 
 --[=[
-    @param earlierUnixTimestamp number
-    @param laterUnixTimestamp number
-    @return number
+	@param earlierUnixTimestamp number
+	@param laterUnixTimestamp number
+	@return number
 
-    Returns the whole UTC day difference between two timestamps.
+	Returns the whole UTC day difference between two timestamps.
 ]=]
 
 function Time.GetDayDifferenceUTC(earlierUnixTimestamp : number, laterUnixTimestamp : number) : number
-    local earlierStart = Time.GetStartOfDayUTC(earlierUnixTimestamp)
-    local laterStart = Time.GetStartOfDayUTC(laterUnixTimestamp)
+	local EarlierStart = Time.GetStartOfDayUTC(earlierUnixTimestamp)
+	local LaterStart = Time.GetStartOfDayUTC(laterUnixTimestamp)
 
-    return math.floor((laterStart - earlierStart) / SECONDS_PER_DAY)
+	return math.floor((LaterStart - EarlierStart) / SECONDS_PER_DAY)
 end
 
 --[=[
-    @param totalSeconds number
-    @return string
+	@param totalSeconds number
+	@return string
 
-    Converts a time duration in seconds to a formatted string of `xx:xx:xx`.
+	Converts a time duration in seconds to a formatted string of `xx:xx:xx`.
 ]=]
 
 function Time.FormatSecondsToClockString(totalSeconds : number) : string
-    local clampedSeconds = math.max(0, math.floor(totalSeconds))
-    local hours = math.floor(clampedSeconds / 3600)
-    local minutes = math.floor((clampedSeconds % 3600) / 60)
-    local seconds = clampedSeconds % 60
+	local ClampedSeconds = math.max(0, math.floor(totalSeconds))
+	local Hours = math.floor(ClampedSeconds / 3600)
+	local Minutes = math.floor((ClampedSeconds % 3600) / 60)
+	local Seconds = ClampedSeconds % 60
 
-    return string.format("%02d:%02d:%02d", hours, minutes, seconds)
+	return ("%02d:%02d:%02d"):format(Hours, Minutes, Seconds)
 end
 
 --[=[
-    @param lastClaimTimestampUTC number?
-    @param currentTimestampUTC number?
-    @return boolean
+	@param lastClaimTimestampUTC number?
+	@param currentTimestampUTC number?
+	@return boolean
 
-    Returns `true` if a daily reward can be claimed.
+	Returns `true` if a daily reward can be claimed.
 ]=]
 
 function Time.CanClaimDailyReward(lastClaimTimestampUTC : number?, currentTimestampUTC : number?) : boolean
-    if lastClaimTimestampUTC == nil then
-        return true
-    end
+	if lastClaimTimestampUTC == nil then
+		return true
+	end
 
-    local currentTimestamp = Time.GetUnixTimestampUTC(currentTimestampUTC)
-    return not Time.IsSameDayUTC(lastClaimTimestampUTC, currentTimestamp)
+	local CurrentTimestamp = Time.GetUnixTimestampUTC(currentTimestampUTC)
+
+	return not Time.IsSameDayUTC(lastClaimTimestampUTC, CurrentTimestamp)
 end
 
 --[=[
-    @param lastClaimTimestampUTC number?
-    @param currentTimestampUTC number?
-    @return boolean
+	@param lastClaimTimestampUTC number?
+	@param currentTimestampUTC number?
+	@return boolean
 
-    Returns `true` if more than one UTC day has passed since the last claim.
-    This is useful for resetting daily reward streaks.
+	Returns `true` if more than one UTC day has passed since the last claim.
+	This is useful for resetting daily reward streaks.
 ]=]
 
 function Time.WasDailyRewardStreakMissed(lastClaimTimestampUTC : number?, currentTimestampUTC : number?) : boolean
-    if lastClaimTimestampUTC == nil then
-        return false
-    end
+	if lastClaimTimestampUTC == nil then
+		return false
+	end
 
-    local currentTimestamp = Time.GetUnixTimestampUTC(currentTimestampUTC)
-    return Time.GetDayDifferenceUTC(lastClaimTimestampUTC, currentTimestamp) > 1
+	local CurrentTimestamp = Time.GetUnixTimestampUTC(currentTimestampUTC)
+
+	return Time.GetDayDifferenceUTC(lastClaimTimestampUTC, CurrentTimestamp) > 1
 end
 
 return Time

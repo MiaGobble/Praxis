@@ -120,7 +120,7 @@ describe("Quests", function()
 		expect(Quests.DeserializeProgressTable(Quests.SerializeProgressTable(Progress))).toEqual(Progress)
 	end)
 
-	xit("fires OnStepIncrement when a step makes progress", function()
+	it("fires OnStepIncrement when a step makes progress", function()
 		local Player = AddPlayer(1)
 		local Quest = MakeQuest("Incremented", false)
 		local Increments = 0
@@ -265,7 +265,7 @@ describe("Boosters", function()
 		expect(Boosters.IsBoosterActive(Player, "None")).toBe(false)
 	end)
 
-	xit("reports time left for an active booster", function()
+	it("reports time left for an active booster", function()
 		local Player = AddPlayer(1)
 
 		Boosters.ApplyBooster(Player, Booster("Active", "Separate"))

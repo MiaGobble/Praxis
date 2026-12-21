@@ -22,6 +22,6 @@ it("selects a random value from the arguments", function()
 	end
 end)
 
-xit("selects a trailing nil as the last value", function()
+it("selects a trailing nil as the last value", function()
 	expect(Select.Last(1, nil)).toBeNil()
 end)
