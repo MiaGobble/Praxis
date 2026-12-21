@@ -8,4 +8,4 @@ homepage = "https://praxis.igottic.com/"
 description = "Unpacks and packs values of various types into a table of numbers."
 
 [dependencies]
-Oklab = "miagobble/oklab@1.0.0"
+Oklab = "miagobble/oklab@1.1.0"

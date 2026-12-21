@@ -8,4 +8,4 @@ homepage = "https://praxis.igottic.com/"
 description = "Serialization and deserialization utilities using ValuePacker with buffer support."
 
 [dependencies]
-ValuePacker = "miagobble/value-packer@1.0.0"
+ValuePacker = "miagobble/value-packer@1.1.0"

@@ -8,5 +8,5 @@ homepage = "https://praxis.igottic.com/"
 description = "Utilities for checking and awarding Roblox badges with save-table support."
 
 [dependencies]
-Signal = "miagobble/signal@1.0.1"
-DataStore = "miagobble/data-store@1.0.1"
+Signal = "miagobble/signal@1.1.0"
+DataStore = "miagobble/data-store@1.1.0"

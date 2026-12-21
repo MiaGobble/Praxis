@@ -42,3 +42,4 @@ ValuePacker = { workspace = "miagobble/value_packer", version = "^" }
 Select = { workspace = "miagobble/select", version = "^" }
 Replicator = { workspace = "miagobble/replicator", version = "^" }
 Iter = { workspace = "miagobble/iter", version = "^" }
+Letterbox = { workspace = "miagobble/letterbox", version = "^" }
