@@ -255,7 +255,7 @@ const function processFile(filePath: path.Pathlike, dest: path.Pathlike, aliases
 	const initMode = fileUtils.isInitScript(filePath)
 
 	const transformOk, transformedSource = transform.stringRequires(source, function(target): string?
-		const targetText = target.token.text
+		const targetText = target.value.text
 		const alias, rest = separateAlias(targetText)
 		
 		-- Skip non-alias targets (nothing to transform)
