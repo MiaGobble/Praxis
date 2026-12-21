@@ -12,13 +12,13 @@ function transform.stringRequires(source: string, replace: (syntax.AstExprConsta
 	end
 
 	local _: typeof(assert(type(parseResult) ~= "string"))
-	const replacements = query.findAllFromRoot(parseResult, utils.isRequireCall)
-		:filter(function(call: syntax.AstExprCall): (boolean)
+	const replacements = query.findAllFromRoot(parseResult.root, utils.isRequireCall)
+		:filter(function(call): (boolean)
 			const firstArg = call.arguments[1]
-			return firstArg and utils.isExprConstantString(firstArg.node) ~= nil
+			return firstArg ~= nil and utils.isExprConstantString(firstArg) ~= nil
 		end)
-		:map(function(call: syntax.AstExprCall): (syntax.AstNode)
-			return call.arguments[1].node
+		:map(function(call)
+			return call.arguments[1]
 		end)
 		:replace(replace)
 
